@@ -1,60 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "08:00:59 PM 30-11-2026",
-    "total_matches": 23,
-    "live_match": 23,
+    "last_update_time": "09:00:56 PM 30-11-2026",
+    "total_matches": 14,
+    "live_match": 14,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Besiktas vs Galatasaray",
-            "timestamp": 1796068852,
-            "eventInfo": {
-                "teamA": "Besiktas",
-                "teamB": "Galatasaray",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:52 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/OOOOqqqqqa.m3u8",
-                    "referer": "http://www.fawanews.sc/Besiktas%20vs%20Galatasaray.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Besiktas vs Galatasaray --- CH 2",
-            "timestamp": 1796068852,
-            "eventInfo": {
-                "teamA": "Besiktas",
-                "teamB": "Galatasaray --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:52 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://www.rtmpcdn.com/live/d50f4132-8393-4157-a3d8-34c3aaaa4fa7.m3u8",
-                    "referer": "http://www.fawanews.sc/Besiktas%20vs%20Galatasaray%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
             "event_name": "Mushuc Runa vs Tecnico U",
-            "timestamp": 1796068852,
+            "timestamp": 1796072452,
             "eventInfo": {
                 "teamA": "Mushuc Runa",
                 "teamB": "Tecnico U",
@@ -62,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:52 PM"
+                "startTime": "30/11/2026 09:00:52 PM"
             },
             "streams": [
                 {
@@ -77,7 +31,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Benfica vs Famalicao",
-            "timestamp": 1796068853,
+            "timestamp": 1796072453,
             "eventInfo": {
                 "teamA": "Benfica",
                 "teamB": "Famalicao",
@@ -85,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:53 PM"
+                "startTime": "30/11/2026 09:00:53 PM"
             },
             "streams": [
                 {
@@ -99,8 +53,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Benfica vs Famalicao --- CH 2",
+            "timestamp": 1796072453,
+            "eventInfo": {
+                "teamA": "Benfica",
+                "teamB": "Famalicao --- CH 2",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/11/2026 09:00:53 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "https://www.rtmpcdn.com/live/a3cfc6b1-db7c-43cd-be3e-b06ff0ef084c.m3u8",
+                    "referer": "http://www.fawanews.sc/Benfica%20vs%20Famalicao%20---%20CH%202.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Casa Pia vs Sporting Braga",
-            "timestamp": 1796068853,
+            "timestamp": 1796072453,
             "eventInfo": {
                 "teamA": "Casa Pia",
                 "teamB": "Sporting Braga",
@@ -108,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:53 PM"
+                "startTime": "30/11/2026 09:00:53 PM"
             },
             "streams": [
                 {
@@ -122,8 +99,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Casa Pia vs Sporting Braga --- CH 2",
+            "timestamp": 1796072453,
+            "eventInfo": {
+                "teamA": "Casa Pia",
+                "teamB": "Sporting Braga --- CH 2",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/11/2026 09:00:53 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "https://www.rtmpcdn.com/live/3a19343e-700c-40c0-b698-b2cff363839e.m3u8",
+                    "referer": "http://www.fawanews.sc/Casa%20Pia%20vs%20Sporting%20Braga%20---%20CH%202.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Espanyol vs Getafe",
-            "timestamp": 1796068853,
+            "timestamp": 1796072454,
             "eventInfo": {
                 "teamA": "Espanyol",
                 "teamB": "Getafe",
@@ -131,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:53 PM"
+                "startTime": "30/11/2026 09:00:54 PM"
             },
             "streams": [
                 {
@@ -146,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Espanyol vs Getafe --- CH 2",
-            "timestamp": 1796068854,
+            "timestamp": 1796072454,
             "eventInfo": {
                 "teamA": "Espanyol",
                 "teamB": "Getafe --- CH 2",
@@ -154,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:54 PM"
+                "startTime": "30/11/2026 09:00:54 PM"
             },
             "streams": [
                 {
@@ -169,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Cagliari vs AC Milan",
-            "timestamp": 1796068854,
+            "timestamp": 1796072454,
             "eventInfo": {
                 "teamA": "Cagliari",
                 "teamB": "AC Milan",
@@ -177,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:54 PM"
+                "startTime": "30/11/2026 09:00:54 PM"
             },
             "streams": [
                 {
@@ -192,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Cagliari vs AC Milan --- CH 2",
-            "timestamp": 1796068854,
+            "timestamp": 1796072454,
             "eventInfo": {
                 "teamA": "Cagliari",
                 "teamB": "AC Milan --- CH 2",
@@ -200,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:54 PM"
+                "startTime": "30/11/2026 09:00:54 PM"
             },
             "streams": [
                 {
@@ -215,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "IR Tanger vs Hassania Agadir",
-            "timestamp": 1796068855,
+            "timestamp": 1796072455,
             "eventInfo": {
                 "teamA": "IR Tanger",
                 "teamB": "Hassania Agadir",
@@ -223,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:55 PM"
+                "startTime": "30/11/2026 09:00:55 PM"
             },
             "streams": [
                 {
@@ -238,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Oviedo vs Celta Vigo B",
-            "timestamp": 1796068855,
+            "timestamp": 1796072455,
             "eventInfo": {
                 "teamA": "Oviedo",
                 "teamB": "Celta Vigo B",
@@ -246,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:55 PM"
+                "startTime": "30/11/2026 09:00:55 PM"
             },
             "streams": [
                 {
@@ -261,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Oviedo vs Celta Vigo B --- CH 2",
-            "timestamp": 1796068856,
+            "timestamp": 1796072455,
             "eventInfo": {
                 "teamA": "Oviedo",
                 "teamB": "Celta Vigo B --- CH 2",
@@ -269,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:56 PM"
+                "startTime": "30/11/2026 09:00:55 PM"
             },
             "streams": [
                 {
@@ -284,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Catanzaro vs Avellino",
-            "timestamp": 1796068856,
+            "timestamp": 1796072455,
             "eventInfo": {
                 "teamA": "Catanzaro",
                 "teamB": "Avellino",
@@ -292,7 +292,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:56 PM"
+                "startTime": "30/11/2026 09:00:55 PM"
             },
             "streams": [
                 {
@@ -307,7 +307,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Catanzaro vs Avellino --- CH 2",
-            "timestamp": 1796068856,
+            "timestamp": 1796072456,
             "eventInfo": {
                 "teamA": "Catanzaro",
                 "teamB": "Avellino --- CH 2",
@@ -315,220 +315,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 08:00:56 PM"
+                "startTime": "30/11/2026 09:00:56 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "https://www.rtmpcdn.com/live/2373ab05-7bf9-49a6-afd8-30703ea887cd.m3u8",
                     "referer": "http://www.fawanews.sc/Catanzaro%20vs%20Avellino%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Odense vs Nordsjaelland",
-            "timestamp": 1796068857,
-            "eventInfo": {
-                "teamA": "Odense",
-                "teamB": "Nordsjaelland",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/OOOOqqqqq.m3u8",
-                    "referer": "http://www.fawanews.sc/Odense%20vs%20Nordsjaelland.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Odense vs Nordsjaelland --- CH 2",
-            "timestamp": 1796068857,
-            "eventInfo": {
-                "teamA": "Odense",
-                "teamB": "Nordsjaelland --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://www.rtmpcdn.com/live/8024f924-c73a-48ef-8052-22a5a1b1a24c.m3u8",
-                    "referer": "http://www.fawanews.sc/Odense%20vs%20Nordsjaelland%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Lillestrom vs HamKam",
-            "timestamp": 1796068857,
-            "eventInfo": {
-                "teamA": "Lillestrom",
-                "teamB": "HamKam",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/OOOOqqqq.m3u8",
-                    "referer": "http://www.fawanews.sc/Lillestrom%20vs%20HamKam.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Lillestrom vs HamKam --- CH 2",
-            "timestamp": 1796068858,
-            "eventInfo": {
-                "teamA": "Lillestrom",
-                "teamB": "HamKam --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:58 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://www.rtmpcdn.com/live/a6869c64-477b-4468-bfe3-2bf3d8ed084a.m3u8",
-                    "referer": "http://www.fawanews.sc/Lillestrom%20vs%20HamKam%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Korona Kielce vs Cracovia",
-            "timestamp": 1796068858,
-            "eventInfo": {
-                "teamA": "Korona Kielce",
-                "teamB": "Cracovia",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:58 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/OOOOqqq.m3u8",
-                    "referer": "http://www.fawanews.sc/Korona%20Kielce%20vs%20Cracovia.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Korona Kielce vs Cracovia --- CH 2",
-            "timestamp": 1796068858,
-            "eventInfo": {
-                "teamA": "Korona Kielce",
-                "teamB": "Cracovia --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:58 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://www.rtmpcdn.com/live/fe2dafb1-e1fe-46cc-b9f3-8f5452b25bcb.m3u8",
-                    "referer": "http://www.fawanews.sc/Korona%20Kielce%20vs%20Cracovia%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Univ Craiova vs Dinamo Bucuresti",
-            "timestamp": 1796068859,
-            "eventInfo": {
-                "teamA": "Univ Craiova",
-                "teamB": "Dinamo Bucuresti",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:59 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/OOOOqq.m3u8",
-                    "referer": "http://www.fawanews.sc/Univ%20Craiova%20vs%20Dinamo%20Bucuresti.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Netanya vs H Beer Sheva",
-            "timestamp": 1796068859,
-            "eventInfo": {
-                "teamA": "Netanya",
-                "teamB": "H Beer Sheva",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:59 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/OOOOq.m3u8",
-                    "referer": "http://www.fawanews.sc/Netanya%20vs%20H%20Beer%20Sheva.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Academica vs Torreense",
-            "timestamp": 1796068859,
-            "eventInfo": {
-                "teamA": "Academica",
-                "teamB": "Torreense",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 08:00:59 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/OOOO.m3u8",
-                    "referer": "http://www.fawanews.sc/Academica%20vs%20Torreense.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
