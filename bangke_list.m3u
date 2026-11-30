@@ -1,4 +1,12 @@
 #EXTM3U
+#EXTINF:-1, FawaNews - Lecce vs Atalanta
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=http://www.fawanews.sc/Lecce%20vs%20Atalanta.html
+http://193.47.62.50/hls/E222AAA.m3u8
+#EXTINF:-1, FawaNews - Nea Salamis vs Omonia
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=http://www.fawanews.sc/Nea%20Salamis%20vs%20Omonia.html
+http://193.47.62.50/hls/E222A.m3u8
 #EXTINF:-1, FawaNews - Fakel Voronezh vs Spartak Moscow
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=http://www.fawanews.sc/Fakel%20Voronezh%20vs%20Spartak%20Moscow.html
@@ -11,6 +19,10 @@ http://193.47.62.55/hls/IIIIAA.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=http://www.fawanews.sc/Goztepe%20vs%20Trabzonspor.html
 http://193.47.62.55/hls/IIIIA.m3u8
+#EXTINF:-1, FawaNews - Goztepe vs Trabzonspor --- CH 2
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+#EXTVLCOPT:http-referrer=http://www.fawanews.sc/Goztepe%20vs%20Trabzonspor%20---%20CH%202.html
+https://www.rtmpcdn.com/live/fc17c449-b6d2-4118-805c-3aca57e50c7f.m3u8
 #EXTINF:-1, FawaNews - Shakhtar Donetsk vs Bukovyna
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=http://www.fawanews.sc/Shakhtar%20Donetsk%20vs%20Bukovyna.html
