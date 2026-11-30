@@ -1,14 +1,106 @@
 {
     "name": "Sports Data",
-    "last_update_time": "03:00:54 PM 30-11-2026",
-    "total_matches": 17,
-    "live_match": 17,
+    "last_update_time": "04:00:56 PM 30-11-2026",
+    "total_matches": 13,
+    "live_match": 13,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Fakel Voronezh vs Spartak Moscow",
+            "timestamp": 1796054453,
+            "eventInfo": {
+                "teamA": "Fakel Voronezh",
+                "teamB": "Spartak Moscow",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/11/2026 04:00:53 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/IIIIAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Fakel%20Voronezh%20vs%20Spartak%20Moscow.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Legnica vs Polonia Bytom",
+            "timestamp": 1796054453,
+            "eventInfo": {
+                "teamA": "Legnica",
+                "teamB": "Polonia Bytom",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/11/2026 04:00:53 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/IIIIAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Legnica%20vs%20Polonia%20Bytom.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Goztepe vs Trabzonspor",
+            "timestamp": 1796054454,
+            "eventInfo": {
+                "teamA": "Goztepe",
+                "teamB": "Trabzonspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/11/2026 04:00:54 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/IIIIA.m3u8",
+                    "referer": "http://www.fawanews.sc/Goztepe%20vs%20Trabzonspor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Shakhtar Donetsk vs Bukovyna",
+            "timestamp": 1796054454,
+            "eventInfo": {
+                "teamA": "Shakhtar Donetsk",
+                "teamB": "Bukovyna",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/11/2026 04:00:54 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/IIII.m3u8",
+                    "referer": "http://www.fawanews.sc/Shakhtar%20Donetsk%20vs%20Bukovyna.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Spain U17 vs Uzbekistan U17",
-            "timestamp": 1796050850,
+            "timestamp": 1796054454,
             "eventInfo": {
                 "teamA": "Spain U17",
                 "teamB": "Uzbekistan U17",
@@ -16,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:50 PM"
+                "startTime": "30/11/2026 04:00:54 PM"
             },
             "streams": [
                 {
@@ -31,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Chile U17 vs Morocco U17",
-            "timestamp": 1796050850,
+            "timestamp": 1796054454,
             "eventInfo": {
                 "teamA": "Chile U17",
                 "teamB": "Morocco U17",
@@ -39,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:50 PM"
+                "startTime": "30/11/2026 04:00:54 PM"
             },
             "streams": [
                 {
@@ -54,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Mexico U17 vs Argentina U17",
-            "timestamp": 1796050851,
+            "timestamp": 1796054455,
             "eventInfo": {
                 "teamA": "Mexico U17",
                 "teamB": "Argentina U17",
@@ -62,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:51 PM"
+                "startTime": "30/11/2026 04:00:55 PM"
             },
             "streams": [
                 {
@@ -77,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Chindia Targoviste vs Ramnicu Valcea",
-            "timestamp": 1796050851,
+            "timestamp": 1796054455,
             "eventInfo": {
                 "teamA": "Chindia Targoviste",
                 "teamB": "Ramnicu Valcea",
@@ -85,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:51 PM"
+                "startTime": "30/11/2026 04:00:55 PM"
             },
             "streams": [
                 {
@@ -99,8 +191,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Sardarapat vs Ararat-Armenia",
+            "timestamp": 1796054455,
+            "eventInfo": {
+                "teamA": "Sardarapat",
+                "teamB": "Ararat-Armenia",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/11/2026 04:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/ZJJJJA.m3u8",
+                    "referer": "http://www.fawanews.sc/Sardarapat%20vs%20Ararat-Armenia.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Ireland U17 vs Ivory Coast U17",
-            "timestamp": 1796050851,
+            "timestamp": 1796054455,
             "eventInfo": {
                 "teamA": "Ireland U17",
                 "teamB": "Ivory Coast U17",
@@ -108,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:51 PM"
+                "startTime": "30/11/2026 04:00:55 PM"
             },
             "streams": [
                 {
@@ -123,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Septemvri Sofia vs Levski Sofia",
-            "timestamp": 1796050851,
+            "timestamp": 1796054456,
             "eventInfo": {
                 "teamA": "Septemvri Sofia",
                 "teamB": "Levski Sofia",
@@ -131,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:51 PM"
+                "startTime": "30/11/2026 04:00:56 PM"
             },
             "streams": [
                 {
@@ -146,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "North East Utd vs Punjab",
-            "timestamp": 1796050852,
+            "timestamp": 1796054456,
             "eventInfo": {
                 "teamA": "North East Utd",
                 "teamB": "Punjab",
@@ -154,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:52 PM"
+                "startTime": "30/11/2026 04:00:56 PM"
             },
             "streams": [
                 {
@@ -169,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Belgium U17 vs Saudi Arabia U17",
-            "timestamp": 1796050852,
+            "timestamp": 1796054456,
             "eventInfo": {
                 "teamA": "Belgium U17",
                 "teamB": "Saudi Arabia U17",
@@ -177,220 +292,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/11/2026 03:00:52 PM"
+                "startTime": "30/11/2026 04:00:56 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/ZJJJJAAAQQQQ.m3u8",
                     "referer": "http://www.fawanews.sc/Belgium%20U17%20vs%20Saudi%20Arabia%20U17.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Zemun vs Radnicki 1923",
-            "timestamp": 1796050852,
-            "eventInfo": {
-                "teamA": "Zemun",
-                "teamB": "Radnicki 1923",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:52 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJAAAQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Zemun%20vs%20Radnicki%201923.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Brazil U17 vs Mozambique U17",
-            "timestamp": 1796050852,
-            "eventInfo": {
-                "teamA": "Brazil U17",
-                "teamB": "Mozambique U17",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:52 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJAAAQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Brazil%20U17%20vs%20Mozambique%20U17.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Italy U17 vs Tajikistan U17",
-            "timestamp": 1796050853,
-            "eventInfo": {
-                "teamA": "Italy U17",
-                "teamB": "Tajikistan U17",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJAAAQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Italy%20U17%20vs%20Tajikistan%20U17.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Croatia U17 vs Uruguay U17",
-            "timestamp": 1796050853,
-            "eventInfo": {
-                "teamA": "Croatia U17",
-                "teamB": "Uruguay U17",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Croatia%20U17%20vs%20Uruguay%20U17.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Metaloglobus Bucharest vs Cetatea Suceava",
-            "timestamp": 1796050853,
-            "eventInfo": {
-                "teamA": "Metaloglobus Bucharest",
-                "teamB": "Cetatea Suceava",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Metaloglobus%20Bucharest%20vs%20Cetatea%20Suceava.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Mathare Utd vs Gor Mahia",
-            "timestamp": 1796050853,
-            "eventInfo": {
-                "teamA": "Mathare Utd",
-                "teamB": "Gor Mahia",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJ.m3u8",
-                    "referer": "http://www.fawanews.sc/Mathare%20Utd%20vs%20Gor%20Mahia.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Sardarapat vs Ararat-Armenia",
-            "timestamp": 1796050854,
-            "eventInfo": {
-                "teamA": "Sardarapat",
-                "teamB": "Ararat-Armenia",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJA.m3u8",
-                    "referer": "http://www.fawanews.sc/Sardarapat%20vs%20Ararat-Armenia.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Kudrivka vs FC Kharkiv",
-            "timestamp": 1796050854,
-            "eventInfo": {
-                "teamA": "Kudrivka",
-                "teamB": "FC Kharkiv",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/GTTTTQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Kudrivka%20vs%20FC%20Kharkiv.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Police FC vs Muranga",
-            "timestamp": 1796050854,
-            "eventInfo": {
-                "teamA": "Police FC",
-                "teamB": "Muranga",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "30/11/2026 03:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/ZJJJJ.m3u8",
-                    "referer": "http://www.fawanews.sc/Police%20FC%20vs%20Muranga.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
