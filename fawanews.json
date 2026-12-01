@@ -1,14 +1,198 @@
 {
     "name": "Sports Data",
-    "last_update_time": "04:01:06 PM 01-12-2026",
-    "total_matches": 11,
-    "live_match": 11,
+    "last_update_time": "05:01:01 PM 01-12-2026",
+    "total_matches": 21,
+    "live_match": 21,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "AEK Larnaca vs AEL Limassol",
+            "timestamp": 1796144455,
+            "eventInfo": {
+                "teamA": "AEK Larnaca",
+                "teamB": "AEL Limassol",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/ktttaaaa.m3u8",
+                    "referer": "http://www.fawanews.sc/AEK%20Larnaca%20vs%20AEL%20Limassol.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Stuttgart vs SG Dynamo Dresden",
+            "timestamp": 1796144455,
+            "eventInfo": {
+                "teamA": "Stuttgart",
+                "teamB": "SG Dynamo Dresden",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/LOOOA.m3u8",
+                    "referer": "http://www.fawanews.sc/Stuttgart%20vs%20SG%20Dynamo%20Dresden.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Holstein Kiel vs FC Koln",
+            "timestamp": 1796144455,
+            "eventInfo": {
+                "teamA": "Holstein Kiel",
+                "teamB": "FC Koln",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/LOOO.m3u8",
+                    "referer": "http://www.fawanews.sc/Holstein%20Kiel%20vs%20FC%20Koln.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Radnik Bijeljina vs Celik Zenica",
+            "timestamp": 1796144456,
+            "eventInfo": {
+                "teamA": "Radnik Bijeljina",
+                "teamB": "Celik Zenica",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/ktttaaa.m3u8",
+                    "referer": "http://www.fawanews.sc/Radnik%20Bijeljina%20vs%20Celik%20Zenica.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Ukraine W vs England W",
+            "timestamp": 1796144456,
+            "eventInfo": {
+                "teamA": "Ukraine W",
+                "teamB": "England W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/LOOOAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Ukraine%20W%20vs%20England%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Portugal W vs Iceland W",
+            "timestamp": 1796144456,
+            "eventInfo": {
+                "teamA": "Portugal W",
+                "teamB": "Iceland W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/LOOOAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Portugal%20W%20vs%20Iceland%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Poland W vs Ireland W",
+            "timestamp": 1796144457,
+            "eventInfo": {
+                "teamA": "Poland W",
+                "teamB": "Ireland W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:57 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/LOOOAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Poland%20W%20vs%20Ireland%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Finland W vs Italy W",
+            "timestamp": 1796144457,
+            "eventInfo": {
+                "teamA": "Finland W",
+                "teamB": "Italy W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:57 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/ktttaa.m3u8",
+                    "referer": "http://www.fawanews.sc/Finland%20W%20vs%20Italy%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Uzbekistan W vs Ghana W",
-            "timestamp": 1796140862,
+            "timestamp": 1796144457,
             "eventInfo": {
                 "teamA": "Uzbekistan W",
                 "teamB": "Ghana W",
@@ -16,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:02 PM"
+                "startTime": "01/12/2026 05:00:57 PM"
             },
             "streams": [
                 {
@@ -30,8 +214,54 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Slovenia W vs Netherlands W",
+            "timestamp": 1796144458,
+            "eventInfo": {
+                "teamA": "Slovenia W",
+                "teamB": "Netherlands W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/kttta.m3u8",
+                    "referer": "http://www.fawanews.sc/Slovenia%20W%20vs%20Netherlands%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Pohronie vs Slovan Bratislava",
+            "timestamp": 1796144458,
+            "eventInfo": {
+                "teamA": "Pohronie",
+                "teamB": "Slovan Bratislava",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 05:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/kttt.m3u8",
+                    "referer": "http://www.fawanews.sc/Pohronie%20vs%20Slovan%20Bratislava.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Venezuela U17 vs Algeria U17",
-            "timestamp": 1796140863,
+            "timestamp": 1796144458,
             "eventInfo": {
                 "teamA": "Venezuela U17",
                 "teamB": "Algeria U17",
@@ -39,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:03 PM"
+                "startTime": "01/12/2026 05:00:58 PM"
             },
             "streams": [
                 {
@@ -54,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "France U17 vs Uganda U17",
-            "timestamp": 1796140864,
+            "timestamp": 1796144459,
             "eventInfo": {
                 "teamA": "France U17",
                 "teamB": "Uganda U17",
@@ -62,7 +292,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:04 PM"
+                "startTime": "01/12/2026 05:00:59 PM"
             },
             "streams": [
                 {
@@ -77,7 +307,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Concordia Chiajna vs CFR Cluj",
-            "timestamp": 1796140864,
+            "timestamp": 1796144459,
             "eventInfo": {
                 "teamA": "Concordia Chiajna",
                 "teamB": "CFR Cluj",
@@ -85,7 +315,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:04 PM"
+                "startTime": "01/12/2026 05:00:59 PM"
             },
             "streams": [
                 {
@@ -100,7 +330,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Petrolul vs Sepsi Sf Gheorghe",
-            "timestamp": 1796140864,
+            "timestamp": 1796144459,
             "eventInfo": {
                 "teamA": "Petrolul",
                 "teamB": "Sepsi Sf Gheorghe",
@@ -108,7 +338,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:04 PM"
+                "startTime": "01/12/2026 05:00:59 PM"
             },
             "streams": [
                 {
@@ -123,7 +353,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "National Bank Egypt vs Smouha",
-            "timestamp": 1796140865,
+            "timestamp": 1796144460,
             "eventInfo": {
                 "teamA": "National Bank Egypt",
                 "teamB": "Smouha",
@@ -131,7 +361,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:05 PM"
+                "startTime": "01/12/2026 05:01:00 PM"
             },
             "streams": [
                 {
@@ -146,7 +376,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Egypt U17 vs Colombia U17",
-            "timestamp": 1796140865,
+            "timestamp": 1796144460,
             "eventInfo": {
                 "teamA": "Egypt U17",
                 "teamB": "Colombia U17",
@@ -154,7 +384,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:05 PM"
+                "startTime": "01/12/2026 05:01:00 PM"
             },
             "streams": [
                 {
@@ -169,7 +399,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Dila Gori vs FC Samgurali Tskhaltubo",
-            "timestamp": 1796140865,
+            "timestamp": 1796144460,
             "eventInfo": {
                 "teamA": "Dila Gori",
                 "teamB": "FC Samgurali Tskhaltubo",
@@ -177,7 +407,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:05 PM"
+                "startTime": "01/12/2026 05:01:00 PM"
             },
             "streams": [
                 {
@@ -192,7 +422,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Isparta 32 Spor vs Alanyaspor",
-            "timestamp": 1796140866,
+            "timestamp": 1796144460,
             "eventInfo": {
                 "teamA": "Isparta 32 Spor",
                 "teamB": "Alanyaspor",
@@ -200,7 +430,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:06 PM"
+                "startTime": "01/12/2026 05:01:00 PM"
             },
             "streams": [
                 {
@@ -215,7 +445,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Turan Tovuz vs FK Kapaz Ganca",
-            "timestamp": 1796140866,
+            "timestamp": 1796144461,
             "eventInfo": {
                 "teamA": "Turan Tovuz",
                 "teamB": "FK Kapaz Ganca",
@@ -223,7 +453,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:06 PM"
+                "startTime": "01/12/2026 05:01:01 PM"
             },
             "streams": [
                 {
@@ -238,7 +468,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Greece U17 vs Ecuador U17",
-            "timestamp": 1796140866,
+            "timestamp": 1796144461,
             "eventInfo": {
                 "teamA": "Greece U17",
                 "teamB": "Ecuador U17",
@@ -246,7 +476,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 04:01:06 PM"
+                "startTime": "01/12/2026 05:01:01 PM"
             },
             "streams": [
                 {
