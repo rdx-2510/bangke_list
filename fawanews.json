@@ -1,14 +1,221 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:00:56 AM 01-12-2026",
-    "total_matches": 3,
-    "live_match": 3,
+    "last_update_time": "11:00:57 AM 01-12-2026",
+    "total_matches": 12,
+    "live_match": 12,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Serbia U17 vs China U17",
+            "timestamp": 1796122854,
+            "eventInfo": {
+                "teamA": "Serbia U17",
+                "teamB": "China U17",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAAAQQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Serbia%20U17%20vs%20China%20U17.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "South Korea U17 vs Japan U17",
+            "timestamp": 1796122854,
+            "eventInfo": {
+                "teamA": "South Korea U17",
+                "teamB": "Japan U17",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAAAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/South%20Korea%20U17%20vs%20Japan%20U17.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Mali U17 vs Dominican Republic U17",
+            "timestamp": 1796122854,
+            "eventInfo": {
+                "teamA": "Mali U17",
+                "teamB": "Dominican Republic U17",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Mali%20U17%20vs%20Dominican%20Republic%20U17.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Australia U17 vs Senegal U17",
+            "timestamp": 1796122855,
+            "eventInfo": {
+                "teamA": "Australia U17",
+                "teamB": "Senegal U17",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Australia%20U17%20vs%20Senegal%20U17.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Johor DT vs Daejeon",
+            "timestamp": 1796122855,
+            "eventInfo": {
+                "teamA": "Johor DT",
+                "teamB": "Daejeon",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Johor%20DT%20vs%20Daejeon.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Buriram vs Kyoto",
+            "timestamp": 1796122855,
+            "eventInfo": {
+                "teamA": "Buriram",
+                "teamB": "Kyoto",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Buriram%20vs%20Kyoto.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Beijing Guoan vs Ratchaburi",
+            "timestamp": 1796122856,
+            "eventInfo": {
+                "teamA": "Beijing Guoan",
+                "teamB": "Ratchaburi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AA.m3u8",
+                    "referer": "http://www.fawanews.sc/Beijing%20Guoan%20vs%20Ratchaburi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Tanzania W vs Kenya W",
+            "timestamp": 1796122856,
+            "eventInfo": {
+                "teamA": "Tanzania W",
+                "teamB": "Kenya W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555A.m3u8",
+                    "referer": "http://www.fawanews.sc/Tanzania%20W%20vs%20Kenya%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Avia Swidnik vs Gornik Zabrze",
+            "timestamp": 1796122856,
+            "eventInfo": {
+                "teamA": "Avia Swidnik",
+                "teamB": "Gornik Zabrze",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "01/12/2026 11:00:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555.m3u8",
+                    "referer": "http://www.fawanews.sc/Avia%20Swidnik%20vs%20Gornik%20Zabrze.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Vissel Kobe vs Newcastle Jets",
-            "timestamp": 1796119256,
+            "timestamp": 1796122857,
             "eventInfo": {
                 "teamA": "Vissel Kobe",
                 "teamB": "Newcastle Jets",
@@ -16,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 10:00:56 AM"
+                "startTime": "01/12/2026 11:00:57 AM"
             },
             "streams": [
                 {
@@ -31,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Pohang vs Shanghai Port",
-            "timestamp": 1796119256,
+            "timestamp": 1796122857,
             "eventInfo": {
                 "teamA": "Pohang",
                 "teamB": "Shanghai Port",
@@ -39,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 10:00:56 AM"
+                "startTime": "01/12/2026 11:00:57 AM"
             },
             "streams": [
                 {
@@ -54,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kashiwa Reysol vs Cong An Ha Noi",
-            "timestamp": 1796119256,
+            "timestamp": 1796122857,
             "eventInfo": {
                 "teamA": "Kashiwa Reysol",
                 "teamB": "Cong An Ha Noi",
@@ -62,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/12/2026 10:00:56 AM"
+                "startTime": "01/12/2026 11:00:57 AM"
             },
             "streams": [
                 {
