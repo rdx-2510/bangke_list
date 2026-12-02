@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "07:00:56 AM 02-12-2026",
-    "total_matches": 3,
-    "live_match": 3,
+    "last_update_time": "08:00:52 AM 02-12-2026",
+    "total_matches": 1,
+    "live_match": 1,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "USA W vs Jamaica W",
-            "timestamp": 1796194855,
+            "timestamp": 1796198452,
             "eventInfo": {
                 "teamA": "USA W",
                 "teamB": "Jamaica W",
@@ -16,59 +16,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "02/12/2026 07:00:55 AM"
+                "startTime": "02/12/2026 08:00:52 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/QUUUAAQQAA.m3u8",
                     "referer": "http://www.fawanews.sc/USA%20W%20vs%20Jamaica%20W.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "America De Cali vs Millonarios",
-            "timestamp": 1796194856,
-            "eventInfo": {
-                "teamA": "America De Cali",
-                "teamB": "Millonarios",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "02/12/2026 07:00:56 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/QUUUAAQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/America%20De%20Cali%20vs%20Millonarios.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Real Potosi vs Universitario de Vinto",
-            "timestamp": 1796194856,
-            "eventInfo": {
-                "teamA": "Real Potosi",
-                "teamB": "Universitario de Vinto",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "02/12/2026 07:00:56 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/QUUUAAQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Real%20Potosi%20vs%20Universitario%20de%20Vinto.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
