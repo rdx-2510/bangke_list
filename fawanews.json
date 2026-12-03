@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "02:00:57 AM 03-12-2026",
-    "total_matches": 23,
-    "live_match": 23,
+    "last_update_time": "03:00:50 AM 03-12-2026",
+    "total_matches": 5,
+    "live_match": 5,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "San Jose Earthquakes vs Houston Dynamo",
-            "timestamp": 1796263250,
+            "timestamp": 1796266849,
             "eventInfo": {
                 "teamA": "San Jose Earthquakes",
                 "teamB": "Houston Dynamo",
@@ -16,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 02:00:50 AM"
+                "startTime": "03/12/2026 03:00:49 AM"
             },
             "streams": [
                 {
@@ -31,7 +31,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Toluca vs Cruz Azul",
-            "timestamp": 1796263251,
+            "timestamp": 1796266849,
             "eventInfo": {
                 "teamA": "Toluca",
                 "teamB": "Cruz Azul",
@@ -39,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 02:00:51 AM"
+                "startTime": "03/12/2026 03:00:49 AM"
             },
             "streams": [
                 {
@@ -54,7 +54,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "St Louis City vs Los Angeles FC",
-            "timestamp": 1796263251,
+            "timestamp": 1796266849,
             "eventInfo": {
                 "teamA": "St Louis City",
                 "teamB": "Los Angeles FC",
@@ -62,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 02:00:51 AM"
+                "startTime": "03/12/2026 03:00:49 AM"
             },
             "streams": [
                 {
@@ -77,7 +77,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Atl Nacional vs Santa Fe",
-            "timestamp": 1796263251,
+            "timestamp": 1796266850,
             "eventInfo": {
                 "teamA": "Atl Nacional",
                 "teamB": "Santa Fe",
@@ -85,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 02:00:51 AM"
+                "startTime": "03/12/2026 03:00:50 AM"
             },
             "streams": [
                 {
@@ -100,7 +100,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Cartagines vs Alajuelense",
-            "timestamp": 1796263252,
+            "timestamp": 1796266850,
             "eventInfo": {
                 "teamA": "Cartagines",
                 "teamB": "Alajuelense",
@@ -108,427 +108,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 02:00:52 AM"
+                "startTime": "03/12/2026 03:00:50 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/RIIIA.m3u8",
                     "referer": "http://www.fawanews.sc/Cartagines%20vs%20Alajuelense.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Vasco vs Vitoria",
-            "timestamp": 1796263252,
-            "eventInfo": {
-                "teamA": "Vasco",
-                "teamB": "Vitoria",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:52 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/RIII.m3u8",
-                    "referer": "http://www.fawanews.sc/Vasco%20vs%20Vitoria.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Santos vs Botafogo RJ",
-            "timestamp": 1796263252,
-            "eventInfo": {
-                "teamA": "Santos",
-                "teamB": "Botafogo RJ",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:52 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQQQQAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Santos%20vs%20Botafogo%20RJ.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Remo vs Corinthians",
-            "timestamp": 1796263253,
-            "eventInfo": {
-                "teamA": "Remo",
-                "teamB": "Corinthians",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:53 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQQQQAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Remo%20vs%20Corinthians.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Palmeiras vs Coritiba",
-            "timestamp": 1796263253,
-            "eventInfo": {
-                "teamA": "Palmeiras",
-                "teamB": "Coritiba",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:53 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQQQQAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Palmeiras%20vs%20Coritiba.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Gremio vs Mirassol",
-            "timestamp": 1796263253,
-            "eventInfo": {
-                "teamA": "Gremio",
-                "teamB": "Mirassol",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:53 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQQQQA.m3u8",
-                    "referer": "http://www.fawanews.sc/Gremio%20vs%20Mirassol.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Flamengo RJ vs Chapecoense-SC",
-            "timestamp": 1796263253,
-            "eventInfo": {
-                "teamA": "Flamengo RJ",
-                "teamB": "Chapecoense-SC",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:53 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Flamengo%20RJ%20vs%20Chapecoense-SC.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Cruzeiro vs Internacional",
-            "timestamp": 1796263254,
-            "eventInfo": {
-                "teamA": "Cruzeiro",
-                "teamB": "Internacional",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:54 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Cruzeiro%20vs%20Internacional.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Bragantino vs Fluminense",
-            "timestamp": 1796263254,
-            "eventInfo": {
-                "teamA": "Bragantino",
-                "teamB": "Fluminense",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:54 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Bragantino%20vs%20Fluminense.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Bahia vs Atletico-MG",
-            "timestamp": 1796263254,
-            "eventInfo": {
-                "teamA": "Bahia",
-                "teamB": "Atletico-MG",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:54 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAAQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Bahia%20vs%20Atletico-MG.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Athletico-PR vs Sao Paulo",
-            "timestamp": 1796263255,
-            "eventInfo": {
-                "teamA": "Athletico-PR",
-                "teamB": "Sao Paulo",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:55 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Athletico-PR%20vs%20Sao%20Paulo.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Oriente Petrolero vs Bolivar",
-            "timestamp": 1796263255,
-            "eventInfo": {
-                "teamA": "Oriente Petrolero",
-                "teamB": "Bolivar",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:55 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUUA.m3u8",
-                    "referer": "http://www.fawanews.sc/Oriente%20Petrolero%20vs%20Bolivar.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "New England Revolution vs Philadelphia Union",
-            "timestamp": 1796263255,
-            "eventInfo": {
-                "teamA": "New England Revolution",
-                "teamB": "Philadelphia Union",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:55 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KUUU.m3u8",
-                    "referer": "http://www.fawanews.sc/New%20England%20Revolution%20vs%20Philadelphia%20Union.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Once Caldas vs Ind Medellin",
-            "timestamp": 1796263255,
-            "eventInfo": {
-                "teamA": "Once Caldas",
-                "teamB": "Ind Medellin",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:55 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/GYYYAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Once%20Caldas%20vs%20Ind%20Medellin.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Boca Juniors vs Platense",
-            "timestamp": 1796263256,
-            "eventInfo": {
-                "teamA": "Boca Juniors",
-                "teamB": "Platense",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:56 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/GYYYAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Boca%20Juniors%20vs%20Platense.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "The Strongest vs Nacional Potosi",
-            "timestamp": 1796263256,
-            "eventInfo": {
-                "teamA": "The Strongest",
-                "teamB": "Nacional Potosi",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:56 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/GYYYAA.m3u8",
-                    "referer": "http://www.fawanews.sc/The%20Strongest%20vs%20Nacional%20Potosi.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "OHiggins vs Colo Colo",
-            "timestamp": 1796263256,
-            "eventInfo": {
-                "teamA": "OHiggins",
-                "teamB": "Colo Colo",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:56 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/GYYYA.m3u8",
-                    "referer": "http://www.fawanews.sc/OHiggins%20vs%20Colo%20Colo.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Recoleta vs Sp Luqueno",
-            "timestamp": 1796263257,
-            "eventInfo": {
-                "teamA": "Recoleta",
-                "teamB": "Sp Luqueno",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:57 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/GYYY.m3u8",
-                    "referer": "http://www.fawanews.sc/Recoleta%20vs%20Sp%20Luqueno.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Panama W vs Haiti W",
-            "timestamp": 1796263257,
-            "eventInfo": {
-                "teamA": "Panama W",
-                "teamB": "Haiti W",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 02:00:57 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/afff.m3u8",
-                    "referer": "http://www.fawanews.sc/Panama%20W%20vs%20Haiti%20W.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
