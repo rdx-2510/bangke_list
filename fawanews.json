@@ -1,14 +1,83 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:00:58 PM 03-12-2026",
-    "total_matches": 17,
-    "live_match": 17,
+    "last_update_time": "11:00:57 PM 03-12-2026",
+    "total_matches": 5,
+    "live_match": 5,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Monterrey vs Guadalajara Chivas",
+            "timestamp": 1796338856,
+            "eventInfo": {
+                "teamA": "Monterrey",
+                "teamB": "Guadalajara Chivas",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "03/12/2026 11:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/MPMPMPAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Monterrey%20vs%20Guadalajara%20Chivas.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Aurora vs Independiente",
+            "timestamp": 1796338856,
+            "eventInfo": {
+                "teamA": "Aurora",
+                "teamB": "Independiente",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "03/12/2026 11:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/MPMPMPA.m3u8",
+                    "referer": "http://www.fawanews.sc/Aurora%20vs%20Independiente.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Liverpool M vs Penarol",
+            "timestamp": 1796338857,
+            "eventInfo": {
+                "teamA": "Liverpool M",
+                "teamB": "Penarol",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "03/12/2026 11:00:57 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/MPMPMP.m3u8",
+                    "referer": "http://www.fawanews.sc/Liverpool%20M%20vs%20Penarol.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Rubio Nu vs Cerro Porteno",
-            "timestamp": 1796335252,
+            "timestamp": 1796338857,
             "eventInfo": {
                 "teamA": "Rubio Nu",
                 "teamB": "Cerro Porteno",
@@ -16,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 10:00:52 PM"
+                "startTime": "03/12/2026 11:00:57 PM"
             },
             "streams": [
                 {
@@ -31,7 +100,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Coquimbo vs U De Chile",
-            "timestamp": 1796335252,
+            "timestamp": 1796338857,
             "eventInfo": {
                 "teamA": "Coquimbo",
                 "teamB": "U De Chile",
@@ -39,358 +108,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 10:00:52 PM"
+                "startTime": "03/12/2026 11:00:57 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/GG888AQQQ.m3u8",
                     "referer": "http://www.fawanews.sc/Coquimbo%20vs%20U%20De%20Chile.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Tottenham vs Fulham --- CH 33",
-            "timestamp": 1796335253,
-            "eventInfo": {
-                "teamA": "Tottenham",
-                "teamB": "Fulham --- CH 33",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://play.aarray.cn/rrty/hd-zh-1-4558573_gqzm.m3u8?auth_key=1796336234-0-0-1ad79a9df0262d40c444baff5ece1300&token=b60e1e1b7c4c1d3a&device=4&platform=rrty",
-                    "referer": "http://www.fawanews.sc/Tottenham%20vs%20Fulham%20---%20CH%2033.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Tottenham vs Fulham --- CH 2",
-            "timestamp": 1796335253,
-            "eventInfo": {
-                "teamA": "Tottenham",
-                "teamB": "Fulham --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://live01-cn-ali.kdptepw.cn/live/38399423_tsc.m3u8",
-                    "referer": "http://www.fawanews.sc/Tottenham%20vs%20Fulham%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Juventus vs Sassuolo",
-            "timestamp": 1796335253,
-            "eventInfo": {
-                "teamA": "Juventus",
-                "teamB": "Sassuolo",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/JSSSSA.m3u8",
-                    "referer": "http://www.fawanews.sc/Juventus%20vs%20Sassuolo.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Juventus vs Sassuolo --- CH 33",
-            "timestamp": 1796335254,
-            "eventInfo": {
-                "teamA": "Juventus",
-                "teamB": "Sassuolo --- CH 33",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://play.aarray.cn/rrty/hd-zh-1-4639283_gqzm.m3u8?auth_key=1796335954-0-0-d78b5d81aef3e8eade3716f8235a0371&token=90a03de332e4d907&device=4&platform=rrty",
-                    "referer": "http://www.fawanews.sc/Juventus%20vs%20Sassuolo%20---%20CH%2033.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Juventus vs Sassuolo --- CH 2",
-            "timestamp": 1796335254,
-            "eventInfo": {
-                "teamA": "Juventus",
-                "teamB": "Sassuolo --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://live01-cn-ali.kdptepw.cn/live/47768111_tsc.m3u8",
-                    "referer": "http://www.fawanews.sc/Juventus%20vs%20Sassuolo%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Ajax vs FC Den Bosch",
-            "timestamp": 1796335254,
-            "eventInfo": {
-                "teamA": "Ajax",
-                "teamB": "FC Den Bosch",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/JSSSSAQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Ajax%20vs%20FC%20Den%20Bosch.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Zaragoza vs Burgos CF",
-            "timestamp": 1796335255,
-            "eventInfo": {
-                "teamA": "Zaragoza",
-                "teamB": "Burgos CF",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:55 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/GG888AQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Zaragoza%20vs%20Burgos%20CF.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Jaen vs Valencia",
-            "timestamp": 1796335255,
-            "eventInfo": {
-                "teamA": "Jaen",
-                "teamB": "Valencia",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:55 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/GG888AQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Jaen%20vs%20Valencia.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "CD Coria vs Malaga",
-            "timestamp": 1796335255,
-            "eventInfo": {
-                "teamA": "CD Coria",
-                "teamB": "Malaga",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:55 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/GG888A.m3u8",
-                    "referer": "http://www.fawanews.sc/CD%20Coria%20vs%20Malaga.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Amorebieta vs Osasuna",
-            "timestamp": 1796335256,
-            "eventInfo": {
-                "teamA": "Amorebieta",
-                "teamB": "Osasuna",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:56 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/GG888.m3u8",
-                    "referer": "http://www.fawanews.sc/Amorebieta%20vs%20Osasuna.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Caen vs Cannes",
-            "timestamp": 1796335256,
-            "eventInfo": {
-                "teamA": "Caen",
-                "teamB": "Cannes",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:56 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KIKIKIAAQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Caen%20vs%20Cannes.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Xamax vs Servette",
-            "timestamp": 1796335256,
-            "eventInfo": {
-                "teamA": "Xamax",
-                "teamB": "Servette",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:56 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KIKIKIAAQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Xamax%20vs%20Servette.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Roda JC vs RKAV Volendam",
-            "timestamp": 1796335257,
-            "eventInfo": {
-                "teamA": "Roda JC",
-                "teamB": "RKAV Volendam",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KIKIKIA.m3u8",
-                    "referer": "http://www.fawanews.sc/Roda%20JC%20vs%20RKAV%20Volendam.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Lyngby vs Nordsjaelland",
-            "timestamp": 1796335257,
-            "eventInfo": {
-                "teamA": "Lyngby",
-                "teamB": "Nordsjaelland",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/KIKIKI.m3u8",
-                    "referer": "http://www.fawanews.sc/Lyngby%20vs%20Nordsjaelland.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "SA Bulo Bulo vs GV San Jose",
-            "timestamp": 1796335258,
-            "eventInfo": {
-                "teamA": "SA Bulo Bulo",
-                "teamB": "GV San Jose",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "03/12/2026 10:00:58 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/htttAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/SA%20Bulo%20Bulo%20vs%20GV%20San%20Jose.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
