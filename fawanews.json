@@ -1,14 +1,83 @@
 {
     "name": "Sports Data",
-    "last_update_time": "09:00:55 AM 03-12-2026",
-    "total_matches": 9,
-    "live_match": 9,
+    "last_update_time": "10:00:54 AM 03-12-2026",
+    "total_matches": 13,
+    "live_match": 13,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Italy U17 vs Belgium U17",
+            "timestamp": 1796292050,
+            "eventInfo": {
+                "teamA": "Italy U17",
+                "teamB": "Belgium U17",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "03/12/2026 10:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIII.m3u8",
+                    "referer": "http://www.fawanews.sc/Italy%20U17%20vs%20Belgium%20U17.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Shamal vs Al Arabi",
+            "timestamp": 1796292050,
+            "eventInfo": {
+                "teamA": "Shamal",
+                "teamB": "Al Arabi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "03/12/2026 10:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIIIA.m3u8",
+                    "referer": "http://www.fawanews.sc/Shamal%20vs%20Al%20Arabi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Wahda vs Al Wasl",
+            "timestamp": 1796292050,
+            "eventInfo": {
+                "teamA": "Al Wahda",
+                "teamB": "Al Wasl",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "03/12/2026 10:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/TTTTAAAAAqQQqq.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Wahda%20vs%20Al%20Wasl.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Eyupspor vs Musspor",
-            "timestamp": 1796288452,
+            "timestamp": 1796292051,
             "eventInfo": {
                 "teamA": "Eyupspor",
                 "teamB": "Musspor",
@@ -16,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:52 AM"
+                "startTime": "03/12/2026 10:00:51 AM"
             },
             "streams": [
                 {
@@ -31,7 +100,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Phnom Penh Crown vs Gangwon",
-            "timestamp": 1796288452,
+            "timestamp": 1796292051,
             "eventInfo": {
                 "teamA": "Phnom Penh Crown",
                 "teamB": "Gangwon",
@@ -39,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:52 AM"
+                "startTime": "03/12/2026 10:00:51 AM"
             },
             "streams": [
                 {
@@ -54,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kitchee vs Kuching City FC",
-            "timestamp": 1796288453,
+            "timestamp": 1796292052,
             "eventInfo": {
                 "teamA": "Kitchee",
                 "teamB": "Kuching City FC",
@@ -62,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:53 AM"
+                "startTime": "03/12/2026 10:00:52 AM"
             },
             "streams": [
                 {
@@ -77,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Leczna vs Wisla Plock",
-            "timestamp": 1796288453,
+            "timestamp": 1796292052,
             "eventInfo": {
                 "teamA": "Leczna",
                 "teamB": "Wisla Plock",
@@ -85,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:53 AM"
+                "startTime": "03/12/2026 10:00:52 AM"
             },
             "streams": [
                 {
@@ -100,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Shanghai Shenhua vs Svay Rieng",
-            "timestamp": 1796288453,
+            "timestamp": 1796292052,
             "eventInfo": {
                 "teamA": "Shanghai Shenhua",
                 "teamB": "Svay Rieng",
@@ -108,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:53 AM"
+                "startTime": "03/12/2026 10:00:52 AM"
             },
             "streams": [
                 {
@@ -123,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Machida vs Tampines",
-            "timestamp": 1796288454,
+            "timestamp": 1796292052,
             "eventInfo": {
                 "teamA": "Machida",
                 "teamB": "Tampines",
@@ -131,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:54 AM"
+                "startTime": "03/12/2026 10:00:52 AM"
             },
             "streams": [
                 {
@@ -146,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Lion City vs Tai Po",
-            "timestamp": 1796288454,
+            "timestamp": 1796292053,
             "eventInfo": {
                 "teamA": "Lion City",
                 "teamB": "Tai Po",
@@ -154,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:54 AM"
+                "startTime": "03/12/2026 10:00:53 AM"
             },
             "streams": [
                 {
@@ -168,8 +237,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Adelaide United vs Pathum United",
+            "timestamp": 1796292053,
+            "eventInfo": {
+                "teamA": "Adelaide United",
+                "teamB": "Pathum United",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "03/12/2026 10:00:53 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/TTTT.m3u8",
+                    "referer": "http://www.fawanews.sc/Adelaide%20United%20vs%20Pathum%20United.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Bitlis 1916 vs Kasimpasa",
-            "timestamp": 1796288455,
+            "timestamp": 1796292053,
             "eventInfo": {
                 "teamA": "Bitlis 1916",
                 "teamB": "Kasimpasa",
@@ -177,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:55 AM"
+                "startTime": "03/12/2026 10:00:53 AM"
             },
             "streams": [
                 {
@@ -192,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Pakhtakor vs Sogdiana",
-            "timestamp": 1796288455,
+            "timestamp": 1796292054,
             "eventInfo": {
                 "teamA": "Pakhtakor",
                 "teamB": "Sogdiana",
@@ -200,7 +292,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "03/12/2026 09:00:55 AM"
+                "startTime": "03/12/2026 10:00:54 AM"
             },
             "streams": [
                 {
