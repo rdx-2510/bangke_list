@@ -1,14 +1,60 @@
 {
     "name": "Sports Data",
-    "last_update_time": "08:00:52 AM 06-12-2026",
-    "total_matches": 10,
-    "live_match": 10,
+    "last_update_time": "09:00:50 AM 06-12-2026",
+    "total_matches": 4,
+    "live_match": 4,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Persebaya vs Persib Bandung",
+            "timestamp": 1796547649,
+            "eventInfo": {
+                "teamA": "Persebaya",
+                "teamB": "Persib Bandung",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 09:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/LOLOLO.m3u8",
+                    "referer": "http://www.fawanews.sc/Persebaya%20vs%20Persib%20Bandung.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sekhukhune U23 vs TS Galaxy U23",
+            "timestamp": 1796547650,
+            "eventInfo": {
+                "teamA": "Sekhukhune U23",
+                "teamB": "TS Galaxy U23",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 09:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/K444A.m3u8",
+                    "referer": "http://www.fawanews.sc/Sekhukhune%20U23%20vs%20TS%20Galaxy%20U23.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Machida vs Okayama",
-            "timestamp": 1796544049,
+            "timestamp": 1796547650,
             "eventInfo": {
                 "teamA": "Machida",
                 "teamB": "Okayama",
@@ -16,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 08:00:49 AM"
+                "startTime": "06/12/2026 09:00:50 AM"
             },
             "streams": [
                 {
@@ -31,7 +77,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kashiwa Reysol vs Avispa Fukuoka",
-            "timestamp": 1796544049,
+            "timestamp": 1796547650,
             "eventInfo": {
                 "teamA": "Kashiwa Reysol",
                 "teamB": "Avispa Fukuoka",
@@ -39,197 +85,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 08:00:49 AM"
+                "startTime": "06/12/2026 09:00:50 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.55/hls/UUUUAAQQQ.m3u8",
                     "referer": "http://www.fawanews.sc/Kashiwa%20Reysol%20vs%20Avispa%20Fukuoka.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Sydney FC vs Melbourne Victory",
-            "timestamp": 1796544049,
-            "eventInfo": {
-                "teamA": "Sydney FC",
-                "teamB": "Melbourne Victory",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:49 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/ssssAAAAQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Sydney%20FC%20vs%20Melbourne%20Victory.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Gamba Osaka vs Yokohama F Marinos",
-            "timestamp": 1796544050,
-            "eventInfo": {
-                "teamA": "Gamba Osaka",
-                "teamB": "Yokohama F Marinos",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:50 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/UUUUAAQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Gamba%20Osaka%20vs%20Yokohama%20F%20Marinos.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Sanfrecce Hiroshima vs Vissel Kobe",
-            "timestamp": 1796544050,
-            "eventInfo": {
-                "teamA": "Sanfrecce Hiroshima",
-                "teamB": "Vissel Kobe",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:50 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/UUUUAAQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Sanfrecce%20Hiroshima%20vs%20Vissel%20Kobe.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Gangwon vs Seoul",
-            "timestamp": 1796544050,
-            "eventInfo": {
-                "teamA": "Gangwon",
-                "teamB": "Seoul",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:50 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/UUUUAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Gangwon%20vs%20Seoul.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Daejeon vs Ulsan HD",
-            "timestamp": 1796544051,
-            "eventInfo": {
-                "teamA": "Daejeon",
-                "teamB": "Ulsan HD",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:51 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/UUUUA.m3u8",
-                    "referer": "http://www.fawanews.sc/Daejeon%20vs%20Ulsan%20HD.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Jeonbuk vs Incheon",
-            "timestamp": 1796544051,
-            "eventInfo": {
-                "teamA": "Jeonbuk",
-                "teamB": "Incheon",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:51 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/UUUU.m3u8",
-                    "referer": "http://www.fawanews.sc/Jeonbuk%20vs%20Incheon.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Cruz Azul vs Toluca",
-            "timestamp": 1796544051,
-            "eventInfo": {
-                "teamA": "Cruz Azul",
-                "teamB": "Toluca",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:51 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/ssssAAAAQQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Cruz%20Azul%20vs%20Toluca.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Wellington Phoenix vs Adelaide United",
-            "timestamp": 1796544052,
-            "eventInfo": {
-                "teamA": "Wellington Phoenix",
-                "teamB": "Adelaide United",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "06/12/2026 08:00:52 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/ssssAAAAQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Wellington%20Phoenix%20vs%20Adelaide%20United.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
