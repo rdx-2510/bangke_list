@@ -1,14 +1,152 @@
 {
     "name": "Sports Data",
-    "last_update_time": "11:00:57 AM 06-12-2026",
-    "total_matches": 21,
-    "live_match": 21,
+    "last_update_time": "12:01:02 PM 06-12-2026",
+    "total_matches": 27,
+    "live_match": 27,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Burnley vs Preston",
+            "timestamp": 1796558454,
+            "eventInfo": {
+                "teamA": "Burnley",
+                "teamB": "Preston",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 12:00:54 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Burnley%20vs%20Preston.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Bohemians vs Zlin",
+            "timestamp": 1796558455,
+            "eventInfo": {
+                "teamA": "Bohemians",
+                "teamB": "Zlin",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 12:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Bohemians%20vs%20Zlin.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sloga Meridian vs FK Sarajevo",
+            "timestamp": 1796558455,
+            "eventInfo": {
+                "teamA": "Sloga Meridian",
+                "teamB": "FK Sarajevo",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 12:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AA.m3u8",
+                    "referer": "http://www.fawanews.sc/Sloga%20Meridian%20vs%20FK%20Sarajevo.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Ararat vs Noah",
+            "timestamp": 1796558455,
+            "eventInfo": {
+                "teamA": "Ararat",
+                "teamB": "Noah",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 12:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555AAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Ararat%20vs%20Noah.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Buriram vs Port FC",
+            "timestamp": 1796558456,
+            "eventInfo": {
+                "teamA": "Buriram",
+                "teamB": "Port FC",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 12:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/ACCCCQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Buriram%20vs%20Port%20FC.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Xorazm Urganch vs Bunyodkor",
+            "timestamp": 1796558456,
+            "eventInfo": {
+                "teamA": "Xorazm Urganch",
+                "teamB": "Bunyodkor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "06/12/2026 12:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/G555.m3u8",
+                    "referer": "http://www.fawanews.sc/Xorazm%20Urganch%20vs%20Bunyodkor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Genoa vs Torino",
-            "timestamp": 1796554851,
+            "timestamp": 1796558456,
             "eventInfo": {
                 "teamA": "Genoa",
                 "teamB": "Torino",
@@ -16,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:51 AM"
+                "startTime": "06/12/2026 12:00:56 PM"
             },
             "streams": [
                 {
@@ -31,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kerala Blasters vs Churchill Brothers",
-            "timestamp": 1796554851,
+            "timestamp": 1796558457,
             "eventInfo": {
                 "teamA": "Kerala Blasters",
                 "teamB": "Churchill Brothers",
@@ -39,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:51 AM"
+                "startTime": "06/12/2026 12:00:57 PM"
             },
             "streams": [
                 {
@@ -54,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Fakel Voronezh vs FK Rostov",
-            "timestamp": 1796554852,
+            "timestamp": 1796558457,
             "eventInfo": {
                 "teamA": "Fakel Voronezh",
                 "teamB": "FK Rostov",
@@ -62,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:52 AM"
+                "startTime": "06/12/2026 12:00:57 PM"
             },
             "streams": [
                 {
@@ -77,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Ratchaburi vs Uthai Thani",
-            "timestamp": 1796554852,
+            "timestamp": 1796558457,
             "eventInfo": {
                 "teamA": "Ratchaburi",
                 "teamB": "Uthai Thani",
@@ -85,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:52 AM"
+                "startTime": "06/12/2026 12:00:57 PM"
             },
             "streams": [
                 {
@@ -100,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Heerenveen vs SC Cambuur",
-            "timestamp": 1796554852,
+            "timestamp": 1796558457,
             "eventInfo": {
                 "teamA": "Heerenveen",
                 "teamB": "SC Cambuur",
@@ -108,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:52 AM"
+                "startTime": "06/12/2026 12:00:57 PM"
             },
             "streams": [
                 {
@@ -123,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Radomiak Radom vs Rakow",
-            "timestamp": 1796554853,
+            "timestamp": 1796558458,
             "eventInfo": {
                 "teamA": "Radomiak Radom",
                 "teamB": "Rakow",
@@ -131,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:53 AM"
+                "startTime": "06/12/2026 12:00:58 PM"
             },
             "streams": [
                 {
@@ -146,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Shanghai Port vs Yunnan Yukun",
-            "timestamp": 1796554853,
+            "timestamp": 1796558458,
             "eventInfo": {
                 "teamA": "Shanghai Port",
                 "teamB": "Yunnan Yukun",
@@ -154,7 +292,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:53 AM"
+                "startTime": "06/12/2026 12:00:58 PM"
             },
             "streams": [
                 {
@@ -169,7 +307,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Polonia Warszawa vs Podbeskidzie",
-            "timestamp": 1796554853,
+            "timestamp": 1796558458,
             "eventInfo": {
                 "teamA": "Polonia Warszawa",
                 "teamB": "Podbeskidzie",
@@ -177,7 +315,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:53 AM"
+                "startTime": "06/12/2026 12:00:58 PM"
             },
             "streams": [
                 {
@@ -192,7 +330,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Portimonense vs Felgueiras",
-            "timestamp": 1796554854,
+            "timestamp": 1796558459,
             "eventInfo": {
                 "teamA": "Portimonense",
                 "teamB": "Felgueiras",
@@ -200,7 +338,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:54 AM"
+                "startTime": "06/12/2026 12:00:59 PM"
             },
             "streams": [
                 {
@@ -215,7 +353,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Song Lam Nghe An vs Thanh Hoa",
-            "timestamp": 1796554854,
+            "timestamp": 1796558459,
             "eventInfo": {
                 "teamA": "Song Lam Nghe An",
                 "teamB": "Thanh Hoa",
@@ -223,7 +361,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:54 AM"
+                "startTime": "06/12/2026 12:00:59 PM"
             },
             "streams": [
                 {
@@ -238,7 +376,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Phu Dong Ninh Binh vs Cong An Ha Noi",
-            "timestamp": 1796554854,
+            "timestamp": 1796558459,
             "eventInfo": {
                 "teamA": "Phu Dong Ninh Binh",
                 "teamB": "Cong An Ha Noi",
@@ -246,7 +384,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:54 AM"
+                "startTime": "06/12/2026 12:00:59 PM"
             },
             "streams": [
                 {
@@ -261,7 +399,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Dynamo Kyiv vs FC Kharkiv",
-            "timestamp": 1796554855,
+            "timestamp": 1796558460,
             "eventInfo": {
                 "teamA": "Dynamo Kyiv",
                 "teamB": "FC Kharkiv",
@@ -269,7 +407,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:55 AM"
+                "startTime": "06/12/2026 12:01:00 PM"
             },
             "streams": [
                 {
@@ -284,7 +422,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Chiangrai Utd vs Ayutthaya Utd",
-            "timestamp": 1796554855,
+            "timestamp": 1796558460,
             "eventInfo": {
                 "teamA": "Chiangrai Utd",
                 "teamB": "Ayutthaya Utd",
@@ -292,7 +430,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:55 AM"
+                "startTime": "06/12/2026 12:01:00 PM"
             },
             "streams": [
                 {
@@ -307,7 +445,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Arda vs Dunav Ruse",
-            "timestamp": 1796554855,
+            "timestamp": 1796558460,
             "eventInfo": {
                 "teamA": "Arda",
                 "teamB": "Dunav Ruse",
@@ -315,7 +453,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:55 AM"
+                "startTime": "06/12/2026 12:01:00 PM"
             },
             "streams": [
                 {
@@ -330,7 +468,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Orlando Pirates U23 vs Mamelodi Sundowns U23",
-            "timestamp": 1796554856,
+            "timestamp": 1796558461,
             "eventInfo": {
                 "teamA": "Orlando Pirates U23",
                 "teamB": "Mamelodi Sundowns U23",
@@ -338,7 +476,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:56 AM"
+                "startTime": "06/12/2026 12:01:01 PM"
             },
             "streams": [
                 {
@@ -353,7 +491,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Erzurumspor vs Kocaelispor",
-            "timestamp": 1796554856,
+            "timestamp": 1796558461,
             "eventInfo": {
                 "teamA": "Erzurumspor",
                 "teamB": "Kocaelispor",
@@ -361,7 +499,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:56 AM"
+                "startTime": "06/12/2026 12:01:01 PM"
             },
             "streams": [
                 {
@@ -376,7 +514,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kayserispor vs Bodrumspor",
-            "timestamp": 1796554856,
+            "timestamp": 1796558461,
             "eventInfo": {
                 "teamA": "Kayserispor",
                 "teamB": "Bodrumspor",
@@ -384,7 +522,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:56 AM"
+                "startTime": "06/12/2026 12:01:01 PM"
             },
             "streams": [
                 {
@@ -399,7 +537,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Batman Petrolspor vs Keciorengucu",
-            "timestamp": 1796554857,
+            "timestamp": 1796558461,
             "eventInfo": {
                 "teamA": "Batman Petrolspor",
                 "teamB": "Keciorengucu",
@@ -407,7 +545,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:57 AM"
+                "startTime": "06/12/2026 12:01:01 PM"
             },
             "streams": [
                 {
@@ -422,7 +560,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Shamakhi vs Kapaz",
-            "timestamp": 1796554857,
+            "timestamp": 1796558462,
             "eventInfo": {
                 "teamA": "Shamakhi",
                 "teamB": "Kapaz",
@@ -430,7 +568,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:57 AM"
+                "startTime": "06/12/2026 12:01:02 PM"
             },
             "streams": [
                 {
@@ -445,7 +583,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "FC Bacau vs Chindia Targoviste",
-            "timestamp": 1796554857,
+            "timestamp": 1796558462,
             "eventInfo": {
                 "teamA": "FC Bacau",
                 "teamB": "Chindia Targoviste",
@@ -453,7 +591,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:57 AM"
+                "startTime": "06/12/2026 12:01:02 PM"
             },
             "streams": [
                 {
@@ -468,7 +606,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Termez Surkhon vs Kokand 1912",
-            "timestamp": 1796554857,
+            "timestamp": 1796558462,
             "eventInfo": {
                 "teamA": "Termez Surkhon",
                 "teamB": "Kokand 1912",
@@ -476,7 +614,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "06/12/2026 11:00:57 AM"
+                "startTime": "06/12/2026 12:01:02 PM"
             },
             "streams": [
                 {
