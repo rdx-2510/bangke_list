@@ -1,14 +1,152 @@
 {
     "name": "Sports Data",
-    "last_update_time": "12:00:51 PM 07-12-2026",
-    "total_matches": 6,
-    "live_match": 6,
+    "last_update_time": "01:01:01 PM 07-12-2026",
+    "total_matches": 11,
+    "live_match": 11,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Italy U17 vs Brazil U17",
+            "timestamp": 1796648459,
+            "eventInfo": {
+                "teamA": "Italy U17",
+                "teamB": "Brazil U17",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "07/12/2026 01:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QQQQAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Italy%20U17%20vs%20Brazil%20U17.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Mardin 1969 vs Sariyer",
+            "timestamp": 1796648459,
+            "eventInfo": {
+                "teamA": "Mardin 1969",
+                "teamB": "Sariyer",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "07/12/2026 01:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QQQQAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Mardin%201969%20vs%20Sariyer.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Igdir FK vs Sivasspor",
+            "timestamp": 1796648459,
+            "eventInfo": {
+                "teamA": "Igdir FK",
+                "teamB": "Sivasspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "07/12/2026 01:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QQQQAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Igdir%20FK%20vs%20Sivasspor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Pakhtakor vs Tractor",
+            "timestamp": 1796648460,
+            "eventInfo": {
+                "teamA": "Pakhtakor",
+                "teamB": "Tractor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "07/12/2026 01:01:00 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QQQQAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Pakhtakor%20vs%20Tractor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Abha vs Al Kholood",
+            "timestamp": 1796648460,
+            "eventInfo": {
+                "teamA": "Abha",
+                "teamB": "Al Kholood",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "07/12/2026 01:01:00 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QQQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Abha%20vs%20Al%20Kholood.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Japan U17 vs France U17",
+            "timestamp": 1796648460,
+            "eventInfo": {
+                "teamA": "Japan U17",
+                "teamB": "France U17",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "07/12/2026 01:01:00 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Japan%20U17%20vs%20France%20U17.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Radnicki Nis vs IMT Novi Beograd",
-            "timestamp": 1796644850,
+            "timestamp": 1796648460,
             "eventInfo": {
                 "teamA": "Radnicki Nis",
                 "teamB": "IMT Novi Beograd",
@@ -16,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "07/12/2026 12:00:50 PM"
+                "startTime": "07/12/2026 01:01:00 PM"
             },
             "streams": [
                 {
@@ -31,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Prachuap vs Pathum United",
-            "timestamp": 1796644851,
+            "timestamp": 1796648461,
             "eventInfo": {
                 "teamA": "Prachuap",
                 "teamB": "Pathum United",
@@ -39,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "07/12/2026 12:00:51 PM"
+                "startTime": "07/12/2026 01:01:01 PM"
             },
             "streams": [
                 {
@@ -54,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Da Nang vs Viettel",
-            "timestamp": 1796644851,
+            "timestamp": 1796648461,
             "eventInfo": {
                 "teamA": "Da Nang",
                 "teamB": "Viettel",
@@ -62,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "07/12/2026 12:00:51 PM"
+                "startTime": "07/12/2026 01:01:01 PM"
             },
             "streams": [
                 {
@@ -77,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Veres-Rivne vs Livyi Bereg",
-            "timestamp": 1796644851,
+            "timestamp": 1796648461,
             "eventInfo": {
                 "teamA": "Veres-Rivne",
                 "teamB": "Livyi Bereg",
@@ -85,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "07/12/2026 12:00:51 PM"
+                "startTime": "07/12/2026 01:01:01 PM"
             },
             "streams": [
                 {
@@ -100,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "FK Zorya Luhansk vs Kudrivka",
-            "timestamp": 1796644851,
+            "timestamp": 1796648461,
             "eventInfo": {
                 "teamA": "FK Zorya Luhansk",
                 "teamB": "Kudrivka",
@@ -108,36 +246,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "07/12/2026 12:00:51 PM"
+                "startTime": "07/12/2026 01:01:01 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.44/hls/HHHHA.m3u8",
                     "referer": "http://www.fawanews.sc/FK%20Zorya%20Luhansk%20vs%20Kudrivka.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Araz vs Qarabag",
-            "timestamp": 1796644851,
-            "eventInfo": {
-                "teamA": "Araz",
-                "teamB": "Qarabag",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "07/12/2026 12:00:51 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/HHHH.m3u8",
-                    "referer": "http://www.fawanews.sc/Araz%20vs%20Qarabag.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
