@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:00:52 AM 08-12-2026",
-    "total_matches": 4,
-    "live_match": 4,
+    "last_update_time": "11:00:58 AM 08-12-2026",
+    "total_matches": 10,
+    "live_match": 10,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Napoli U19 vs Club Brugge U19",
-            "timestamp": 1796724051,
+            "timestamp": 1796727656,
             "eventInfo": {
                 "teamA": "Napoli U19",
                 "teamB": "Club Brugge U19",
@@ -16,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "08/12/2026 10:00:51 AM"
+                "startTime": "08/12/2026 11:00:56 AM"
             },
             "streams": [
                 {
@@ -30,8 +30,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Badalona W vs Valencia W",
+            "timestamp": 1796727656,
+            "eventInfo": {
+                "teamA": "Badalona W",
+                "teamB": "Valencia W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "08/12/2026 11:00:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/KFFFA.m3u8",
+                    "referer": "http://www.fawanews.sc/Badalona%20W%20vs%20Valencia%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Benevento vs Padova",
-            "timestamp": 1796724052,
+            "timestamp": 1796727656,
             "eventInfo": {
                 "teamA": "Benevento",
                 "teamB": "Padova",
@@ -39,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "08/12/2026 10:00:52 AM"
+                "startTime": "08/12/2026 11:00:56 AM"
             },
             "streams": [
                 {
@@ -53,8 +76,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Phichit United vs Chonburi",
+            "timestamp": 1796727657,
+            "eventInfo": {
+                "teamA": "Phichit United",
+                "teamB": "Chonburi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "08/12/2026 11:00:57 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JUJUJUAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Phichit%20United%20vs%20Chonburi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Barcelona U19 vs Manchester City U19",
-            "timestamp": 1796724052,
+            "timestamp": 1796727657,
             "eventInfo": {
                 "teamA": "Barcelona U19",
                 "teamB": "Manchester City U19",
@@ -62,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "08/12/2026 10:00:52 AM"
+                "startTime": "08/12/2026 11:00:57 AM"
             },
             "streams": [
                 {
@@ -77,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "AEK U19 vs Galatasaray U19",
-            "timestamp": 1796724052,
+            "timestamp": 1796727657,
             "eventInfo": {
                 "teamA": "AEK U19",
                 "teamB": "Galatasaray U19",
@@ -85,13 +131,105 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "08/12/2026 10:00:52 AM"
+                "startTime": "08/12/2026 11:00:57 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.55/hls/GTGTGT.m3u8",
                     "referer": "http://www.fawanews.sc/AEK%20U19%20vs%20Galatasaray%20U19.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Athletic Bilbao W vs Alaves W",
+            "timestamp": 1796727658,
+            "eventInfo": {
+                "teamA": "Athletic Bilbao W",
+                "teamB": "Alaves W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "08/12/2026 11:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/KFFF.m3u8",
+                    "referer": "http://www.fawanews.sc/Athletic%20Bilbao%20W%20vs%20Alaves%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Thap Luang United vs Bangkok Utd",
+            "timestamp": 1796727658,
+            "eventInfo": {
+                "teamA": "Thap Luang United",
+                "teamB": "Bangkok Utd",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "08/12/2026 11:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JUJUJUAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Thap%20Luang%20United%20vs%20Bangkok%20Utd.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Khonkaen FC vs Sukhothai",
+            "timestamp": 1796727658,
+            "eventInfo": {
+                "teamA": "Khonkaen FC",
+                "teamB": "Sukhothai",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "08/12/2026 11:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JUJUJUA.m3u8",
+                    "referer": "http://www.fawanews.sc/Khonkaen%20FC%20vs%20Sukhothai.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Burapha United vs Rasisalai Utd",
+            "timestamp": 1796727658,
+            "eventInfo": {
+                "teamA": "Burapha United",
+                "teamB": "Rasisalai Utd",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "08/12/2026 11:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JUJUJU.m3u8",
+                    "referer": "http://www.fawanews.sc/Burapha%20United%20vs%20Rasisalai%20Utd.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
