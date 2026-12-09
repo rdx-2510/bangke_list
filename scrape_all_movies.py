@@ -7,7 +7,7 @@ import random
 from concurrent.futures import ThreadPoolExecutor
 import requests
 
-# === KONFIGURASI TMDB UNTUK POSTER & RATING ASLI ===
+# === KONFIGURASI TMDB UNTUK POSTER, BACKDROP & RATING ASLI ===
 TMDB_API_KEY = os.getenv("TMDB_API_KEY")
 OUTPUT_FILE = "pelem.json"
 
@@ -48,11 +48,11 @@ AD_DOMAINS = [
 
 def fetch_tmdb_details(title, year="", is_tv=False):
     """
-    Mencari poster & rating asli dari TMDb dengan toleransi perbedaan tahun rilis.
-    Mengembalikan tuple: (poster_url, rating_str)
+    Mencari poster (portrait), backdrop (landscape 16:9), & rating asli dari TMDb.
+    Mengembalikan tuple: (poster_url, backdrop_url, rating_str)
     """
     if not TMDB_API_KEY or TMDB_API_KEY == "MASUKKAN_API_KEY_TMDB_KAMU_DISINI":
-        return "", ""
+        return "", "", ""
 
     clean_title = re.sub(r'(?i)(Season \d+|Episode \d+)', '', title).strip()
     search_type = "tv" if is_tv else "movie"
@@ -69,6 +69,10 @@ def fetch_tmdb_details(title, year="", is_tv=False):
     def extract_info(result_item):
         poster_path = result_item.get("poster_path")
         poster_url = f"https://image.tmdb.org/t/p/w500{poster_path}" if poster_path else ""
+
+        backdrop_path = result_item.get("backdrop_path")
+        backdrop_url = f"https://image.tmdb.org/t/p/w780{backdrop_path}" if backdrop_path else ""
+
         vote_avg = result_item.get("vote_average")
         rating_str = ""
         try:
@@ -76,7 +80,7 @@ def fetch_tmdb_details(title, year="", is_tv=False):
                 rating_str = f"{float(vote_avg):.1f}"
         except Exception:
             pass
-        return poster_url, rating_str
+        return poster_url, backdrop_url, rating_str
 
     try:
         res = requests.get(url_with_year, timeout=5)
@@ -95,7 +99,7 @@ def fetch_tmdb_details(title, year="", is_tv=False):
     except Exception:
         pass
 
-    return "", ""
+    return "", "", ""
 
 
 def process_single_movie(movie_url):
@@ -124,8 +128,9 @@ def process_single_movie(movie_url):
         poster_match = re.search(r'<meta property="og:image" content="([^"]+)"', res.text)
         original_poster = poster_match.group(1) if poster_match else ''
 
-        tmdb_poster, tmdb_rating = fetch_tmdb_details(title, year, content_type == "series")
+        tmdb_poster, tmdb_backdrop, tmdb_rating = fetch_tmdb_details(title, year, content_type == "series")
         final_poster = tmdb_poster if tmdb_poster else original_poster
+        final_backdrop = tmdb_backdrop if tmdb_backdrop else final_poster
 
         # Prioritaskan rating dari TMDb; fallback ke IMDb di halaman web (abaikan rating widget 1.5)
         rating = tmdb_rating if tmdb_rating else '0.0'
@@ -194,8 +199,9 @@ def process_single_movie(movie_url):
             return {
                 'title': title, 'type': content_type, 'year': year, 'rating': rating,
                 'duration': duration, 'country': country, 'director': director, 'cast': cast,
-                'synopsis': synopsis, 'genres': genres, 'poster': final_poster, 'url': movie_url,
-                'embed_url': embed_url, 'servers': servers
+                'synopsis': synopsis, 'genres': genres,
+                'poster': final_poster, 'backdrop': final_backdrop,
+                'url': movie_url, 'embed_url': embed_url, 'servers': servers
             }
     except Exception:
         pass
@@ -298,16 +304,20 @@ def scrape_pusatfilm():
         if not current_poster or "pusatfilm21" in current_poster or "image.tmdb.org" not in current_poster:
             item['poster'] = ""
 
-    # Perbarui rating film lama yang masih '1.5' atau '0.0' langsung lewat TMDb API
-    items_need_rating = [
+    # Perbarui rating, poster, & backdrop film lama lewat TMDb API
+    items_need_tmdb = [
         item for item in movies_data
-        if item.get('rating') in ('', '0.0', '1.5', None) and item.get('title')
+        if item.get('title') and (
+            item.get('rating') in ('', '0.0', '1.5', None)
+            or not item.get('backdrop')
+            or "image.tmdb.org" not in item.get('backdrop', '')
+        )
     ]
-    if items_need_rating:
-        print(f"[*] Memperbarui rating TMDb untuk {len(items_need_rating)} film lama...")
+    if items_need_tmdb:
+        print(f"[*] Memperbarui rating & backdrop TMDb untuk {len(items_need_tmdb)} film lama...")
 
         def refresh_tmdb_item(item):
-            poster, rating = fetch_tmdb_details(
+            poster, backdrop, rating = fetch_tmdb_details(
                 item.get('title', ''),
                 item.get('year', ''),
                 item.get('type') == 'series'
@@ -318,10 +328,14 @@ def scrape_pusatfilm():
                 item['rating'] = '0.0'
             if poster and not item.get('poster'):
                 item['poster'] = poster
+            if backdrop:
+                item['backdrop'] = backdrop
+            elif not item.get('backdrop'):
+                item['backdrop'] = item.get('poster', '')
 
         with ThreadPoolExecutor(max_workers=8) as executor:
-            list(executor.map(refresh_tmdb_item, items_need_rating))
-        print("[✓] Pembaruan rating film lama selesai.")
+            list(executor.map(refresh_tmdb_item, items_need_tmdb))
+        print("[✓] Pembaruan rating & backdrop film lama selesai.")
 
     processed_urls = {item.get('url') for item in movies_data if item.get('url')}
     latest_urls_ordered = []
