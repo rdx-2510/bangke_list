@@ -70,3 +70,10 @@ jobs:
           else
             echo "⏭️ [Movies] Dilewati (hanya jalan jam 07:00 WIB)"
           fi
+
+          # 5. TV NASIONAL (Tiap 6 jam sekali: 01, 07, 13, 19 WIB di menit 00..14)
+          if [[ "$FORCE" == "true" ]] || ([[ "$JAM" =~ ^(01|07|13|19)$ ]] && [[ $((10#$MENIT)) -lt 15 ]]); then
+            trigger_wf "TV Nasional (tv_nasional.yml)" "rdx-2510/bangke_list" "tv_nasional.yml" "main"
+          else
+            echo "⏭️ [TV Nasional] Dilewati (bukan jadwal 6 jam sekali: 01/07/13/19 WIB)"
+          fi
