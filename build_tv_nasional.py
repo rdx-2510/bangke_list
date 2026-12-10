@@ -21,8 +21,16 @@ SOURCES = [
     ),
 ]
 
+# URL raw playlist .m3u tambahan
+EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
+    (
+        "lokal_campur",
+        "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
+        "IPTV%20Lokal%20Campur%20(SFILE.MOBI).m3u",
+    ),
+]
+
 # Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
-# Format: "slug": [{"label": "...", "url": "...", "referer": "", "user_agent": "", "drm": False}]
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "sctv": [],
     # "rcti": [],
@@ -42,16 +50,16 @@ TARGET_CHANNELS = [
     ("ANTV", "antv", ["antv"]),
     ("SCTV", "sctv", ["sctv"]),
     ("RCTI", "rcti", ["rcti"]),
-    ("MNCTV", "mnctv", ["mnctv", "mnc tv"]),
+    ("MNCTV", "mnctv", ["mnctv", "mnc tv", "mnc-tv", "mnc_tv"]),
     ("METROTV", "metrotv", ["metro tv", "metrotv"]),
-    ("GTV", "gtv", ["gtv"]),
+    ("GTV", "gtv", ["gtv", "global tv"]),
     ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia", "cnn"]),
     ("TVRI SPORTS", "tvri_sports", ["tvri sport", "tvri sports"]),
     ("TVRI NASIONAL", "tvri_nasional", ["tvri nasional", "tvri"]),
     ("INDOSIAR", "indosiar", ["indosiar"]),
     ("KOMPASTV", "kompastv", ["kompas tv", "kompastv"]),
     ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
-    ("INEWS", "inews", ["inews", "i news", "i-news"]),
+    ("INEWS", "inews", ["inews", "i news", "i-news", "inews+"]),
 ]
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
@@ -191,7 +199,7 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
     if slug == "cnn_indonesia":
         return "cnn indonesia" in combined or combined.strip() == "cnn"
     if slug == "inews":
-        return any(k in combined for k in ["inews", "i news", "i-news"])
+        return any(k in combined for k in ["inews", "i news", "i-news", "inews+"])
 
     return any(kw in combined for kw in keywords)
 
@@ -281,7 +289,6 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     u = (url or "").lower()
     txt = (sample_text or "").lstrip().lower()
 
-    # Tolak halaman HTML/error page yang kadang mengembalikan HTTP 200 tapi bukan stream
     if "text/html" in ct or txt.startswith("<!doctype html") or txt.startswith("<html"):
         return False
 
@@ -329,8 +336,14 @@ def check_url(item: dict):
 
 
 def main():
+    active_sources = list(SOURCES) + [
+        (name.strip(), url.strip())
+        for name, url in EXTRA_M3U_SOURCES
+        if name and url and url.strip()
+    ]
+
     all_items = []
-    for src_name, src_url in SOURCES:
+    for src_name, src_url in active_sources:
         try:
             resp = requests.get(src_url, headers={"User-Agent": DEFAULT_UA}, timeout=20)
             print(f"[{src_name}] HTTP {resp.status_code}")
