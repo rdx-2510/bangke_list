@@ -74,12 +74,30 @@ def parse_extinf_attrs(extinf_line: str):
 def match_channel(raw_title: str, url: str):
     t = raw_title.lower()
     u = url.lower()
+    combined = f"{t} {u}"
 
-    if "ugtv" in t or "ugtv" in u or "gunadarma" in t or "gunadarma" in u:
+    if "ugtv" in combined or "gunadarma" in combined:
         return None
 
-    if "tvri" in t or "tvri" in u:
-        if any(k in t or k in u for k in ["sport", "sports", "sporthd"]):
+    # Hindari stream kanal iNews India / Telugu nyangkut ke INEWS Indonesia
+    india_news_markers = [
+        "telugu",
+        "hyderabad",
+        "andhra",
+        "telangana",
+        "ghmc",
+        "kcr",
+        "brs",
+        "inews telugu",
+        "i news telugu",
+    ]
+    if ("inews" in combined or "i news" in combined or "i-news" in combined) and any(
+        m in combined for m in india_news_markers
+    ):
+        return None
+
+    if "tvri" in combined:
+        if any(k in combined for k in ["sport", "sports", "sporthd"]):
             return "TVRI SPORTS"
         return "TVRI NASIONAL"
 
