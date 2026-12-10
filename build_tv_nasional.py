@@ -42,6 +42,15 @@ TARGET_CHANNELS = [
     ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
 ]
 
+# Isi URL gambar langsung (.png / .jpg / .webp) jika ingin mengunci logo tertentu secara pasti
+MANUAL_LOGO_OVERRIDES: dict[str, str] = {
+    # "sctv": "https://...",
+    # "tvone": "https://...",
+    # "metrotv": "https://...",
+    # "gtv": "https://...",
+    # "antv": "https://...",
+}
+
 DEFAULT_UA = (
     "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
@@ -145,9 +154,24 @@ def parse_m3u(text: str, source_name: str):
     return candidates
 
 
+def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> bool:
+    combined = " ".join(names).lower()
+    if not combined.strip():
+        return False
+
+    if slug == "tvri_sports":
+        return "tvri" in combined and ("sport" in combined or "sports" in combined)
+    if slug == "tvri_nasional":
+        return "tvri" in combined and "sport" not in combined and "sports" not in combined
+    if slug == "cnn_indonesia":
+        return "cnn indonesia" in combined or combined.strip() == "cnn"
+
+    return any(kw in combined for kw in keywords)
+
+
 def fetch_iptv_org_logos() -> dict:
-    """Ambil peta logo otomatis dari API publik iptv-org per slug channel."""
-    logo_map = {}
+    """Ambil peta logo dari API iptv-org dengan fokus channel Indonesia dan pencocokan lebih ketat."""
+    logo_map: dict[str, str] = {}
     try:
         ch_resp = requests.get(
             IPTV_ORG_CHANNELS_URL, headers={"User-Agent": DEFAULT_UA}, timeout=20
@@ -161,50 +185,55 @@ def fetch_iptv_org_logos() -> dict:
         channels_data = ch_resp.json()
         logos_data = lg_resp.json()
 
-        # Petakan channel id -> daftar nama/alias di negara ID
-        id_to_names = {}
+        id_channel_names: dict[str, list[str]] = {}
+        fallback_channel_names: dict[str, list[str]] = {}
+
         for ch in channels_data:
             cid = ch.get("id", "")
             if not cid:
                 continue
             names = [ch.get("name", "")] + (ch.get("alt_names") or [])
-            id_to_names[cid] = [n.lower() for n in names if n]
+            clean_names = [n.strip().lower() for n in names if isinstance(n, str) and n.strip()]
+            if not clean_names:
+                continue
 
-        # Kumpulkan kandidat logo per channel id
-        logos_by_cid = {}
+            if (ch.get("country") or "").upper() == "ID":
+                id_channel_names[cid] = clean_names
+            else:
+                fallback_channel_names[cid] = clean_names
+
+        logos_by_cid: dict[str, list[dict]] = {}
         for lg in logos_data:
             cid = lg.get("channel", "")
-            url = lg.get("url", "")
+            url = (lg.get("url") or "").strip()
             if cid and url:
                 logos_by_cid.setdefault(cid, []).append(lg)
 
-        for label, slug, keywords in TARGET_CHANNELS:
-            matched_cids = []
-            for cid, names in id_to_names.items():
-                combined_names = " ".join(names)
-                if slug == "tvri_sports":
-                    if "tvri" in combined_names and "sport" in combined_names:
-                        matched_cids.append(cid)
-                elif slug == "tvri_nasional":
-                    if "tvri" in combined_names and "sport" not in combined_names:
-                        matched_cids.append(cid)
-                else:
-                    if any(kw in combined_names for kw in keywords):
-                        matched_cids.append(cid)
+        for _, slug, keywords in TARGET_CHANNELS:
+            matched_cids = [
+                cid for cid, names in id_channel_names.items()
+                if _channel_matches_slug(slug, keywords, names)
+            ]
+            if not matched_cids:
+                matched_cids = [
+                    cid for cid, names in fallback_channel_names.items()
+                    if _channel_matches_slug(slug, keywords, names)
+                ]
 
-            candidates = []
+            candidates: list[tuple[int, str]] = []
             for cid in matched_cids:
                 for lg in logos_by_cid.get(cid, []):
                     fmt = (lg.get("format") or "").lower()
-                    url = lg.get("url", "")
-                    # Hindari SVG bila memungkinkan karena lebih mudah di-render ImageView biasa
-                    if fmt == "svg" or url.lower().endswith(".svg"):
+                    url = (lg.get("url") or "").strip()
+                    if not url or fmt == "svg" or url.lower().endswith(".svg"):
                         continue
-                    # Prioritaskan logo terang/putih untuk latar gelap BangkeTV
-                    tags = " ".join([str(lg.get("tags") or ""), str(url)]).lower()
+
+                    tags = " ".join([str(lg.get("tags") or ""), url]).lower()
                     score = 0
                     if "white" in tags or "light" in tags:
-                        score -= 2
+                        score -= 3
+                    if "horizontal" in tags or "landscape" in tags:
+                        score -= 1
                     if (lg.get("width") or 0) >= 200:
                         score -= 1
                     candidates.append((score, url))
@@ -297,7 +326,10 @@ def main():
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
 
-        final_logo = m3u_logo or auto_logos.get(slug, "")
+        api_logo = auto_logos.get(slug, "")
+        override_logo = MANUAL_LOGO_OVERRIDES.get(slug, "").strip()
+        final_logo = override_logo or api_logo or m3u_logo
+
         ch_status = "active" if active_servers else "needs_check"
         print(
             f"- {label:<14} | {ch_status:<11} | "
