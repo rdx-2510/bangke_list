@@ -2,31 +2,33 @@
   {
     "id": "transtv",
     "name": "TRANSTV",
-    "status": "active",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/62/Trans_TV_2013.svg/960px-Trans_TV_2013.svg.png",
+    "status": "needs_check",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (200)",
+        "label": "Server 1 · yositapjani (0)",
         "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
-        "label": "Server 2 · iptv_org_id (200)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       }
     ]
   },
   {
     "id": "trans7",
     "name": "TRANS7",
+    "logo": "https://i.imgur.com/fAbGImS.png",
     "status": "active",
     "servers": [
       {
@@ -39,19 +41,20 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (200)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       }
     ]
   },
   {
     "id": "tvone",
     "name": "TVONE",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvOne_2023.svg/960px-TvOne_2023.svg.png",
     "status": "active",
     "servers": [
       {
@@ -77,6 +80,7 @@
   {
     "id": "antv",
     "name": "ANTV",
+    "logo": "https://static.wikia.nocookie.net/logos/images/1/1a/ANTV_2023.png/revision/latest/scale-to-width-down/512?path-prefix=vi",
     "status": "needs_check",
     "servers": [
       {
@@ -93,16 +97,17 @@
   {
     "id": "sctv",
     "name": "SCTV",
+    "logo": "https://i.imgur.com/TfBx8dp.png",
     "status": "needs_check",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (403)",
+        "label": "Server 1 · iptv_org_id (0)",
         "url": "http://202.150.172.59/SCTV/tracks-v1a1/mono.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 403,
-        "content_type": "-"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
         "label": "Server 2 · iptv_org_denstv (0)",
@@ -118,16 +123,17 @@
   {
     "id": "rcti",
     "name": "RCTI",
+    "logo": "https://i.imgur.com/iLFx8ia.png",
     "status": "needs_check",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (403)",
+        "label": "Server 1 · iptv_org_id (0)",
         "url": "http://202.150.172.59/RCTIHD/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 403,
-        "content_type": "-"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
         "label": "Server 2 · iptv_org_id (451)",
@@ -152,12 +158,14 @@
   {
     "id": "mnctv",
     "name": "MNCTV",
+    "logo": "https://i.imgur.com/SK8pjQy.png",
     "status": "needs_check",
     "servers": []
   },
   {
     "id": "metrotv",
     "name": "METROTV",
+    "logo": "https://i.imgur.com/0aoI5Zd.jpeg",
     "status": "active",
     "servers": [
       {
@@ -192,6 +200,7 @@
   {
     "id": "gtv",
     "name": "GTV",
+    "logo": "https://i.imgur.com/Pz4ayVy.jpg",
     "status": "active",
     "servers": [
       {
@@ -204,13 +213,13 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (403)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "http://202.150.172.59/GTVHD/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 403,
-        "content_type": "-"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
         "label": "Server 3 · iptv_org_id (404)",
@@ -226,6 +235,7 @@
   {
     "id": "cnn_indonesia",
     "name": "CNN INDONESIA",
+    "logo": "https://i.imgur.com/l0JyOrm.png",
     "status": "active",
     "servers": [
       {
@@ -242,6 +252,7 @@
   {
     "id": "tvri_sports",
     "name": "TVRI SPORTS",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TVRI_Sport_2022.svg/960px-TVRI_Sport_2022.svg.png",
     "status": "active",
     "servers": [
       {
@@ -254,13 +265,13 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (403)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "http://202.150.172.59/TVRISport/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 403,
-        "content_type": "-"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
         "label": "Server 3 · iptv_org_denstv (0)",
@@ -276,6 +287,7 @@
   {
     "id": "tvri_nasional",
     "name": "TVRI NASIONAL",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/TVRILogo2019.svg/960px-TVRILogo2019.svg.png",
     "status": "active",
     "servers": [
       {
@@ -324,13 +336,13 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 6 · iptv_org_id (200)",
+        "label": "Server 6 · iptv_org_id (0)",
         "url": "http://202.150.172.59/TVRI/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
         "label": "Server 7 · iptv_org_denstv (0)",
@@ -346,22 +358,24 @@
   {
     "id": "indosiar",
     "name": "INDOSIAR",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Indosiar_2015.svg/960px-Indosiar_2015.svg.png",
     "status": "needs_check",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (403)",
+        "label": "Server 1 · iptv_org_id (0)",
         "url": "http://202.150.172.59/Indosiar/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 403,
-        "content_type": "-"
+        "http_status": 0,
+        "content_type": "ERR"
       }
     ]
   },
   {
     "id": "kompastv",
     "name": "KOMPASTV",
+    "logo": "https://i.imgur.com/bD6UHeZ.png",
     "status": "active",
     "servers": [
       {
@@ -396,6 +410,7 @@
   {
     "id": "moji_tv",
     "name": "MOJI TV",
+    "logo": "https://i.imgur.com/mM9zapJ.png",
     "status": "active",
     "servers": [
       {
