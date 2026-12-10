@@ -1,14 +1,60 @@
 {
     "name": "Sports Data",
-    "last_update_time": "01:00:56 PM 10-12-2026",
-    "total_matches": 8,
-    "live_match": 8,
+    "last_update_time": "02:00:57 PM 10-12-2026",
+    "total_matches": 10,
+    "live_match": 10,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al Faisaly vs Al Khaleej",
+            "timestamp": 1796911255,
+            "eventInfo": {
+                "teamA": "Al Faisaly",
+                "teamB": "Al Khaleej",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "10/12/2026 02:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/KKKIaa.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Faisaly%20vs%20Al%20Khaleej.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Chennaiyin vs Churchill Brothers",
+            "timestamp": 1796911255,
+            "eventInfo": {
+                "teamA": "Chennaiyin",
+                "teamB": "Churchill Brothers",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "10/12/2026 02:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/KKKIa.m3u8",
+                    "referer": "http://www.fawanews.sc/Chennaiyin%20vs%20Churchill%20Brothers.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Spain U17 vs Senegal U17",
-            "timestamp": 1796907654,
+            "timestamp": 1796911255,
             "eventInfo": {
                 "teamA": "Spain U17",
                 "teamB": "Senegal U17",
@@ -16,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:54 PM"
+                "startTime": "10/12/2026 02:00:55 PM"
             },
             "streams": [
                 {
@@ -31,7 +77,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Abha vs Al Riyadh",
-            "timestamp": 1796907654,
+            "timestamp": 1796911256,
             "eventInfo": {
                 "teamA": "Abha",
                 "teamB": "Al Riyadh",
@@ -39,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:54 PM"
+                "startTime": "10/12/2026 02:00:56 PM"
             },
             "streams": [
                 {
@@ -54,7 +100,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Cong An Ha Noi vs Svay Rieng",
-            "timestamp": 1796907655,
+            "timestamp": 1796911256,
             "eventInfo": {
                 "teamA": "Cong An Ha Noi",
                 "teamB": "Svay Rieng",
@@ -62,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:55 PM"
+                "startTime": "10/12/2026 02:00:56 PM"
             },
             "streams": [
                 {
@@ -77,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Radnicki 1923 vs Partizan",
-            "timestamp": 1796907655,
+            "timestamp": 1796911256,
             "eventInfo": {
                 "teamA": "Radnicki 1923",
                 "teamB": "Partizan",
@@ -85,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:55 PM"
+                "startTime": "10/12/2026 02:00:56 PM"
             },
             "streams": [
                 {
@@ -100,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Johor DT vs Shan Utd",
-            "timestamp": 1796907655,
+            "timestamp": 1796911256,
             "eventInfo": {
                 "teamA": "Johor DT",
                 "teamB": "Shan Utd",
@@ -108,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:55 PM"
+                "startTime": "10/12/2026 02:00:56 PM"
             },
             "streams": [
                 {
@@ -123,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kerala Blasters vs SC Delhi",
-            "timestamp": 1796907656,
+            "timestamp": 1796911256,
             "eventInfo": {
                 "teamA": "Kerala Blasters",
                 "teamB": "SC Delhi",
@@ -131,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:56 PM"
+                "startTime": "10/12/2026 02:00:56 PM"
             },
             "streams": [
                 {
@@ -146,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Lion City vs Persib Bandung",
-            "timestamp": 1796907656,
+            "timestamp": 1796911257,
             "eventInfo": {
                 "teamA": "Lion City",
                 "teamB": "Persib Bandung",
@@ -154,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:56 PM"
+                "startTime": "10/12/2026 02:00:57 PM"
             },
             "streams": [
                 {
@@ -169,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Udon Banjan vs Rayong FC",
-            "timestamp": 1796907656,
+            "timestamp": 1796911257,
             "eventInfo": {
                 "teamA": "Udon Banjan",
                 "teamB": "Rayong FC",
@@ -177,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "10/12/2026 01:00:56 PM"
+                "startTime": "10/12/2026 02:00:57 PM"
             },
             "streams": [
                 {
