@@ -1,0 +1,421 @@
+[
+  {
+    "id": "transtv",
+    "name": "TRANSTV",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (200)",
+        "url": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
+  },
+  {
+    "id": "trans7",
+    "name": "TRANS7",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (200)",
+        "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
+  },
+  {
+    "id": "tvone",
+    "name": "TVONE",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservehd-1.dens.tv/h/h40/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      }
+    ]
+  },
+  {
+    "id": "antv",
+    "name": "ANTV",
+    "status": "needs_check",
+    "servers": [
+      {
+        "label": "Server 1 · iptv_org_id (401)",
+        "url": "http://103.58.160.157:8278/720-ANTV/playlist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36",
+        "drm": false,
+        "http_status": 401,
+        "content_type": "text/html"
+      }
+    ]
+  },
+  {
+    "id": "sctv",
+    "name": "SCTV",
+    "status": "needs_check",
+    "servers": [
+      {
+        "label": "Server 1 · iptv_org_id (403)",
+        "url": "http://202.150.172.59/SCTV/tracks-v1a1/mono.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "-"
+      },
+      {
+        "label": "Server 2 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservehd-1.dens.tv/h/h217/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      }
+    ]
+  },
+  {
+    "id": "rcti",
+    "name": "RCTI",
+    "status": "needs_check",
+    "servers": [
+      {
+        "label": "Server 1 · iptv_org_id (403)",
+        "url": "http://202.150.172.59/RCTIHD/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "-"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (451)",
+        "url": "https://mncmedia.malingtv.workers.dev/rcti.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 451,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      {
+        "label": "Server 3 · iptv_org_id (429)",
+        "url": "https://rplus.inisemar.my.id/rcti.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "android-R+",
+        "drm": false,
+        "http_status": 429,
+        "content_type": "text/html; charset=UTF-8"
+      }
+    ]
+  },
+  {
+    "id": "mnctv",
+    "name": "MNCTV",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "metrotv",
+    "name": "METROTV",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · iptv_org_id (200)",
+        "url": "https://edge.medcom.id/live-edge/smil:metro.smil/playlist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservehd-1.dens.tv/h/h12/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 3 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservehd-1.dens.tv/h/h211/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      }
+    ]
+  },
+  {
+    "id": "gtv",
+    "name": "GTV",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · iptv_org_id (200)",
+        "url": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (403)",
+        "url": "http://202.150.172.59/GTVHD/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "-"
+      },
+      {
+        "label": "Server 3 · iptv_org_id (404)",
+        "url": "https://mncmedia.malingtv.workers.dev/gtv.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 404,
+        "content_type": "text/html; charset=UTF-8"
+      }
+    ]
+  },
+  {
+    "id": "cnn_indonesia",
+    "name": "CNN INDONESIA",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
+  },
+  {
+    "id": "tvri_sports",
+    "name": "TVRI SPORTS",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (403)",
+        "url": "http://202.150.172.59/TVRISport/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "-"
+      },
+      {
+        "label": "Server 3 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservesd-1.dens.tv/s/s107/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      }
+    ]
+  },
+  {
+    "id": "tvri_nasional",
+    "name": "TVRI NASIONAL",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · yositapjani (200)",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/Sumut/hls/Sumut.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · yositapjani (200)",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/Sumsel/hls/Sumsel.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 4 · yositapjani (200)",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 5 · yositapjani (200)",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 6 · iptv_org_id (200)",
+        "url": "http://202.150.172.59/TVRI/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 7 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservesd-1.dens.tv/s/s11/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      }
+    ]
+  },
+  {
+    "id": "indosiar",
+    "name": "INDOSIAR",
+    "status": "needs_check",
+    "servers": [
+      {
+        "label": "Server 1 · iptv_org_id (403)",
+        "url": "http://202.150.172.59/Indosiar/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "-"
+      }
+    ]
+  },
+  {
+    "id": "kompastv",
+    "name": "KOMPASTV",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservehd-1.dens.tv/h/h234/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 3 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservehd-1.dens.tv/s/s104/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      }
+    ]
+  },
+  {
+    "id": "moji_tv",
+    "name": "MOJI TV",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_denstv (0)",
+        "url": "https://op-group1-swiftservehd-1.dens.tv/h/h207/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      }
+    ]
+  }
+]
