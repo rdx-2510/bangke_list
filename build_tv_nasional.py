@@ -21,6 +21,17 @@ SOURCES = [
     ),
 ]
 
+# Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
+# Format: "slug": [{"label": "...", "url": "...", "referer": "", "user_agent": "", "drm": False}]
+EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
+    # "sctv": [],
+    # "rcti": [],
+    # "mnctv": [],
+    # "antv": [],
+    # "metrotv": [],
+    # "inews": [],
+}
+
 IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
 IPTV_ORG_LOGOS_URL = "https://iptv-org.github.io/api/logos.json"
 
@@ -43,7 +54,6 @@ TARGET_CHANNELS = [
     ("INEWS", "inews", ["inews", "i news", "i-news"]),
 ]
 
-# Isi URL gambar langsung (.png / .jpg / .webp) jika ingin mengunci logo tertentu secara pasti
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
     # "tvone": "https://...",
     # "inews": "https://...",
@@ -79,7 +89,6 @@ def match_channel(raw_title: str, url: str):
     if "ugtv" in combined or "gunadarma" in combined:
         return None
 
-    # Hindari stream kanal iNews India / Telugu nyangkut ke INEWS Indonesia
     india_news_markers = [
         "telugu",
         "hyderabad",
@@ -188,7 +197,6 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
 
 
 def fetch_iptv_org_logos() -> dict:
-    """Ambil peta logo dari API iptv-org dengan fokus channel Indonesia dan pencocokan lebih ketat."""
     logo_map: dict[str, str] = {}
     try:
         ch_resp = requests.get(
@@ -266,6 +274,37 @@ def fetch_iptv_org_logos() -> dict:
     return logo_map
 
 
+def is_likely_playable_response(url: str, status: int, content_type: str, sample_text: str) -> bool:
+    if status != 200:
+        return False
+    ct = (content_type or "").lower()
+    u = (url or "").lower()
+    txt = (sample_text or "").lstrip().lower()
+
+    # Tolak halaman HTML/error page yang kadang mengembalikan HTTP 200 tapi bukan stream
+    if "text/html" in ct or txt.startswith("<!doctype html") or txt.startswith("<html"):
+        return False
+
+    valid_stream_ct = (
+        "mpegurl",
+        "m3u8",
+        "mp2t",
+        "video/",
+        "audio/",
+        "application/octet-stream",
+        "application/vnd.apple.mpegurl",
+        "application/x-mpegurl",
+        "dash+xml",
+    )
+    if any(k in ct for k in valid_stream_ct):
+        return True
+
+    if ".m3u8" in u or ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u:
+        return True
+
+    return "#extm3u" in txt or "#ext-x-stream-inf" in txt
+
+
 def check_url(item: dict):
     headers = {"User-Agent": item["user_agent"]}
     if item["referer"]:
@@ -276,10 +315,17 @@ def check_url(item: dict):
         r = requests.get(item["url"], headers=headers, stream=True, timeout=10)
         status = r.status_code
         ct = r.headers.get("Content-Type", "-")
+        sample = ""
+        try:
+            chunk = next(r.iter_content(chunk_size=512), b"")
+            sample = chunk.decode("utf-8", errors="ignore")
+        except Exception:
+            sample = ""
         r.close()
-        return status, ct
+        playable = is_likely_playable_response(item["url"], status, ct, sample)
+        return status, ct, playable
     except Exception:
-        return 0, "ERR"
+        return 0, "ERR", False
 
 
 def main():
@@ -310,6 +356,21 @@ def main():
             reg = [x for x in raw_list if is_regional_tvri(x["raw_title"], x["url"])]
             raw_list = non_reg if non_reg else reg
 
+        for extra in EXTRA_BACKUP_SERVERS.get(slug, []):
+            if extra.get("url"):
+                raw_list.append(
+                    {
+                        "label": label,
+                        "raw_title": extra.get("label") or label,
+                        "source": extra.get("source") or "backup",
+                        "url": extra["url"].strip(),
+                        "referer": (extra.get("referer") or "").strip(),
+                        "user_agent": (extra.get("user_agent") or DEFAULT_UA).strip(),
+                        "logo": "",
+                        "has_drm": bool(extra.get("drm", False)),
+                    }
+                )
+
         seen_urls = set()
         active_servers = []
         backup_servers = []
@@ -323,7 +384,7 @@ def main():
                 continue
             seen_urls.add(item["url"])
 
-            status, ct = check_url(item)
+            status, ct, playable = check_url(item)
             server_obj = {
                 "label": f"{item['source']} ({status})",
                 "url": item["url"],
@@ -334,7 +395,7 @@ def main():
                 "content_type": ct,
             }
 
-            if status == 200:
+            if playable:
                 active_servers.append(server_obj)
             else:
                 backup_servers.append(server_obj)
