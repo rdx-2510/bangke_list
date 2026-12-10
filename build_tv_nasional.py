@@ -40,15 +40,13 @@ TARGET_CHANNELS = [
     ("INDOSIAR", "indosiar", ["indosiar"]),
     ("KOMPASTV", "kompastv", ["kompas tv", "kompastv"]),
     ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
+    ("INEWS", "inews", ["inews", "i news", "i-news"]),
 ]
 
 # Isi URL gambar langsung (.png / .jpg / .webp) jika ingin mengunci logo tertentu secara pasti
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
-    # "sctv": "https://...",
     # "tvone": "https://...",
-    # "metrotv": "https://...",
-    # "gtv": "https://...",
-    # "antv": "https://...",
+    # "inews": "https://...",
 }
 
 DEFAULT_UA = (
@@ -165,6 +163,8 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return "tvri" in combined and "sport" not in combined and "sports" not in combined
     if slug == "cnn_indonesia":
         return "cnn indonesia" in combined or combined.strip() == "cnn"
+    if slug == "inews":
+        return any(k in combined for k in ["inews", "i news", "i-news"])
 
     return any(kw in combined for kw in keywords)
 
@@ -230,8 +230,8 @@ def fetch_iptv_org_logos() -> dict:
 
                     tags = " ".join([str(lg.get("tags") or ""), url]).lower()
                     score = 0
-                    if "white" in tags or "light" in tags:
-                        score -= 3
+                    if "white" in tags or "light" in tags or "bright" in tags:
+                        score -= 4
                     if "horizontal" in tags or "landscape" in tags:
                         score -= 1
                     if (lg.get("width") or 0) >= 200:
@@ -278,10 +278,11 @@ def main():
             print(f"[{src_name}] Gagal ambil: {e}")
 
     auto_logos = fetch_iptv_org_logos()
-    print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/15 channel")
+    total_target = len(TARGET_CHANNELS)
+    print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/{total_target} channel")
 
     output_channels = []
-    print("\n=== Rekap 15 Channel TV Nasional ===")
+    print(f"\n=== Rekap {total_target} Channel TV Nasional ===")
 
     for label, slug, _ in TARGET_CHANNELS:
         raw_list = [x for x in all_items if x["label"] == label]
