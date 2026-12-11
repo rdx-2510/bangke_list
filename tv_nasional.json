@@ -29,22 +29,22 @@
     "id": "trans7",
     "name": "TRANS7",
     "logo": "https://i.imgur.com/fAbGImS.png",
-    "status": "active",
+    "status": "needs_check",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (200)",
-        "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · yositapjani (0)",
+        "label": "Server 1 · yositapjani (0)",
         "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (0)",
+        "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 0,
         "content_type": "ERR"
