@@ -26,7 +26,7 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
         "lokal_campur",
         "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
-        "IPTV%20Lokal%20Campur%20(SFILE.MOBI).m3u",
+        "Iptv%20Channels%20Premium%204K%20Part%201%20Apk10d%20(SFILE.MOBI).m3u",
     ),
 ]
 
@@ -53,7 +53,7 @@ TARGET_CHANNELS = [
     ("MNCTV", "mnctv", ["mnctv", "mnc tv", "mnc-tv", "mnc_tv"]),
     ("METROTV", "metrotv", ["metro tv", "metrotv"]),
     ("GTV", "gtv", ["gtv", "global tv"]),
-    ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia", "cnn"]),
+    ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia"]),
     ("TVRI SPORTS", "tvri_sports", ["tvri sport", "tvri sports"]),
     ("TVRI NASIONAL", "tvri_nasional", ["tvri nasional", "tvri"]),
     ("INDOSIAR", "indosiar", ["indosiar"]),
@@ -134,7 +134,7 @@ def is_regional_tvri(raw_title: str, url: str) -> bool:
         "kaltim", "kalsel", "kalbar", "kalteng", "kaltara", "sulsel",
         "sulut", "sultra", "sulteng", "gorontalo", "maluku", "papua",
         "ntb", "ntt", "bengkulu", "jambi", "lampung", "riau", "kepri",
-        "banten", "yogyakarta", "jogja", "kalimantan", "sulawesi", "sumatera"
+        "banten", "yogyakarta", "jogja", "kalimantan", "sulawesi", "sumatera",
     ]
     return any(m in combined for m in regional_markers)
 
