@@ -29,6 +29,11 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u",
     ),
     (
+        "lokal_ott",
+        "https://raw.githubusercontent.com/dhasap/dhanytv/refs/heads/main/"
+        "dhanytv-ott.m3u",
+    ),
+    (
         "iptv_putra",
         "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
         "IPTV-PUTRA%20(SFILE.MOBI).m3u",
@@ -52,8 +57,14 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "rcti": [],
     # "mnctv": [],
     # "antv": [],
+    # "indosiar": [],
     # "metrotv": [],
     # "inews": [],
+    # "bein_sports_1": [],
+    # "bein_sports_2": [],
+    # "bein_sports_3": [],
+    # "spotv": [],
+    # "soccer": [],
 }
 
 # Slug yang link-nya tetap diikutkan ke daftar server meski check_url dari runner tidak playable
@@ -90,10 +101,27 @@ TARGET_CHANNELS = [
     ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia"]),
     ("TVRI SPORTS", "tvri_sports", ["tvri sport", "tvri sports"]),
     ("TVRI NASIONAL", "tvri_nasional", ["tvri nasional", "tvri"]),
-    ("INDOSIAR", "indosiar", ["indosiar"]),
+    ("INDOSIAR", "indosiar", ["indosiar", "indosiar hd", "indosiar+"]),
     ("KOMPASTV", "kompastv", ["kompas tv", "kompastv"]),
     ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
     ("INEWS", "inews", ["inews", "i news", "i-news", "inews+"]),
+    (
+        "BEIN SPORTS 1",
+        "bein_sports_1",
+        ["bein sports 1", "bein sport 1", "bein 1", "bein1", "beinsport 1", "beinsports 1"],
+    ),
+    (
+        "BEIN SPORTS 2",
+        "bein_sports_2",
+        ["bein sports 2", "bein sport 2", "bein 2", "bein2", "beinsport 2", "beinsports 2"],
+    ),
+    (
+        "BEIN SPORTS 3",
+        "bein_sports_3",
+        ["bein sports 3", "bein sport 3", "bein 3", "bein3", "beinsport 3", "beinsports 3"],
+    ),
+    ("SPOTV", "spotv", ["spotv", "spotv hd", "spo tv", "spo"]),
+    ("SOCCER", "soccer", ["soccer", "soccer hd"]),
 ]
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
@@ -180,8 +208,34 @@ def match_channel(raw_title: str, url: str):
             return "TVRI SPORTS"
         return "TVRI NASIONAL"
 
+    # Cek beIN Sports 1 / 2 / 3 secara eksplisit agar tidak saling tertukar
+    if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?1\b|\bbein[\s\-_]?1\b", combined):
+        return "BEIN SPORTS 1"
+    if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?2\b|\bbein[\s\-_]?2\b", combined):
+        return "BEIN SPORTS 2"
+    if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?3\b|\bbein[\s\-_]?3\b", combined):
+        return "BEIN SPORTS 3"
+
+    # Cek SPOTV / SPO
+    if re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", t):
+        return "SPOTV"
+
+    # Cek SOCCER
+    if re.search(r"\bsoccer\b", combined):
+        return "SOCCER"
+
     for label, _, keywords in TARGET_CHANNELS:
-        if label in ("TVRI SPORTS", "TVRI NASIONAL", "INEWS", "GTV"):
+        if label in (
+            "TVRI SPORTS",
+            "TVRI NASIONAL",
+            "INEWS",
+            "GTV",
+            "BEIN SPORTS 1",
+            "BEIN SPORTS 2",
+            "BEIN SPORTS 3",
+            "SPOTV",
+            "SOCCER",
+        ):
             continue
         if any(kw in t for kw in keywords):
             return label
@@ -262,6 +316,16 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return "cnn indonesia" in combined or combined.strip() == "cnn"
     if slug == "inews":
         return any(k in combined for k in ["inews", "i news", "i-news", "inews+"])
+    if slug == "bein_sports_1":
+        return bool(re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?1\b|\bbein[\s\-_]?1\b", combined))
+    if slug == "bein_sports_2":
+        return bool(re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?2\b|\bbein[\s\-_]?2\b", combined))
+    if slug == "bein_sports_3":
+        return bool(re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?3\b|\bbein[\s\-_]?3\b", combined))
+    if slug == "spotv":
+        return bool(re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", combined))
+    if slug == "soccer":
+        return bool(re.search(r"\bsoccer\b", combined))
 
     return any(kw in combined for kw in keywords)
 
@@ -486,7 +550,7 @@ def main():
     print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/{total_target} channel")
 
     output_channels = []
-    print(f"\n=== Rekap {total_target} Channel TV Nasional ===")
+    print(f"\n=== Rekap {total_target} Channel TV Nasional & Olahraga ===")
 
     for label, slug, _ in TARGET_CHANNELS:
         raw_list = per_channel_raw.get(slug, [])
