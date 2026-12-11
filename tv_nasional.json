@@ -6,22 +6,103 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (200)",
+        "label": "Server 1 · yositapjani (0)",
         "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
-        "label": "Server 2 · iptv_org_id (200)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 3 · iptv_putra (0)",
+        "url": "https://video.detik.com/transtv/smil:transtv.smil/index.m3u8?checkedby:iptvcat.org",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 4 · iptv_putra (0)",
+        "url": "https://video.detik.com/transtv/smil:transtv.smil/chunklist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 5 · iptv_putra (403)",
+        "url": "https://streaming.indihometv.com/atm/DASH/transtv/manifest.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "text/html"
+      },
+      {
+        "label": "Server 6 · iptv_putra (0)",
+        "url": "https://cempedak-live-cdn.mncnow.id/live/eds/TransTV-2/sa_dash_vmx/TransTV-2.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 7 · iptv_putra (404)",
+        "url": "https://mantul.biz.id:443/user010223/user010223/31.ts",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 404,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      {
+        "label": "Server 8 · iptv_putra (404)",
+        "url": "https://mantul.biz.id:443/user010223/user010223/240.ts",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 404,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      {
+        "label": "Server 9 · iptv_putra (0)",
+        "url": "https://cdnjkt4.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0b6d210096/manifest.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+        "drm": true,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 10 · indihometv (403)",
+        "url": "https://dsgtq5sngxkde.cloudfront.net/transtv/index.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "text/html"
+      },
+      {
+        "label": "Server 11 · indihometv (403)",
+        "url": "https://cdnjktcyber05.transvision.co.id/riutx01-8d60a02923af3b585decfb9bea4655d9/dash/VHJhbnNUVg/manifest.mpd?device_id=8N1tvotdNcGgkefyKwxBw0FGsgF0iIfs2rxp5daEkAMn1opXTQ",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "http_status": 403,
+        "content_type": "text/html"
       }
     ]
   },
@@ -32,22 +113,112 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (200)",
+        "label": "Server 1 · yositapjani (0)",
         "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
-        "label": "Server 2 · iptv_org_id (200)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 3 · iptv_putra (0)",
+        "url": "https://video.detik.com/trans7/smil:trans7.smil/chunklist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 4 · iptv_putra (403)",
+        "url": "https://streaming.indihometv.com/atm/DASH/trans7/manifest.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "text/html"
+      },
+      {
+        "label": "Server 5 · iptv_putra (0)",
+        "url": "https://video.detik.com/trans7/smil:trans7.smil/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 6 · iptv_putra (0)",
+        "url": "https://video.detik.com/trans7/smil:trans7.smil/chunklist_kamiselaluada_b744100_sleng.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 7 · iptv_putra (0)",
+        "url": "https://cempedak-live-cdn.mncnow.id/live/eds/Trans7-2/sa_dash_vmx/Trans7-2.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 8 · iptv_putra (404)",
+        "url": "https://mantul.biz.id:443/user010223/user010223/218.ts",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 404,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      {
+        "label": "Server 9 · iptv_putra (404)",
+        "url": "https://mantul.biz.id:443/user010223/user010223/239.ts",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 404,
+        "content_type": "text/html; charset=UTF-8"
+      },
+      {
+        "label": "Server 10 · iptv_putra (0)",
+        "url": "https://cdnjkt4.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0db0bf0097/manifest.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+        "drm": true,
+        "http_status": 0,
+        "content_type": "ERR"
+      },
+      {
+        "label": "Server 11 · indihometv (403)",
+        "url": "https://dsgtq5sngxkde.cloudfront.net/trans7/index.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "http_status": 403,
+        "content_type": "text/html"
+      },
+      {
+        "label": "Server 12 · indihometv (403)",
+        "url": "https://cdnjktcyber05.transvision.co.id/riutx01-8d60a02923af3b585decfb9bea4655d9/dash/VFJBTlM3LW15/manifest.mpd?device_id=8N1tvotdNcGgkefyKwxBw0FGsgF0iIfs2rxp5daEkAMn1opXTQ",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "http_status": 403,
+        "content_type": "text/html"
       }
     ]
   },
@@ -81,18 +252,8 @@
     "id": "antv",
     "name": "ANTV",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antv_logo.svg/960px-Antv_logo.svg.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · iptv_putra (200)",
-        "url": "https://raw.githubusercontent.com/warningfm/streams/master/live/m3u8/id/b630a001384603f.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 200,
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ]
+    "status": "needs_check",
+    "servers": []
   },
   {
     "id": "sctv",
@@ -209,36 +370,8 @@
     "id": "cnn_indonesia",
     "name": "CNN INDONESIA",
     "logo": "https://i.imgur.com/l0JyOrm.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · yositapjani (200)",
-        "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-        "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · lokal_campur (200)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv/chunklist.m3u8",
-        "referer": "https://www.cnnindonesia.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-        "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 3 · indihometv (200)",
-        "url": "https://video.detik.com/livecnn/smil:cnntv.smil/playlist.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      }
-    ]
+    "status": "needs_check",
+    "servers": []
   },
   {
     "id": "tvri_sports",
