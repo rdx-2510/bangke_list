@@ -28,12 +28,9 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u",
     ),
     (
-        "tvcrack_tontonan",
-        "https://raw.githubusercontent.com/TVcrack/tontonan/main/S%20(2).m3u",
-    ),
-    (
-        "jejevision",
-        "https://raw.githubusercontent.com/hendroagung2904/JejeVISION/main/JejeVISION.m3u",
+        "iptv_putra",
+        "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
+        "IPTV-PUTRA%20(SFILE.MOBI).m3u",
     ),
 ]
 
