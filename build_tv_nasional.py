@@ -37,10 +37,17 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "indihometv",
         "https://github.com/apistech/project/raw/refs/heads/main/IndihomeTV.m3u",
     ),
+    (
+        "rctiplus",
+        "https://raw.githubusercontent.com/apistech/project/"
+        "4179c7f84bb422c341def79579bd78b7646721d4/playlists/rctiplus.m3u",
+    ),
 ]
 
 # Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
+    # "transtv": [],
+    # "trans7": [],
     # "sctv": [],
     # "rcti": [],
     # "mnctv": [],
@@ -72,7 +79,7 @@ TARGET_CHANNELS = [
         ["mnctv", "mnctv hd", "mnc tv", "mnc tv hd", "mnc-tv", "mnc_tv", "mnc+"],
     ),
     ("METROTV", "metrotv", ["metro tv", "metrotv"]),
-    ("GTV", "gtv", ["gtv", "global tv"]),
+    ("GTV", "gtv", ["gtv", "global tv", "gtv+"]),
     ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia"]),
     ("TVRI SPORTS", "tvri_sports", ["tvri sport", "tvri sports"]),
     ("TVRI NASIONAL", "tvri_nasional", ["tvri nasional", "tvri"]),
@@ -143,13 +150,31 @@ def match_channel(raw_title: str, url: str):
             return None
         return "INEWS"
 
+    foreign_gtv_markers = [
+        "korea",
+        "korean",
+        "worship",
+        "church",
+        "christian",
+        "cgtn",
+        "tvn",
+        "arirang",
+        "kbs",
+        "mbc",
+        "sbs",
+    ]
+    if re.search(r"\b(gtv\+?|global\s*tv)\b", combined):
+        if any(m in combined for m in foreign_gtv_markers):
+            return None
+        return "GTV"
+
     if "tvri" in combined:
         if any(k in combined for k in ["sport", "sports", "sporthd"]):
             return "TVRI SPORTS"
         return "TVRI NASIONAL"
 
     for label, _, keywords in TARGET_CHANNELS:
-        if label in ("TVRI SPORTS", "TVRI NASIONAL", "INEWS"):
+        if label in ("TVRI SPORTS", "TVRI NASIONAL", "INEWS", "GTV"):
             continue
         if any(kw in t for kw in keywords):
             return label
