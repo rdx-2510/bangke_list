@@ -39,6 +39,13 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "inews": [],
 }
 
+BLOCKED_URL_PATTERNS = [
+    "renotv.my.id",
+    "/db/block/",
+    "pishow.tv",
+    "karaa.web.id",
+]
+
 IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
 IPTV_ORG_LOGOS_URL = "https://iptv-org.github.io/api/logos.json"
 
@@ -49,7 +56,11 @@ TARGET_CHANNELS = [
     ("ANTV", "antv", ["antv"]),
     ("SCTV", "sctv", ["sctv"]),
     ("RCTI", "rcti", ["rcti"]),
-    ("MNCTV", "mnctv", ["mnctv", "mnc tv", "mnc-tv", "mnc_tv"]),
+    (
+        "MNCTV",
+        "mnctv",
+        ["mnctv", "mnctv hd", "mnc tv", "mnc tv hd", "mnc-tv", "mnc_tv", "mnc+"],
+    ),
     ("METROTV", "metrotv", ["metro tv", "metrotv"]),
     ("GTV", "gtv", ["gtv", "global tv"]),
     ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia"]),
@@ -93,7 +104,7 @@ def match_channel(raw_title: str, url: str):
     u = url.lower()
     combined = f"{t} {u}"
 
-    if "renotv.my.id" in combined or "/db/block/" in combined:
+    if any(pat in combined for pat in BLOCKED_URL_PATTERNS):
         return None
 
     if "ugtv" in combined or "gunadarma" in combined:
