@@ -107,13 +107,17 @@ def match_channel(raw_title: str, url: str):
         "ghmc",
         "kcr",
         "brs",
+        "india",
+        "tamil",
+        "kannada",
+        "malayalam",
         "inews telugu",
         "i news telugu",
     ]
-    if ("inews" in combined or "i news" in combined or "i-news" in combined) and any(
-        m in combined for m in india_news_markers
-    ):
-        return None
+    if re.search(r"\bi[\s\-_]?news\+?\b", combined):
+        if any(m in combined for m in india_news_markers):
+            return None
+        return "INEWS"
 
     if "tvri" in combined:
         if any(k in combined for k in ["sport", "sports", "sporthd"]):
@@ -121,7 +125,7 @@ def match_channel(raw_title: str, url: str):
         return "TVRI NASIONAL"
 
     for label, _, keywords in TARGET_CHANNELS:
-        if label in ("TVRI SPORTS", "TVRI NASIONAL"):
+        if label in ("TVRI SPORTS", "TVRI NASIONAL", "INEWS"):
             continue
         if any(kw in t for kw in keywords):
             return label
