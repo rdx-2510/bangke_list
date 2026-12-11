@@ -77,8 +77,8 @@ TARGET_CHANNELS = [
     ("TRANSTV", "transtv", ["trans tv", "transtv"]),
     ("TRANS7", "trans7", ["trans7", "trans 7"]),
     ("TVONE", "tvone", ["tvone", "tv one"]),
-    ("ANTV", "antv", ["antv"]),
-    ("SCTV", "sctv", ["sctv"]),
+    ("ANTV", "antv", ["antv", "antv hd", "antv+"]),
+    ("SCTV", "sctv", ["sctv", "sctv hd", "sctv+", "surya citra televisi"]),
     ("RCTI", "rcti", ["rcti"]),
     (
         "MNCTV",
@@ -351,24 +351,33 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     u = (url or "").lower()
     txt = (sample_text or "").lstrip().lower()
 
+    if not txt:
+        return False
+
     if "text/html" in ct or txt.startswith("<!doctype html") or txt.startswith("<html"):
         return False
 
+    is_playlist = ("mpegurl" in ct) or ("m3u8" in ct) or (".m3u8" in u)
+    if is_playlist:
+        return (
+            "#extm3u" in txt
+            or "#ext-x-stream-inf" in txt
+            or "#ext-x-targetduration" in txt
+            or "#EXTINF" in sample_text
+            or "http" in txt
+        )
+
     valid_stream_ct = (
-        "mpegurl",
-        "m3u8",
         "mp2t",
         "video/",
         "audio/",
         "application/octet-stream",
-        "application/vnd.apple.mpegurl",
-        "application/x-mpegurl",
         "dash+xml",
     )
     if any(k in ct for k in valid_stream_ct):
         return True
 
-    if ".m3u8" in u or ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u:
+    if ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u:
         return True
 
     return "#extm3u" in txt or "#ext-x-stream-inf" in txt
@@ -386,7 +395,7 @@ def check_url(item: dict):
         ct = r.headers.get("Content-Type", "-")
         sample = ""
         try:
-            chunk = next(r.iter_content(chunk_size=512), b"")
+            chunk = next(r.iter_content(chunk_size=1024), b"")
             sample = chunk.decode("utf-8", errors="ignore")
         except Exception:
             sample = ""
