@@ -3,52 +3,34 @@
     "id": "transtv",
     "name": "TRANSTV",
     "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/6/62/Trans_TV_2013.svg/960px-Trans_TV_2013.svg.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (0)",
+        "label": "Server 1 · yositapjani (200)",
         "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (0)",
+        "label": "Server 2 · iptv_org_id (200)",
         "url": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 3 · lokal_campur (0)",
-        "url": "http://id2.indostreamingtv.com/live/tv33/index.m3u8",
+        "label": "Server 3 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "http://video.detik.com/transtv/smil:transtv.smil/chunklist_w1982763047_b384000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch14041511552652254306/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -56,52 +38,34 @@
     "id": "trans7",
     "name": "TRANS7",
     "logo": "https://i.imgur.com/fAbGImS.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (0)",
+        "label": "Server 1 · yositapjani (200)",
         "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (0)",
+        "label": "Server 2 · iptv_org_id (200)",
         "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 3 · lokal_campur (0)",
-        "url": "http://video.detik.com/trans7/smil:trans7.smil/chunklist_w1925750281_b384000_sleng.m3u8",
+        "label": "Server 3 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "http://id2.indostreamingtv.com/live/trans7/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch14041511545447343123/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -121,37 +85,19 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_denstv (0)",
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservehd-1.dens.tv/h/h40/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 3 · lokal_campur (0)",
-        "url": "http://id1.indostreamingtv.com/live/tv444/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "https://cdn-livetv1.metube.id/hls/tvone_240/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch14061215030555428637/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 0,
         "content_type": "ERR"
@@ -162,43 +108,25 @@
     "id": "antv",
     "name": "ANTV",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antv_logo.svg/960px-Antv_logo.svg.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (401)",
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (401)",
         "url": "http://103.58.160.157:8278/720-ANTV/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36",
         "drm": false,
         "http_status": 401,
         "content_type": "text/html"
-      },
-      {
-        "label": "Server 2 · lokal_campur (0)",
-        "url": "http://id2.indostreamingtv.com/live/antv/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 3 · lokal_campur (0)",
-        "url": "http://210.210.155.35/qwr9ew/s/s07/index1.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch14061215034900095272/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -206,49 +134,31 @@
     "id": "sctv",
     "name": "SCTV",
     "logo": "https://i.imgur.com/EMmOvnQ.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (0)",
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (403)",
         "url": "http://202.150.172.59/SCTV/tracks-v1a1/mono.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 403,
+        "content_type": "-"
       },
       {
-        "label": "Server 2 · iptv_org_denstv (0)",
+        "label": "Server 3 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservehd-1.dens.tv/h/h217/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 3 · lokal_campur (0)",
-        "url": "http://id1.indostreamingtv.com/live/sctv/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "https://cdn-livetv1.metube.id/hls/sctv_480/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch15010918464887721048/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 0,
         "content_type": "ERR"
@@ -259,19 +169,28 @@
     "id": "rcti",
     "name": "RCTI",
     "logo": "https://i.imgur.com/iLFx8ia.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (0)",
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (403)",
         "url": "http://202.150.172.59/RCTIHD/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 403,
+        "content_type": "-"
       },
       {
-        "label": "Server 2 · iptv_org_id (451)",
+        "label": "Server 3 · iptv_org_id (451)",
         "url": "https://mncmedia.malingtv.workers.dev/rcti.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -280,37 +199,10 @@
         "content_type": "text/html; charset=UTF-8"
       },
       {
-        "label": "Server 3 · iptv_org_id (429)",
+        "label": "Server 4 · iptv_org_id (0)",
         "url": "https://rplus.inisemar.my.id/rcti.m3u8",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "android-R+",
-        "drm": false,
-        "http_status": 429,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "https://live.rctiplus.id/rctiplus/inews_720p.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "https://live.rctiplus.id/rctiplus/gtv_720p.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 6 · lokal_campur (0)",
-        "url": "http://id6.indostreamingtv.com/live/rcti/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 0,
         "content_type": "ERR"
@@ -321,16 +213,16 @@
     "id": "mnctv",
     "name": "MNCTV",
     "logo": "https://i.imgur.com/SK8pjQy.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · lokal_campur (0)",
-        "url": "http://id6.indostreamingtv.com/live/mnctv/index.m3u8",
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -350,7 +242,16 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_denstv (0)",
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservehd-1.dens.tv/h/h12/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
@@ -359,46 +260,10 @@
         "content_type": "ERR"
       },
       {
-        "label": "Server 3 · iptv_org_denstv (0)",
+        "label": "Server 4 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservehd-1.dens.tv/h/h211/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "http://edge.metrotvnews.com:1935/live-edge/smil:metro.smil/chunklist_w2006790992_b1492000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://edge.metrotvnews.com:1935/live-edge/smil:metro.smil/chunklist_w391596422_b1492000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 6 · lokal_campur (0)",
-        "url": "http://edge.metrotvnews.com:1935/live-edge/smil:metro.smil/master.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch14041511515576869807/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 0,
         "content_type": "ERR"
@@ -421,67 +286,31 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (0)",
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · iptv_org_id (403)",
         "url": "http://202.150.172.59/GTVHD/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 403,
+        "content_type": "-"
       },
       {
-        "label": "Server 3 · iptv_org_id (404)",
+        "label": "Server 4 · iptv_org_id (404)",
         "url": "https://mncmedia.malingtv.workers.dev/gtv.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 404,
         "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "http://id2.indostreamingtv.com/live/nettv/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://id1.indostreamingtv.com/live/indosiar/index.m3u",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 6 · lokal_campur (0)",
-        "url": "http://id1.indostreamingtv.com/live/indosiar/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · lokal_campur (0)",
-        "url": "http://id6.indostreamingtv.com/live/tv1/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch14041511505498448705/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -489,52 +318,25 @@
     "id": "cnn_indonesia",
     "name": "CNN INDONESIA",
     "logo": "https://i.imgur.com/l0JyOrm.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (0)",
+        "label": "Server 1 · yositapjani (200)",
         "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · lokal_campur (0)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv.smil/playlist.m3u8",
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 3 · lokal_campur (0)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv.smil/chunklist_w1299546647_b384000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv.smil/chunklist_w1705215623_b384000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://live.cnnindonesia.com/livecnn/smil:cnntv.smil/chunklist_b384000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -554,16 +356,25 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (0)",
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · iptv_org_id (403)",
         "url": "http://202.150.172.59/TVRISport/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 403,
+        "content_type": "-"
       },
       {
-        "label": "Server 3 · iptv_org_denstv (0)",
+        "label": "Server 4 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservesd-1.dens.tv/s/s107/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
@@ -625,73 +436,28 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 6 · iptv_org_id (0)",
+        "label": "Server 6 · iptv_org_id (200)",
         "url": "http://202.150.172.59/TVRI/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 7 · iptv_org_denstv (0)",
+        "label": "Server 7 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 8 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservesd-1.dens.tv/s/s11/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · lokal_campur (0)",
-        "url": "http://ott.tvri.co.id/Content/HLS/Live/Channel(TVRINasional)/Stream(02)/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · lokal_campur (0)",
-        "url": "https://cdn-livetv1.metube.id/hls/tvri_480/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · lokal_campur (0)",
-        "url": "http://ott.tvri.co.id/Content/HLS/Live/Channel(TVRINasional)/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 11 · lokal_campur (0)",
-        "url": "http://ott.tvri.co.id/Content/HLS/Live/Channel(TVRI4)/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 12 · lokal_campur (0)",
-        "url": "http://ott.tvri.co.id/Content/HLS/Live/Channel(TVRIDki)/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 13 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch14041511560872104862/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 0,
         "content_type": "ERR"
@@ -702,34 +468,25 @@
     "id": "indosiar",
     "name": "INDOSIAR",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Indosiar_2015.svg/960px-Indosiar_2015.svg.png",
-    "status": "needs_check",
+    "status": "active",
     "servers": [
       {
-        "label": "Server 1 · iptv_org_id (0)",
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_org_id (403)",
         "url": "http://202.150.172.59/Indosiar/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 2 · lokal_campur (0)",
-        "url": "http://210.210.155.35/session/9ec7c73c-099b-11ea-aff4-b82a72d63267/qwr9ew/s/s04/01.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 3 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch15051810235326945512/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 403,
+        "content_type": "-"
       }
     ]
   },
@@ -749,7 +506,16 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_denstv (0)",
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservehd-1.dens.tv/h/h234/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
@@ -758,28 +524,10 @@
         "content_type": "ERR"
       },
       {
-        "label": "Server 3 · iptv_org_denstv (0)",
+        "label": "Server 4 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservehd-1.dens.tv/s/s104/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · lokal_campur (0)",
-        "url": "http://210.210.155.35/qwr9ew/s/s09/index1.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · lokal_campur (0)",
-        "url": "http://202.80.222.130/000001/2/ch00000090990000001730/index.m3u8?virtualDomain=000001.live_hls.zte.com",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 0,
         "content_type": "ERR"
@@ -802,7 +550,16 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_denstv (0)",
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · iptv_org_denstv (0)",
         "url": "https://op-group1-swiftservehd-1.dens.tv/h/h207/index.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 Windows NT 10.0; Win64; x64 AppleWebKit/537.36 KHTML, like Gecko Chrome/144.0.0.0 Safari/537.36",
@@ -819,31 +576,13 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (200)",
-        "url": "https://cdn.pishow.tv/ott/live/411/master.m3u8",
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://o.renotv.my.id/db/block/hls/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · lokal_campur (0)",
-        "url": "https://cdn-livetv5.metube.id/hls/inewstv_240/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 3 · lokal_campur (404)",
-        "url": "http://msh0203.stream.seeweb.it/live/stream1.sdp/playlist.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "http_status": 404,
-        "content_type": "-"
       }
     ]
   }
