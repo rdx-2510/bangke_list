@@ -1,14 +1,221 @@
 {
     "name": "Sports Data",
-    "last_update_time": "04:00:55 PM 11-12-2026",
-    "total_matches": 3,
-    "live_match": 3,
+    "last_update_time": "05:00:56 PM 11-12-2026",
+    "total_matches": 11,
+    "live_match": 11,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al Ittihad vs Al Ahli SC",
+            "timestamp": 1797008453,
+            "eventInfo": {
+                "teamA": "Al Ittihad",
+                "teamB": "Al Ahli SC",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:53 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Ittihad%20vs%20Al%20Ahli%20SC.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Arminia Bielefeld vs Kaiserslautern",
+            "timestamp": 1797008454,
+            "eventInfo": {
+                "teamA": "Arminia Bielefeld",
+                "teamB": "Kaiserslautern",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:54 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Arminia%20Bielefeld%20vs%20Kaiserslautern.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Magdeburg vs Nurnberg",
+            "timestamp": 1797008454,
+            "eventInfo": {
+                "teamA": "Magdeburg",
+                "teamB": "Nurnberg",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:54 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQAAAQQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Magdeburg%20vs%20Nurnberg.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Bayern Munchen W vs FC Nurnberg W",
+            "timestamp": 1797008454,
+            "eventInfo": {
+                "teamA": "Bayern Munchen W",
+                "teamB": "FC Nurnberg W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:54 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQAAAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Bayern%20Munchen%20W%20vs%20FC%20Nurnberg%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Corum vs Amedspor",
+            "timestamp": 1797008455,
+            "eventInfo": {
+                "teamA": "Corum",
+                "teamB": "Amedspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Corum%20vs%20Amedspor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Antalyaspor vs Manisa FK",
+            "timestamp": 1797008455,
+            "eventInfo": {
+                "teamA": "Antalyaspor",
+                "teamB": "Manisa FK",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIII.m3u8",
+                    "referer": "http://www.fawanews.sc/Antalyaspor%20vs%20Manisa%20FK.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wisla Plock vs Rakow",
+            "timestamp": 1797008455,
+            "eventInfo": {
+                "teamA": "Wisla Plock",
+                "teamB": "Rakow",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Wisla%20Plock%20vs%20Rakow.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Podbeskidzie vs Legnica",
+            "timestamp": 1797008455,
+            "eventInfo": {
+                "teamA": "Podbeskidzie",
+                "teamB": "Legnica",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Podbeskidzie%20vs%20Legnica.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Doxa vs Achnas",
+            "timestamp": 1797008456,
+            "eventInfo": {
+                "teamA": "Doxa",
+                "teamB": "Achnas",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 05:00:56 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QIIIQQAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Doxa%20vs%20Achnas.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "CS Din Bucuresti vs Cetatea Suceava",
-            "timestamp": 1797004854,
+            "timestamp": 1797008456,
             "eventInfo": {
                 "teamA": "CS Din Bucuresti",
                 "teamB": "Cetatea Suceava",
@@ -16,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "11/12/2026 04:00:54 PM"
+                "startTime": "11/12/2026 05:00:56 PM"
             },
             "streams": [
                 {
@@ -30,31 +237,8 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Al Kholood vs Al Hilal",
-            "timestamp": 1797004855,
-            "eventInfo": {
-                "teamA": "Al Kholood",
-                "teamB": "Al Hilal",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "11/12/2026 04:00:55 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/cfffa.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Kholood%20vs%20Al%20Hilal.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
             "event_name": "Arda vs Hebar",
-            "timestamp": 1797004855,
+            "timestamp": 1797008456,
             "eventInfo": {
                 "teamA": "Arda",
                 "teamB": "Hebar",
@@ -62,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "11/12/2026 04:00:55 PM"
+                "startTime": "11/12/2026 05:00:56 PM"
             },
             "streams": [
                 {
