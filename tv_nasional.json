@@ -77,6 +77,15 @@
         "drm": false,
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · rctiplus (200)",
+        "url": "https://linier-rcti.rctiplus.id/rcti-sdi.m3u8?auth_key=1796978567-1bb6920a0d3218e750de7a0653cf0577-0-49c8923980504ca9b86d959719df6246",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -89,6 +98,15 @@
       {
         "label": "Server 1 · indihometv (200)",
         "url": "https://linier-mnctv.rctiplus.id/mnctv-sdi-avc1_1000000=17-mp4a_96000=1.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · rctiplus (200)",
+        "url": "https://linier-mnctv.rctiplus.id/mnctv-sdi.m3u8?auth_key=1797003767-69a6bd9996febcf302a7b4f4c853cb54-0-cecbd8a76c31dfd115172ccfd881785c",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
@@ -130,13 +148,22 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · lokal_campur (200)",
-        "url": "https://fgtvlive.fgtv.com/smil:fgtv.smil/playlist.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "label": "Server 1 · iptv_org_id (200)",
+        "url": "https://linier-gtv.rctiplus.id/gtv-sdi-avc1_1000000=7-mp4a_96000=1.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
         "http_status": 200,
-        "content_type": "application/x-mpegURL"
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · rctiplus (200)",
+        "url": "https://linier-gtv.rctiplus.id/gtv-sdi.m3u8?auth_key=1796978568-09bf5420d18e007bceac2d6a3fecc34a-0-ccb94fc14f400973886ec8c1e9bcaabe",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -348,6 +375,15 @@
       {
         "label": "Server 1 · indihometv (200)",
         "url": "https://linier-inews.rctiplus.id/inews-sdi-avc1_1000000=22-mp4a_96000=1.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · rctiplus (200)",
+        "url": "https://linier-inews.rctiplus.id/inews-sdi.m3u8?auth_key=1796978568-e5b9a147cc1a3f77b85010f1e39dbfd4-0-195ddc2b5fef3ea5398804df8498131f",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
