@@ -56,11 +56,18 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "inews": [],
 }
 
+# Slug yang link-nya tetap diikutkan ke daftar server meski check_url dari runner tidak playable
+FORCE_INCLUDE_SLUGS: set[str] = {
+    "transtv",
+    "trans7",
+}
+
 BLOCKED_URL_PATTERNS = [
     "renotv.my.id",
     "/db/block/",
     "pishow.tv",
     "karaa.web.id",
+    "warningfm",
 ]
 
 IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
@@ -476,6 +483,7 @@ def main():
         raw_list = per_channel_raw.get(slug, [])
         seen_urls = set()
         active_servers = []
+        forced_servers = []
         m3u_logo = ""
 
         for item in raw_list:
@@ -487,23 +495,23 @@ def main():
             seen_urls.add(item["url"])
 
             status, ct, playable = url_check_map.get(item["url"], (0, "ERR", False))
-            if not playable:
-                continue
+            server_obj = {
+                "label": f"{item['source']} ({status})",
+                "url": item["url"],
+                "referer": item["referer"],
+                "user_agent": item["user_agent"],
+                "drm": item["has_drm"],
+                "http_status": status,
+                "content_type": ct,
+            }
 
-            active_servers.append(
-                {
-                    "label": f"{item['source']} ({status})",
-                    "url": item["url"],
-                    "referer": item["referer"],
-                    "user_agent": item["user_agent"],
-                    "drm": item["has_drm"],
-                    "http_status": status,
-                    "content_type": ct,
-                }
-            )
+            if playable:
+                active_servers.append(server_obj)
+            elif slug in FORCE_INCLUDE_SLUGS:
+                forced_servers.append(server_obj)
 
         active_servers.sort(key=lambda s: (1 if s["drm"] else 0))
-        servers_final = active_servers
+        servers_final = active_servers + forced_servers
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
@@ -512,10 +520,11 @@ def main():
         override_logo = MANUAL_LOGO_OVERRIDES.get(slug, "").strip()
         final_logo = override_logo or api_logo or m3u_logo
 
-        ch_status = "active" if active_servers else "needs_check"
+        ch_status = "active" if servers_final else "needs_check"
         print(
             f"- {label:<14} | {ch_status:<11} | "
-            f"200: {len(active_servers)} | logo: {'ya' if final_logo else 'kosong'}"
+            f"200: {len(active_servers)} | srv: {len(servers_final)} | "
+            f"logo: {'ya' if final_logo else 'kosong'}"
         )
 
         output_channels.append(
