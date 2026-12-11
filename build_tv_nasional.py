@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import re
@@ -86,6 +87,9 @@ DEFAULT_UA = (
     "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
 )
+
+CHECK_TIMEOUT = 4.5
+MAX_WORKERS = 10
 
 
 def extract_attr(line: str, attr_name: str) -> str:
@@ -230,10 +234,10 @@ def fetch_iptv_org_logos() -> dict:
     logo_map: dict[str, str] = {}
     try:
         ch_resp = requests.get(
-            IPTV_ORG_CHANNELS_URL, headers={"User-Agent": DEFAULT_UA}, timeout=20
+            IPTV_ORG_CHANNELS_URL, headers={"User-Agent": DEFAULT_UA}, timeout=12
         )
         lg_resp = requests.get(
-            IPTV_ORG_LOGOS_URL, headers={"User-Agent": DEFAULT_UA}, timeout=20
+            IPTV_ORG_LOGOS_URL, headers={"User-Agent": DEFAULT_UA}, timeout=12
         )
         if ch_resp.status_code != 200 or lg_resp.status_code != 200:
             return logo_map
@@ -341,7 +345,7 @@ def check_url(item: dict):
         headers["Origin"] = item["referer"].rstrip("/")
 
     try:
-        r = requests.get(item["url"], headers=headers, stream=True, timeout=10)
+        r = requests.get(item["url"], headers=headers, stream=True, timeout=CHECK_TIMEOUT)
         status = r.status_code
         ct = r.headers.get("Content-Type", "-")
         sample = ""
@@ -357,6 +361,32 @@ def check_url(item: dict):
         return 0, "ERR", False
 
 
+def check_urls_parallel(items: list[dict]) -> dict[str, tuple[int, str, bool]]:
+    unique_items: dict[str, dict] = {}
+    for item in items:
+        url = item["url"]
+        if url not in unique_items:
+            unique_items[url] = item
+
+    results: dict[str, tuple[int, str, bool]] = {}
+    if not unique_items:
+        return results
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        future_to_url = {
+            executor.submit(check_url, item): url
+            for url, item in unique_items.items()
+        }
+        for future in as_completed(future_to_url):
+            url = future_to_url[future]
+            try:
+                results[url] = future.result()
+            except Exception:
+                results[url] = (0, "ERR", False)
+
+    return results
+
+
 def main():
     active_sources = list(SOURCES) + [
         (name.strip(), url.strip())
@@ -367,7 +397,7 @@ def main():
     all_items = []
     for src_name, src_url in active_sources:
         try:
-            resp = requests.get(src_url, headers={"User-Agent": DEFAULT_UA}, timeout=20)
+            resp = requests.get(src_url, headers={"User-Agent": DEFAULT_UA}, timeout=12)
             print(f"[{src_name}] HTTP {resp.status_code}")
             if resp.status_code == 200:
                 found = parse_m3u(resp.text, src_name)
@@ -376,12 +406,8 @@ def main():
         except Exception as e:
             print(f"[{src_name}] Gagal ambil: {e}")
 
-    auto_logos = fetch_iptv_org_logos()
-    total_target = len(TARGET_CHANNELS)
-    print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/{total_target} channel")
-
-    output_channels = []
-    print(f"\n=== Rekap {total_target} Channel TV Nasional ===")
+    per_channel_raw: dict[str, list[dict]] = {}
+    items_to_check: list[dict] = []
 
     for label, slug, _ in TARGET_CHANNELS:
         raw_list = [x for x in all_items if x["label"] == label]
@@ -406,6 +432,19 @@ def main():
                     }
                 )
 
+        per_channel_raw[slug] = raw_list
+        items_to_check.extend(raw_list)
+
+    url_check_map = check_urls_parallel(items_to_check)
+    auto_logos = fetch_iptv_org_logos()
+    total_target = len(TARGET_CHANNELS)
+    print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/{total_target} channel")
+
+    output_channels = []
+    print(f"\n=== Rekap {total_target} Channel TV Nasional ===")
+
+    for label, slug, _ in TARGET_CHANNELS:
+        raw_list = per_channel_raw.get(slug, [])
         seen_urls = set()
         active_servers = []
         backup_servers = []
@@ -419,7 +458,7 @@ def main():
                 continue
             seen_urls.add(item["url"])
 
-            status, ct, playable = check_url(item)
+            status, ct, playable = url_check_map.get(item["url"], (0, "ERR", False))
             server_obj = {
                 "label": f"{item['source']} ({status})",
                 "url": item["url"],
