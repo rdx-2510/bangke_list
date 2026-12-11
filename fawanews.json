@@ -1,28 +1,51 @@
 {
     "name": "Sports Data",
-    "last_update_time": "08:00:49 AM 11-12-2026",
-    "total_matches": 1,
-    "live_match": 1,
+    "last_update_time": "09:00:59 AM 11-12-2026",
+    "total_matches": 2,
+    "live_match": 2,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Cruz Azul vs Guadalajara Chivas",
-            "timestamp": 1796976049,
+            "event_name": "Adelaide United vs Macarthur FC",
+            "timestamp": 1796979658,
             "eventInfo": {
-                "teamA": "Cruz Azul",
-                "teamB": "Guadalajara Chivas",
+                "teamA": "Adelaide United",
+                "teamB": "Macarthur FC",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "11/12/2026 08:00:49 AM"
+                "startTime": "11/12/2026 09:00:58 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/DRRRA.m3u8",
-                    "referer": "http://www.fawanews.sc/Cruz%20Azul%20vs%20Guadalajara%20Chivas.html",
+                    "stream_url": "http://193.47.62.59/hls/QAQAQAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Adelaide%20United%20vs%20Macarthur%20FC.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "WS Wanderers W vs Newcastle W",
+            "timestamp": 1796979659,
+            "eventInfo": {
+                "teamA": "WS Wanderers W",
+                "teamB": "Newcastle W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "11/12/2026 09:00:59 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QAQAQA.m3u8",
+                    "referer": "http://www.fawanews.sc/WS%20Wanderers%20W%20vs%20Newcastle%20W.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
