@@ -33,6 +33,10 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
         "IPTV-PUTRA%20(SFILE.MOBI).m3u",
     ),
+    (
+        "indihometv",
+        "https://github.com/apistech/project/raw/refs/heads/main/IndihomeTV.m3u",
+    ),
 ]
 
 # Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
@@ -447,7 +451,6 @@ def main():
         raw_list = per_channel_raw.get(slug, [])
         seen_urls = set()
         active_servers = []
-        backup_servers = []
         m3u_logo = ""
 
         for item in raw_list:
@@ -459,23 +462,23 @@ def main():
             seen_urls.add(item["url"])
 
             status, ct, playable = url_check_map.get(item["url"], (0, "ERR", False))
-            server_obj = {
-                "label": f"{item['source']} ({status})",
-                "url": item["url"],
-                "referer": item["referer"],
-                "user_agent": item["user_agent"],
-                "drm": item["has_drm"],
-                "http_status": status,
-                "content_type": ct,
-            }
+            if not playable:
+                continue
 
-            if playable:
-                active_servers.append(server_obj)
-            else:
-                backup_servers.append(server_obj)
+            active_servers.append(
+                {
+                    "label": f"{item['source']} ({status})",
+                    "url": item["url"],
+                    "referer": item["referer"],
+                    "user_agent": item["user_agent"],
+                    "drm": item["has_drm"],
+                    "http_status": status,
+                    "content_type": ct,
+                }
+            )
 
         active_servers.sort(key=lambda s: (1 if s["drm"] else 0))
-        servers_final = active_servers + backup_servers
+        servers_final = active_servers
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
