@@ -25,8 +25,7 @@ SOURCES = [
 EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
         "lokal_campur",
-        "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
-        "Iptv%20Channels%20Premium%204K%20Part%201%20Apk10d%20(SFILE.MOBI).m3u",
+        "https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u",
     ),
 ]
 
@@ -93,6 +92,9 @@ def match_channel(raw_title: str, url: str):
     t = raw_title.lower()
     u = url.lower()
     combined = f"{t} {u}"
+
+    if "renotv.my.id" in combined or "/db/block/" in combined:
+        return None
 
     if "ugtv" in combined or "gunadarma" in combined:
         return None
