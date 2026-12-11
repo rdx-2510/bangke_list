@@ -266,27 +266,8 @@
     "id": "rcti",
     "name": "RCTI",
     "logo": "https://i.imgur.com/iLFx8ia.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · iptv_org_id (200)",
-        "url": "https://rplus.inisemar.my.id/rcti.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · rctiplus (200)",
-        "url": "https://linier-rcti.rctiplus.id/rcti-sdi.m3u8?auth_key=1796978567-1bb6920a0d3218e750de7a0653cf0577-0-49c8923980504ca9b86d959719df6246",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      }
-    ]
+    "status": "needs_check",
+    "servers": []
   },
   {
     "id": "mnctv",
