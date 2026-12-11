@@ -590,5 +590,70 @@
         "content_type": "application/vnd.apple.mpegurl"
       }
     ]
+  },
+  {
+    "id": "bein_sports_1",
+    "name": "BEIN SPORTS 1",
+    "logo": "https://i.imgur.com/Vtk2cGI.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://otte.live.fly.ww.aiv-cdn.net/syd-nitro/live/clients/dash/enc/ghwcl6hv68/out/v1/83536910d8034e9b9895a20fbe1c1687/cenc.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      }
+    ]
+  },
+  {
+    "id": "bein_sports_2",
+    "name": "BEIN SPORTS 2",
+    "logo": "https://i.imgur.com/vUJZSvs.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      }
+    ]
+  },
+  {
+    "id": "bein_sports_3",
+    "name": "BEIN SPORTS 3",
+    "logo": "https://i.imgur.com/UYSMao3.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · lokal_campur (200)",
+        "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/q4u5nwaogz/out/v1/18de6d3e65934f3a8de4358e69eab86c/cenc.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      }
+    ]
+  },
+  {
+    "id": "spotv",
+    "name": "SPOTV",
+    "logo": "https://i.imgur.com/HaoVsm5.png",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "soccer",
+    "name": "SOCCER",
+    "logo": "https://i.imgur.com/wuduAXD.png",
+    "status": "needs_check",
+    "servers": []
   }
 ]
