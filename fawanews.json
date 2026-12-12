@@ -1,14 +1,106 @@
 {
     "name": "Sports Data",
-    "last_update_time": "09:00:54 AM 12-12-2026",
-    "total_matches": 4,
-    "live_match": 4,
+    "last_update_time": "10:00:51 AM 12-12-2026",
+    "total_matches": 7,
+    "live_match": 7,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Erzurumspor vs Kasimpasa",
+            "timestamp": 1797069649,
+            "eventInfo": {
+                "teamA": "Erzurumspor",
+                "teamB": "Kasimpasa",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 10:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/JUJUJUAQQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Erzurumspor%20vs%20Kasimpasa.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sivasspor vs Karagumruk",
+            "timestamp": 1797069649,
+            "eventInfo": {
+                "teamA": "Sivasspor",
+                "teamB": "Karagumruk",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 10:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/JUJUJUAQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Sivasspor%20vs%20Karagumruk.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Keciorengucu vs Mardin 1969",
+            "timestamp": 1797069649,
+            "eventInfo": {
+                "teamA": "Keciorengucu",
+                "teamB": "Mardin 1969",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 10:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/JUJUJUAQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Keciorengucu%20vs%20Mardin%201969.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Metalul Buzau vs CSM Resita",
+            "timestamp": 1797069650,
+            "eventInfo": {
+                "teamA": "Metalul Buzau",
+                "teamB": "CSM Resita",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 10:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/JUJUJUAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Metalul%20Buzau%20vs%20CSM%20Resita.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Perth W vs Melbourne City W",
-            "timestamp": 1797066053,
+            "timestamp": 1797069650,
             "eventInfo": {
                 "teamA": "Perth W",
                 "teamB": "Melbourne City W",
@@ -16,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 09:00:53 AM"
+                "startTime": "12/12/2026 10:00:50 AM"
             },
             "streams": [
                 {
@@ -31,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Melbourne Victory vs Newcastle Jets",
-            "timestamp": 1797066054,
+            "timestamp": 1797069651,
             "eventInfo": {
                 "teamA": "Melbourne Victory",
                 "teamB": "Newcastle Jets",
@@ -39,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 09:00:54 AM"
+                "startTime": "12/12/2026 10:00:51 AM"
             },
             "streams": [
                 {
@@ -54,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Penang vs Johor DT",
-            "timestamp": 1797066054,
+            "timestamp": 1797069651,
             "eventInfo": {
                 "teamA": "Penang",
                 "teamB": "Johor DT",
@@ -62,36 +154,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 09:00:54 AM"
+                "startTime": "12/12/2026 10:00:51 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.44/hls/syyyaAA.m3u8",
                     "referer": "http://www.fawanews.sc/Penang%20vs%20Johor%20DT.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Gamba Osaka vs Tokyo Verdy",
-            "timestamp": 1797066054,
-            "eventInfo": {
-                "teamA": "Gamba Osaka",
-                "teamB": "Tokyo Verdy",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "12/12/2026 09:00:54 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/AGGG.m3u8",
-                    "referer": "http://www.fawanews.sc/Gamba%20Osaka%20vs%20Tokyo%20Verdy.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
