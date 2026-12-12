@@ -6,24 +6,24 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (0)",
+        "label": "Server 1 · yositapjani (200)",
         "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (0)",
+        "label": "Server 2 · iptv_org_id (200)",
         "url": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
         "label": "Server 3 · iptv_putra (0)",
@@ -134,24 +134,24 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (0)",
+        "label": "Server 1 · yositapjani (200)",
         "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · iptv_org_id (0)",
+        "label": "Server 2 · iptv_org_id (200)",
         "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
         "label": "Server 3 · iptv_putra (0)",
@@ -412,19 +412,8 @@
     "id": "rcti",
     "name": "RCTI",
     "logo": "https://i.imgur.com/iLFx8ia.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · iptv_org_id (200)",
-        "url": "https://rplus.inisemar.my.id/rcti.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      }
-    ]
+    "status": "needs_check",
+    "servers": []
   },
   {
     "id": "mnctv",
@@ -433,17 +422,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · indihometv (200)",
-        "url": "https://linier-mnctv.rctiplus.id/mnctv-sdi-avc1_1000000=17-mp4a_96000=1.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · rctiplus (200)",
+        "label": "Server 1 · rctiplus (200)",
         "url": "https://linier-mnctv.rctiplus.id/mnctv-sdi.m3u8?auth_key=1797003767-69a6bd9996febcf302a7b4f4c853cb54-0-cecbd8a76c31dfd115172ccfd881785c",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -486,8 +465,39 @@
     "id": "cnn_indonesia",
     "name": "CNN INDONESIA",
     "logo": "https://i.imgur.com/l0JyOrm.png",
-    "status": "needs_check",
-    "servers": []
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · yositapjani (200)",
+        "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · lokal_campur (200)",
+        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv/chunklist.m3u8",
+        "referer": "https://www.cnnindonesia.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · indihometv (200)",
+        "url": "https://video.detik.com/livecnn/smil:cnntv.smil/playlist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
   },
   {
     "id": "tvri_sports",
