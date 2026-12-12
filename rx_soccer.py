@@ -129,7 +129,7 @@ def main():
                     },
                     "streams": [
                         {
-                            "channel_name": "RoxieSoccer",
+                            "channel_name": "FHD",
                             "stream_url": stream_url,
                             "referer": f"{BASE_URL}/",
                             "user_agent": HEADERS["User-Agent"],
