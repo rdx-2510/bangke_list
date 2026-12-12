@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "11:00:57 PM 11-12-2026",
-    "total_matches": 4,
-    "live_match": 4,
+    "last_update_time": "12:00:50 AM 12-12-2026",
+    "total_matches": 2,
+    "live_match": 2,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "The Strongest vs Guabira",
-            "timestamp": 1797030056,
+            "timestamp": 1797033650,
             "eventInfo": {
                 "teamA": "The Strongest",
                 "teamB": "Guabira",
@@ -16,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "11/12/2026 11:00:56 PM"
+                "startTime": "12/12/2026 12:00:50 AM"
             },
             "streams": [
                 {
@@ -31,7 +31,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Aurora vs Blooming",
-            "timestamp": 1797030057,
+            "timestamp": 1797033650,
             "eventInfo": {
                 "teamA": "Aurora",
                 "teamB": "Blooming",
@@ -39,59 +39,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "11/12/2026 11:00:57 PM"
+                "startTime": "12/12/2026 12:00:50 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.44/hls/DUUU.m3u8",
                     "referer": "http://www.fawanews.sc/Aurora%20vs%20Blooming.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Academico Viseu vs Arouca",
-            "timestamp": 1797030057,
-            "eventInfo": {
-                "teamA": "Academico Viseu",
-                "teamB": "Arouca",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "11/12/2026 11:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/EIIIQQQQQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Academico%20Viseu%20vs%20Arouca.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Mushuc Runa vs Dep Cuenca",
-            "timestamp": 1797030057,
-            "eventInfo": {
-                "teamA": "Mushuc Runa",
-                "teamB": "Dep Cuenca",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "11/12/2026 11:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/EIIIQQQQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Mushuc%20Runa%20vs%20Dep%20Cuenca.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
