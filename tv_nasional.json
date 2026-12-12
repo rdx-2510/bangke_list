@@ -266,8 +266,27 @@
     "id": "rcti",
     "name": "RCTI",
     "logo": "https://i.imgur.com/iLFx8ia.png",
-    "status": "needs_check",
-    "servers": []
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · iptv_org_id (200)",
+        "url": "https://rplus.inisemar.my.id/rcti.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "android-R+",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · iptv_putra (200)",
+        "url": "http://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti",
+        "referer": "http://www.rctiplus.com/",
+        "user_agent": "android-R+",
+        "drm": false,
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
   },
   {
     "id": "mnctv",
