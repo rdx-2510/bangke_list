@@ -1,14 +1,37 @@
 {
     "name": "Sports Data",
-    "last_update_time": "12:00:50 AM 12-12-2026",
-    "total_matches": 2,
-    "live_match": 2,
+    "last_update_time": "01:00:50 AM 12-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Adelaide United vs Macarthur FC",
+            "timestamp": 1797037249,
+            "eventInfo": {
+                "teamA": "Adelaide United",
+                "teamB": "Macarthur FC",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 01:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/QAQAQAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Adelaide%20United%20vs%20Macarthur%20FC.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "The Strongest vs Guabira",
-            "timestamp": 1797033650,
+            "timestamp": 1797037250,
             "eventInfo": {
                 "teamA": "The Strongest",
                 "teamB": "Guabira",
@@ -16,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 12:00:50 AM"
+                "startTime": "12/12/2026 01:00:50 AM"
             },
             "streams": [
                 {
@@ -31,7 +54,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Aurora vs Blooming",
-            "timestamp": 1797033650,
+            "timestamp": 1797037250,
             "eventInfo": {
                 "teamA": "Aurora",
                 "teamB": "Blooming",
@@ -39,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 12:00:50 AM"
+                "startTime": "12/12/2026 01:00:50 AM"
             },
             "streams": [
                 {
