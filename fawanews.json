@@ -1,14 +1,704 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:00:51 AM 12-12-2026",
-    "total_matches": 7,
-    "live_match": 7,
+    "last_update_time": "11:00:57 AM 12-12-2026",
+    "total_matches": 37,
+    "live_match": 37,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Stoke City vs West Bromwich",
+            "timestamp": 1797073249,
+            "eventInfo": {
+                "teamA": "Stoke City",
+                "teamB": "West Bromwich",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYYAAAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Stoke%20City%20vs%20West%20Bromwich.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "QPR vs Watford",
+            "timestamp": 1797073249,
+            "eventInfo": {
+                "teamA": "QPR",
+                "teamB": "Watford",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYYAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/QPR%20vs%20Watford.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Preston vs Middlesbrough",
+            "timestamp": 1797073249,
+            "eventInfo": {
+                "teamA": "Preston",
+                "teamB": "Middlesbrough",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:49 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYYAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Preston%20vs%20Middlesbrough.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Stevenage vs Stockport County",
+            "timestamp": 1797073250,
+            "eventInfo": {
+                "teamA": "Stevenage",
+                "teamB": "Stockport County",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYYAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Stevenage%20vs%20Stockport%20County.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Burton vs Reading",
+            "timestamp": 1797073250,
+            "eventInfo": {
+                "teamA": "Burton",
+                "teamB": "Reading",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYYAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Burton%20vs%20Reading.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Tranmere vs York City",
+            "timestamp": 1797073250,
+            "eventInfo": {
+                "teamA": "Tranmere",
+                "teamB": "York City",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYYA.m3u8",
+                    "referer": "http://www.fawanews.sc/Tranmere%20vs%20York%20City.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Chesterfield vs Grimsby",
+            "timestamp": 1797073250,
+            "eventInfo": {
+                "teamA": "Chesterfield",
+                "teamB": "Grimsby",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYY.m3u8",
+                    "referer": "http://www.fawanews.sc/Chesterfield%20vs%20Grimsby.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Chelsea W vs London City Lionesses W",
+            "timestamp": 1797073250,
+            "eventInfo": {
+                "teamA": "Chelsea W",
+                "teamB": "London City Lionesses W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:50 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/HRRRAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Chelsea%20W%20vs%20London%20City%20Lionesses%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Bani Yas vs Shabab Al Ahli Dubai",
+            "timestamp": 1797073251,
+            "eventInfo": {
+                "teamA": "Bani Yas",
+                "teamB": "Shabab Al Ahli Dubai",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:51 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/HRRRA.m3u8",
+                    "referer": "http://www.fawanews.sc/Bani%20Yas%20vs%20Shabab%20Al%20Ahli%20Dubai.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Ain vs Hatta",
+            "timestamp": 1797073251,
+            "eventInfo": {
+                "teamA": "Al Ain",
+                "teamB": "Hatta",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:51 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/HRRR.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Ain%20vs%20Hatta.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Neom SC vs Al Taawon",
+            "timestamp": 1797073251,
+            "eventInfo": {
+                "teamA": "Neom SC",
+                "teamB": "Al Taawon",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:51 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/JYYYAAAQQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Neom%20SC%20vs%20Al%20Taawon.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Selangor vs Negeri Sembilan",
+            "timestamp": 1797073251,
+            "eventInfo": {
+                "teamA": "Selangor",
+                "teamB": "Negeri Sembilan",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:51 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QUUUQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Selangor%20vs%20Negeri%20Sembilan.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Csikszereda M Ciuc vs Farul Constanta",
+            "timestamp": 1797073251,
+            "eventInfo": {
+                "teamA": "Csikszereda M Ciuc",
+                "teamB": "Farul Constanta",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:51 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QUUUQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Csikszereda%20M%20Ciuc%20vs%20Farul%20Constanta.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Ayutthaya Utd vs Buriram",
+            "timestamp": 1797073252,
+            "eventInfo": {
+                "teamA": "Ayutthaya Utd",
+                "teamB": "Buriram",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:52 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/QUUU.m3u8",
+                    "referer": "http://www.fawanews.sc/Ayutthaya%20Utd%20vs%20Buriram.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Holstein Kiel vs Hannover",
+            "timestamp": 1797073252,
+            "eventInfo": {
+                "teamA": "Holstein Kiel",
+                "teamB": "Hannover",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:52 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOOAAAQQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Holstein%20Kiel%20vs%20Hannover.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Hertha Berlin vs Darmstadt",
+            "timestamp": 1797073252,
+            "eventInfo": {
+                "teamA": "Hertha Berlin",
+                "teamB": "Darmstadt",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:52 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOOAAAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Hertha%20Berlin%20vs%20Darmstadt.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Braunschweig vs Karlsruher SC",
+            "timestamp": 1797073252,
+            "eventInfo": {
+                "teamA": "Braunschweig",
+                "teamB": "Karlsruher SC",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:52 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOOAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Braunschweig%20vs%20Karlsruher%20SC.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Port FC vs Ratchaburi",
+            "timestamp": 1797073253,
+            "eventInfo": {
+                "teamA": "Port FC",
+                "teamB": "Ratchaburi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:53 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOOAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Port%20FC%20vs%20Ratchaburi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Slaven Belupo vs Rudes",
+            "timestamp": 1797073253,
+            "eventInfo": {
+                "teamA": "Slaven Belupo",
+                "teamB": "Rudes",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:53 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOOAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Slaven%20Belupo%20vs%20Rudes.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Dunav Ruse vs Lokomotiv Sofia",
+            "timestamp": 1797073253,
+            "eventInfo": {
+                "teamA": "Dunav Ruse",
+                "teamB": "Lokomotiv Sofia",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:53 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOOA.m3u8",
+                    "referer": "http://www.fawanews.sc/Dunav%20Ruse%20vs%20Lokomotiv%20Sofia.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "AC Milan W vs Fiorentina W",
+            "timestamp": 1797073253,
+            "eventInfo": {
+                "teamA": "AC Milan W",
+                "teamB": "Fiorentina W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:53 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOOAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/AC%20Milan%20W%20vs%20Fiorentina%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sukhothai vs Chiangrai Utd",
+            "timestamp": 1797073253,
+            "eventInfo": {
+                "teamA": "Sukhothai",
+                "teamB": "Chiangrai Utd",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:53 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/HOOO.m3u8",
+                    "referer": "http://www.fawanews.sc/Sukhothai%20vs%20Chiangrai%20Utd.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Werder Bremen W vs Eintracht Frankfurt W",
+            "timestamp": 1797073254,
+            "eventInfo": {
+                "teamA": "Werder Bremen W",
+                "teamB": "Eintracht Frankfurt W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVVAAAQQQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Werder%20Bremen%20W%20vs%20Eintracht%20Frankfurt%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Truong Tuoi Dong Nai vs Phu Dong Ninh Binh",
+            "timestamp": 1797073254,
+            "eventInfo": {
+                "teamA": "Truong Tuoi Dong Nai",
+                "teamB": "Phu Dong Ninh Binh",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVVAAAQQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Truong%20Tuoi%20Dong%20Nai%20vs%20Phu%20Dong%20Ninh%20Binh.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Hong Linh Ha Tinh vs Da Nang",
+            "timestamp": 1797073254,
+            "eventInfo": {
+                "teamA": "Hong Linh Ha Tinh",
+                "teamB": "Da Nang",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVVAAAQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Hong%20Linh%20Ha%20Tinh%20vs%20Da%20Nang.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Hai Phong vs Bac Ninh",
+            "timestamp": 1797073254,
+            "eventInfo": {
+                "teamA": "Hai Phong",
+                "teamB": "Bac Ninh",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVVAAAQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Hai%20Phong%20vs%20Bac%20Ninh.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "LNZ Cherkasy vs Bukovyna",
+            "timestamp": 1797073254,
+            "eventInfo": {
+                "teamA": "LNZ Cherkasy",
+                "teamB": "Bukovyna",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVVAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/LNZ%20Cherkasy%20vs%20Bukovyna.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Dynamo Kyiv vs Livyi Bereg",
+            "timestamp": 1797073255,
+            "eventInfo": {
+                "teamA": "Dynamo Kyiv",
+                "teamB": "Livyi Bereg",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVVAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Dynamo%20Kyiv%20vs%20Livyi%20Bereg.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Lamphun Warrior vs Prachuap",
+            "timestamp": 1797073255,
+            "eventInfo": {
+                "teamA": "Lamphun Warrior",
+                "teamB": "Prachuap",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVVAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Lamphun%20Warrior%20vs%20Prachuap.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Feirense vs Leiria",
+            "timestamp": 1797073255,
+            "eventInfo": {
+                "teamA": "Feirense",
+                "teamB": "Leiria",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "12/12/2026 11:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/UVVV.m3u8",
+                    "referer": "http://www.fawanews.sc/Feirense%20vs%20Leiria.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Erzurumspor vs Kasimpasa",
-            "timestamp": 1797069649,
+            "timestamp": 1797073255,
             "eventInfo": {
                 "teamA": "Erzurumspor",
                 "teamB": "Kasimpasa",
@@ -16,7 +706,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 10:00:49 AM"
+                "startTime": "12/12/2026 11:00:55 AM"
             },
             "streams": [
                 {
@@ -31,7 +721,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Sivasspor vs Karagumruk",
-            "timestamp": 1797069649,
+            "timestamp": 1797073255,
             "eventInfo": {
                 "teamA": "Sivasspor",
                 "teamB": "Karagumruk",
@@ -39,7 +729,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 10:00:49 AM"
+                "startTime": "12/12/2026 11:00:55 AM"
             },
             "streams": [
                 {
@@ -54,7 +744,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Keciorengucu vs Mardin 1969",
-            "timestamp": 1797069649,
+            "timestamp": 1797073256,
             "eventInfo": {
                 "teamA": "Keciorengucu",
                 "teamB": "Mardin 1969",
@@ -62,7 +752,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 10:00:49 AM"
+                "startTime": "12/12/2026 11:00:56 AM"
             },
             "streams": [
                 {
@@ -77,7 +767,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Metalul Buzau vs CSM Resita",
-            "timestamp": 1797069650,
+            "timestamp": 1797073256,
             "eventInfo": {
                 "teamA": "Metalul Buzau",
                 "teamB": "CSM Resita",
@@ -85,7 +775,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 10:00:50 AM"
+                "startTime": "12/12/2026 11:00:56 AM"
             },
             "streams": [
                 {
@@ -100,7 +790,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Perth W vs Melbourne City W",
-            "timestamp": 1797069650,
+            "timestamp": 1797073256,
             "eventInfo": {
                 "teamA": "Perth W",
                 "teamB": "Melbourne City W",
@@ -108,7 +798,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 10:00:50 AM"
+                "startTime": "12/12/2026 11:00:56 AM"
             },
             "streams": [
                 {
@@ -123,7 +813,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Melbourne Victory vs Newcastle Jets",
-            "timestamp": 1797069651,
+            "timestamp": 1797073257,
             "eventInfo": {
                 "teamA": "Melbourne Victory",
                 "teamB": "Newcastle Jets",
@@ -131,7 +821,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 10:00:51 AM"
+                "startTime": "12/12/2026 11:00:57 AM"
             },
             "streams": [
                 {
@@ -146,7 +836,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Penang vs Johor DT",
-            "timestamp": 1797069651,
+            "timestamp": 1797073257,
             "eventInfo": {
                 "teamA": "Penang",
                 "teamB": "Johor DT",
@@ -154,7 +844,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "12/12/2026 10:00:51 AM"
+                "startTime": "12/12/2026 11:00:57 AM"
             },
             "streams": [
                 {
