@@ -39,6 +39,11 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "IPTV-PUTRA%20(SFILE.MOBI).m3u",
     ),
     (
+        "iptv_indo_terbaru",
+        "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
+        "IPTV%20INDO%20TERBARU%20(SFILE.MOBI).m3u",
+    ),
+    (
         "indihometv",
         "https://github.com/apistech/project/raw/refs/heads/main/IndihomeTV.m3u",
     ),
@@ -211,13 +216,11 @@ def match_channel(raw_title: str, url: str):
             return "TVRI SPORTS"
         return "TVRI NASIONAL"
 
-    # Cek SCTV & INDOSIAR secara eksplisit agar tidak terlewat
     if re.search(r"\bsctv\+?\b|surya\s+citra\s+televisi", combined):
         return "SCTV"
     if re.search(r"\bindosiar\+?\b", combined):
         return "INDOSIAR"
 
-    # Cek beIN Sports 1 / 2 / 3 secara eksplisit agar tidak saling tertukar
     if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?1\b|\bbein[\s\-_]?1\b", combined):
         return "BEIN SPORTS 1"
     if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?2\b|\bbein[\s\-_]?2\b", combined):
@@ -225,11 +228,9 @@ def match_channel(raw_title: str, url: str):
     if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?3\b|\bbein[\s\-_]?3\b", combined):
         return "BEIN SPORTS 3"
 
-    # Cek SPOTV / SPO
     if re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", t):
         return "SPOTV"
 
-    # Cek SOCCER
     if re.search(r"\bsoccer\b", combined):
         return "SOCCER"
 
@@ -273,6 +274,7 @@ def parse_m3u(text: str, source_name: str):
     ref = ""
     logo = ""
     has_drm = False
+    license_key = ""
 
     for line in text.splitlines():
         s = line.strip()
@@ -284,12 +286,18 @@ def parse_m3u(text: str, source_name: str):
             ref = attr_ref
             logo = attr_logo
             has_drm = False
+            license_key = ""
         elif s.startswith("#EXTVLCOPT:http-user-agent="):
             ua = s.split("=", 1)[1].strip()
         elif s.startswith("#EXTVLCOPT:http-referrer=") or s.startswith("#EXTVLCOPT:http-referrar="):
             ref = s.split("=", 1)[1].strip()
-        elif s.startswith("#KODIPROP:") and ("license_type" in s or "drm" in s.lower()):
-            has_drm = True
+        elif s.startswith("#KODIPROP:"):
+            kodi_val = s.split(":", 1)[1].strip()
+            if kodi_val.lower().startswith("inputstream.adaptive.license_key="):
+                license_key = kodi_val.split("=", 1)[1].strip()
+                has_drm = True
+            elif "license_type" in kodi_val.lower() or "drm" in kodi_val.lower():
+                has_drm = True
         elif s.startswith("http"):
             label = match_channel(title, s)
             if label:
@@ -303,6 +311,7 @@ def parse_m3u(text: str, source_name: str):
                         "user_agent": ua or DEFAULT_UA,
                         "logo": logo,
                         "has_drm": has_drm,
+                        "license_key": license_key,
                     }
                 )
             title = ""
@@ -310,6 +319,7 @@ def parse_m3u(text: str, source_name: str):
             ref = ""
             logo = ""
             has_drm = False
+            license_key = ""
 
     return candidates
 
@@ -549,6 +559,7 @@ def main():
                         "user_agent": (extra.get("user_agent") or DEFAULT_UA).strip(),
                         "logo": "",
                         "has_drm": bool(extra.get("drm", False)),
+                        "license_key": (extra.get("license_key") or "").strip(),
                     }
                 )
 
@@ -585,6 +596,7 @@ def main():
                 "referer": item["referer"],
                 "user_agent": item["user_agent"],
                 "drm": item["has_drm"],
+                "license_key": item.get("license_key", ""),
                 "http_status": status,
                 "content_type": ct,
             }
