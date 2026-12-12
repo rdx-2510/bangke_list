@@ -58,7 +58,6 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "mnctv": [],
     # "antv": [],
     # "indosiar": [],
-    # "metrotv": [],
     # "inews": [],
     # "bein_sports_1": [],
     # "bein_sports_2": [],
@@ -67,10 +66,15 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "soccer": [],
 }
 
-# Slug yang link-nya tetap diikutkan ke daftar server meski check_url dari runner tidak playable
+# Slug yang kandidat link-nya tetap diikutkan ke daftar server meski check_url dari runner gagal/tidak playable
 FORCE_INCLUDE_SLUGS: set[str] = {
     "transtv",
     "trans7",
+    "sctv",
+    "indosiar",
+    "bein_sports_1",
+    "bein_sports_2",
+    "bein_sports_3",
 }
 
 BLOCKED_URL_PATTERNS = [
@@ -96,7 +100,6 @@ TARGET_CHANNELS = [
         "mnctv",
         ["mnctv", "mnctv hd", "mnc tv", "mnc tv hd", "mnc-tv", "mnc_tv", "mnc+"],
     ),
-    ("METROTV", "metrotv", ["metro tv", "metrotv"]),
     ("GTV", "gtv", ["gtv", "global tv", "gtv+"]),
     ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia"]),
     ("TVRI SPORTS", "tvri_sports", ["tvri sport", "tvri sports"]),
@@ -208,6 +211,12 @@ def match_channel(raw_title: str, url: str):
             return "TVRI SPORTS"
         return "TVRI NASIONAL"
 
+    # Cek SCTV & INDOSIAR secara eksplisit agar tidak terlewat
+    if re.search(r"\bsctv\+?\b|surya\s+citra\s+televisi", combined):
+        return "SCTV"
+    if re.search(r"\bindosiar\+?\b", combined):
+        return "INDOSIAR"
+
     # Cek beIN Sports 1 / 2 / 3 secara eksplisit agar tidak saling tertukar
     if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?1\b|\bbein[\s\-_]?1\b", combined):
         return "BEIN SPORTS 1"
@@ -230,6 +239,8 @@ def match_channel(raw_title: str, url: str):
             "TVRI NASIONAL",
             "INEWS",
             "GTV",
+            "SCTV",
+            "INDOSIAR",
             "BEIN SPORTS 1",
             "BEIN SPORTS 2",
             "BEIN SPORTS 3",
