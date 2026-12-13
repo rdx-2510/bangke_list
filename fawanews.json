@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "02:00:47 AM 13-12-2026",
-    "total_matches": 3,
-    "live_match": 3,
+    "last_update_time": "03:00:51 AM 13-12-2026",
+    "total_matches": 1,
+    "live_match": 1,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Vancouver Whitecaps vs St Louis City",
-            "timestamp": 1797127246,
+            "timestamp": 1797130851,
             "eventInfo": {
                 "teamA": "Vancouver Whitecaps",
                 "teamB": "St Louis City",
@@ -16,59 +16,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "13/12/2026 02:00:46 AM"
+                "startTime": "13/12/2026 03:00:51 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/Y444A.m3u8",
                     "referer": "http://www.fawanews.sc/Vancouver%20Whitecaps%20vs%20St%20Louis%20City.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "New England Revolution vs Charlotte",
-            "timestamp": 1797127247,
-            "eventInfo": {
-                "teamA": "New England Revolution",
-                "teamB": "Charlotte",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 02:00:47 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/4HHH.m3u8",
-                    "referer": "http://www.fawanews.sc/New%20England%20Revolution%20vs%20Charlotte.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Rosario Central vs River Plate",
-            "timestamp": 1797127247,
-            "eventInfo": {
-                "teamA": "Rosario Central",
-                "teamB": "River Plate",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 02:00:47 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/NHNHNHAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Rosario%20Central%20vs%20River%20Plate.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
