@@ -6,24 +6,24 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (200)",
+        "label": "Server 1 · yositapjani (0)",
         "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
-        "label": "Server 2 · iptv_org_id (200)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "https://live.cnbcindonesia.com/transtv/smil:transtv.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
         "label": "Server 3 · iptv_putra (0)",
@@ -134,24 +134,24 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · yositapjani (200)",
+        "label": "Server 1 · yositapjani (0)",
         "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
-        "label": "Server 2 · iptv_org_id (200)",
+        "label": "Server 2 · iptv_org_id (0)",
         "url": "https://live.cnbcindonesia.com/trans7/smil:trans7.smil/playlist.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 0,
+        "content_type": "ERR"
       },
       {
         "label": "Server 3 · iptv_putra (0)",
@@ -486,39 +486,8 @@
     "id": "cnn_indonesia",
     "name": "CNN INDONESIA",
     "logo": "https://i.imgur.com/l0JyOrm.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · yositapjani (200)",
-        "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · lokal_campur (200)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv/chunklist.m3u8",
-        "referer": "https://www.cnnindonesia.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 3 · indihometv (200)",
-        "url": "https://video.detik.com/livecnn/smil:cnntv.smil/playlist.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      }
-    ]
+    "status": "needs_check",
+    "servers": []
   },
   {
     "id": "tvri_sports",
