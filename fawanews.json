@@ -1,14 +1,129 @@
 {
     "name": "Sports Data",
-    "last_update_time": "09:00:52 AM 13-12-2026",
-    "total_matches": 9,
-    "live_match": 9,
+    "last_update_time": "10:00:47 AM 13-12-2026",
+    "total_matches": 6,
+    "live_match": 6,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Kocaelispor vs Genclerbirligi",
+            "timestamp": 1797156045,
+            "eventInfo": {
+                "teamA": "Kocaelispor",
+                "teamB": "Genclerbirligi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "13/12/2026 10:00:45 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/K333AAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Kocaelispor%20vs%20Genclerbirligi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Boluspor vs Istanbulspor AS",
+            "timestamp": 1797156046,
+            "eventInfo": {
+                "teamA": "Boluspor",
+                "teamB": "Istanbulspor AS",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "13/12/2026 10:00:46 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/K333AA.m3u8",
+                    "referer": "http://www.fawanews.sc/Boluspor%20vs%20Istanbulspor%20AS.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Bandirmaspor vs Kayserispor",
+            "timestamp": 1797156046,
+            "eventInfo": {
+                "teamA": "Bandirmaspor",
+                "teamB": "Kayserispor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "13/12/2026 10:00:46 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/K333A.m3u8",
+                    "referer": "http://www.fawanews.sc/Bandirmaspor%20vs%20Kayserispor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Spartak Varna vs Dobrudzha",
+            "timestamp": 1797156046,
+            "eventInfo": {
+                "teamA": "Spartak Varna",
+                "teamB": "Dobrudzha",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "13/12/2026 10:00:46 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/K333.m3u8",
+                    "referer": "http://www.fawanews.sc/Spartak%20Varna%20vs%20Dobrudzha.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Politehnica Timisoara vs CSM Slatina",
+            "timestamp": 1797156047,
+            "eventInfo": {
+                "teamA": "Politehnica Timisoara",
+                "teamB": "CSM Slatina",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "13/12/2026 10:00:47 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JFFF.m3u8",
+                    "referer": "http://www.fawanews.sc/Politehnica%20Timisoara%20vs%20CSM%20Slatina.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "WS Wanderers vs Wellington Phoenix",
-            "timestamp": 1797152449,
+            "timestamp": 1797156047,
             "eventInfo": {
                 "teamA": "WS Wanderers",
                 "teamB": "Wellington Phoenix",
@@ -16,197 +131,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "13/12/2026 09:00:49 AM"
+                "startTime": "13/12/2026 10:00:47 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.55/hls/5555.m3u8",
                     "referer": "http://www.fawanews.sc/WS%20Wanderers%20vs%20Wellington%20Phoenix.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Central Coast Mariners W vs Brisbane Roar W",
-            "timestamp": 1797152449,
-            "eventInfo": {
-                "teamA": "Central Coast Mariners W",
-                "teamB": "Brisbane Roar W",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:49 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/CDDDAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Central%20Coast%20Mariners%20W%20vs%20Brisbane%20Roar%20W.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Urawa Reds vs Kawasaki Frontale",
-            "timestamp": 1797152450,
-            "eventInfo": {
-                "teamA": "Urawa Reds",
-                "teamB": "Kawasaki Frontale",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:50 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/CDDDAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Urawa%20Reds%20vs%20Kawasaki%20Frontale.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Nagoya Grampus vs Mito",
-            "timestamp": 1797152450,
-            "eventInfo": {
-                "teamA": "Nagoya Grampus",
-                "teamB": "Mito",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:50 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/CDDDA.m3u8",
-                    "referer": "http://www.fawanews.sc/Nagoya%20Grampus%20vs%20Mito.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Avispa Fukuoka vs FC Tokyo",
-            "timestamp": 1797152450,
-            "eventInfo": {
-                "teamA": "Avispa Fukuoka",
-                "teamB": "FC Tokyo",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:50 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/CDDD.m3u8",
-                    "referer": "http://www.fawanews.sc/Avispa%20Fukuoka%20vs%20FC%20Tokyo.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Sanfrecce Hiroshima vs Kashima Antlers",
-            "timestamp": 1797152451,
-            "eventInfo": {
-                "teamA": "Sanfrecce Hiroshima",
-                "teamB": "Kashima Antlers",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:51 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/BBBBfaAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Sanfrecce%20Hiroshima%20vs%20Kashima%20Antlers.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Okayama vs Kashiwa Reysol",
-            "timestamp": 1797152451,
-            "eventInfo": {
-                "teamA": "Okayama",
-                "teamB": "Kashiwa Reysol",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:51 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/BBBBfaA.m3u8",
-                    "referer": "http://www.fawanews.sc/Okayama%20vs%20Kashiwa%20Reysol.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Kyoto vs Chiba",
-            "timestamp": 1797152451,
-            "eventInfo": {
-                "teamA": "Kyoto",
-                "teamB": "Chiba",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:51 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/BBBBfa.m3u8",
-                    "referer": "http://www.fawanews.sc/Kyoto%20vs%20Chiba.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Yokohama F Marinos vs V-Varen Nagasaki",
-            "timestamp": 1797152452,
-            "eventInfo": {
-                "teamA": "Yokohama F Marinos",
-                "teamB": "V-Varen Nagasaki",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 09:00:52 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/BBBB.m3u8",
-                    "referer": "http://www.fawanews.sc/Yokohama%20F%20Marinos%20vs%20V-Varen%20Nagasaki.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
