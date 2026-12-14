@@ -22,25 +22,170 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
 
 # Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
-    # "transtv": [],
-    # "trans7": [],
-    # "sctv": [],
     # "rcti": [],
-    # "mnctv": [],
-    # "antv": [],
-    # "indosiar": [],
-    # "inews": [],
-    # "spotv": [],
-    # "soccer": [],
     # "bri_super_league": [],
 }
 
-# Slug yang kandidat link-nya tetap diikutkan ke daftar server meski check_url dari runner gagal/tidak playable
+# Filter & urutan server terverifikasi berdasarkan hasil pengujian langsung di APK.
+# Channel yang tidak ada di dict ini (misal: rcti, bri_super_league, tvri, cnn, soccer)
+# akan tetap mengambil semua kandidat aktif seperti biasa.
+CURATED_CHANNEL_PATTERNS: dict[str, list[str]] = {
+    "transtv": [
+        "live.cnnindonesia.com/transtv/",
+    ],
+    "trans7": [
+        "live.cnnindonesia.com/trans7/",
+    ],
+    "tvone": [
+        "dens.tv/h/h40/",
+        "nextgenz.my.id/event/pidio/play.mpd?id=783",
+    ],
+    "antv": [
+        "nextgenz.my.id/event/pidio/play.mpd?id=782",
+    ],
+    "sctv": [
+        "nextgenz.my.id/event/pidio/play.mpd?id=204",
+    ],
+    "mnctv": [
+        "linier-mnctv.rctiplus.id/",
+    ],
+    "gtv": [
+        "linier-gtv.rctiplus.id/",
+    ],
+    "indosiar": [
+        "nextgenz.my.id/event/pidio/play.mpd?id=205",
+    ],
+    "kompastv": [
+        "dens.tv/s/s104/",
+    ],
+    "moji_tv": [
+        "dens.tv/h/h207/",
+        "tvratu.my.id/nissa/index.mpd?id=206",
+        "013tv.com:8080/F33848/cbd9779b/298550",
+    ],
+    "inews": [
+        "linier-inews.rctiplus.id/",
+    ],
+}
+
+# Fallback otomatis jika salah satu server terverifikasi di atas sementara hilang dari M3U sumber
+CURATED_FALLBACK_SERVERS: dict[str, list[dict]] = {
+    "transtv": [
+        {
+            "source": "itz_play",
+            "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w26855752598_b744100_sleng.m3u8",
+            "referer": "https://20.detik.com/",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
+            "drm": False,
+            "license_key": "",
+        }
+    ],
+    "trans7": [
+        {
+            "source": "itz_play",
+            "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w26855752592_b744100_sleng.m3u8",
+            "referer": "https://20.detik.com/",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
+            "drm": False,
+            "license_key": "",
+        }
+    ],
+    "tvone": [
+        {
+            "source": "itz_play",
+            "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h40/01.m3u8",
+            "referer": "",
+            "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+            "drm": False,
+            "license_key": "",
+        },
+        {
+            "source": "itz_play",
+            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=dash",
+            "referer": "",
+            "user_agent": "VidioPlayer/6.41.11",
+            "drm": True,
+            "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=drm",
+        },
+    ],
+    "antv": [
+        {
+            "source": "itz_play",
+            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
+            "referer": "",
+            "user_agent": "VidioPlayer/6.41.11",
+            "drm": True,
+            "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
+        }
+    ],
+    "sctv": [
+        {
+            "source": "itz_play",
+            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
+            "referer": "https://www.vidio.com/",
+            "user_agent": "VidioPlayer/6.31.6",
+            "drm": False,
+            "license_key": "",
+        }
+    ],
+    "indosiar": [
+        {
+            "source": "itz_play",
+            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
+            "referer": "https://www.vidio.com/",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+            "drm": False,
+            "license_key": "",
+        }
+    ],
+    "kompastv": [
+        {
+            "source": "itz_play",
+            "url": "https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8",
+            "referer": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
+            "drm": False,
+            "license_key": "",
+        }
+    ],
+    "moji_tv": [
+        {
+            "source": "itz_play",
+            "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/02.m3u8",
+            "referer": "",
+            "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+            "drm": False,
+            "license_key": "",
+        },
+        {
+            "source": "itz_play",
+            "url": "http://tvratu.my.id/nissa/index.mpd?id=206&type=dash",
+            "referer": "http://www.vidio.com/",
+            "user_agent": "VidioPlayer/6.31.6",
+            "drm": False,
+            "license_key": "",
+        },
+        {
+            "source": "itz_play",
+            "url": "http://013tv.com:8080/F33848/cbd9779b/298550",
+            "referer": "",
+            "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+}
+
+# Slug yang kandidat link-nya tetap diikutkan ke daftar server meski check_url dari runner gagal/geo-blocked
 FORCE_INCLUDE_SLUGS: set[str] = {
     "transtv",
     "trans7",
+    "tvone",
+    "antv",
     "sctv",
     "indosiar",
+    "kompastv",
+    "moji_tv",
     "bri_super_league",
 }
 
@@ -89,7 +234,6 @@ TARGET_CHANNELS = [
     ("KOMPASTV", "kompastv", ["kompas tv", "kompastv"]),
     ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
     ("INEWS", "inews", ["inews", "i news", "i-news", "inews+"]),
-    ("SPOTV", "spotv", ["spotv", "spotv hd", "spo tv", "spo"]),
     ("SOCCER", "soccer", ["soccer", "soccer hd"]),
     (
         "BRI SUPER LEAGUE",
@@ -121,7 +265,6 @@ def extract_attr(line: str, attr_name: str) -> str:
 
 
 def parse_extinf_attrs(extinf_line: str):
-    # Split berdasarkan koma pertama di luar tanda kutip agar aman jika ada koma di atribut
     parts = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', extinf_line, maxsplit=1)
     meta = parts[0]
     title = parts[1].strip() if len(parts) > 1 else ""
@@ -142,7 +285,6 @@ def normalize_stream_url(raw_url: str) -> str:
 
 
 def split_url_and_pipe_headers(raw_url: str) -> tuple[str, str, str, str]:
-    """Pisahkan URL utama dari parameter setelah '|' (contoh: |User-Agent=...&Referer=...)."""
     normalized = normalize_stream_url(raw_url)
     if "|" not in normalized:
         return normalized, "", "", ""
@@ -193,10 +335,6 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     if "ugtv" in combined or "gunadarma" in combined:
         return None
 
-    # Cek SPOTV lebih awal karena di Play.m3u8 bisa memakai prefix negara (misal Malaysia/Singapore ▎SPOTV)
-    if re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", t):
-        return "SPOTV"
-
     # Cek BRI Super League (hindari false positive Super League negara lain di Itz Play)
     foreign_league_markers = (
         "malaysia", "china", "chinese", "india", "indian", "swiss",
@@ -213,7 +351,7 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     ):
         return "BRI SUPER LEAGUE"
 
-    # Abaikan channel berawalan negara asing untuk seluruh TV nasional Indonesia
+    # Abaikan channel berawalan negara asing untuk TV nasional Indonesia
     if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
         return None
 
@@ -258,7 +396,6 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
             "GTV",
             "SCTV",
             "INDOSIAR",
-            "SPOTV",
             "SOCCER",
             "BRI SUPER LEAGUE",
         ):
@@ -305,7 +442,6 @@ def parse_m3u(text: str, source_name: str):
         license_key = ""
         seen_url_for_entry = False
 
-    # Bersihkan BOM & pecah tag M3U yang menempel dalam satu baris
     cleaned_text = re.sub(
         r"(?<!^)(?<!\n)(#EXTINF:|#EXTVLCOPT:|#KODIPROP:|#EXTHTTP:)",
         r"\n\1",
@@ -317,18 +453,15 @@ def parse_m3u(text: str, source_name: str):
         if not s or s.startswith("#EXTM3U"):
             continue
 
-        # Abaikan URL yang di-comment (#https://...)
         if re.match(r"^#+\s*(https?|rtmp)://", s, flags=re.IGNORECASE):
             continue
 
-        # Normalisasi tag typo di Play.m3u8 ($EXTVLCOPT, EXTVLCOPT, #KODIPROPOP, KODIPROP)
         if re.match(r"^\$?EXTVLCOPT:", s, flags=re.IGNORECASE):
             s = "#" + s.lstrip("$")
         elif re.match(r"^#?KODIPROP+:", s, flags=re.IGNORECASE):
             s = re.sub(r"^#?KODIPROP+:", "#KODIPROP:", s, flags=re.IGNORECASE)
 
         if s.startswith("#EXTINF:"):
-            # Jika sebelumnya ada entry #EXTINF terbuka (baik punya URL maupun kosong), reset metadata lama
             if title != "" or seen_url_for_entry:
                 ua = ""
                 ref = ""
@@ -337,7 +470,6 @@ def parse_m3u(text: str, source_name: str):
                 license_key = ""
                 seen_url_for_entry = False
 
-            # Abaikan baris non-channel (misal #EXTINF:10.080000, billed-msg=...)
             if "billed-msg=" in s or not s.startswith("#EXTINF:-1"):
                 reset_state()
                 continue
@@ -393,7 +525,6 @@ def parse_m3u(text: str, source_name: str):
                 has_drm = True
 
         elif s.startswith(("#", "/", "-", "=", "•", "_")):
-            # Garis pembatas section (----RCTI+----, ////, dll.) menandakan blok baru
             if not s.startswith("#EXT"):
                 reset_state()
 
@@ -444,8 +575,6 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return "cnn indonesia" in combined or combined.strip() == "cnn"
     if slug == "inews":
         return any(k in combined for k in ["inews", "i news", "i-news", "inews+"])
-    if slug == "spotv":
-        return bool(re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", combined))
     if slug == "soccer":
         return bool(re.search(r"\bsoccer\b", combined))
     if slug == "bri_super_league":
@@ -542,6 +671,10 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     if not txt:
         return False
 
+    # Deteksi MPD XML lebih dulu karena beberapa proxy (mis. nextgenz.my.id) memakai Content-Type: text/html
+    if "<mpd" in txt or "dash+xml" in ct:
+        return True
+
     if "text/html" in ct or txt.startswith("<!doctype html") or txt.startswith("<html"):
         return False
 
@@ -565,7 +698,7 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     if any(k in ct for k in valid_stream_ct):
         return True
 
-    if ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u or "<mpd" in txt:
+    if ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u:
         return True
 
     return "#extm3u" in txt or "#ext-x-stream-inf" in txt
@@ -634,6 +767,17 @@ def check_urls_parallel(items: list[dict]) -> dict[tuple[str, str, str], tuple[i
     return results
 
 
+def _curated_rank(slug: str, url: str) -> int:
+    patterns = CURATED_CHANNEL_PATTERNS.get(slug)
+    if not patterns:
+        return 0
+    u_low = url.lower()
+    for idx, pat in enumerate(patterns):
+        if pat.lower() in u_low:
+            return idx
+    return -1
+
+
 def main():
     active_sources = list(SOURCES) + [
         (name.strip(), url.strip())
@@ -663,6 +807,32 @@ def main():
             non_reg = [x for x in raw_list if not is_regional_tvri(x["raw_title"], x["url"])]
             reg = [x for x in raw_list if is_regional_tvri(x["raw_title"], x["url"])]
             raw_list = non_reg if non_reg else reg
+
+        # Tambahkan fallback terverifikasi jika belum ada di hasil scrape M3U
+        existing_urls = {x["url"] for x in raw_list}
+        for fb in CURATED_FALLBACK_SERVERS.get(slug, []):
+            fb_url = fb["url"].strip()
+            if fb_url and fb_url not in existing_urls:
+                raw_list.append(
+                    {
+                        "label": label,
+                        "raw_title": label,
+                        "source": fb.get("source") or "verified",
+                        "url": fb_url,
+                        "referer": (fb.get("referer") or "").strip(),
+                        "origin": (fb.get("origin") or "").strip(),
+                        "user_agent": (fb.get("user_agent") or DEFAULT_UA).strip(),
+                        "logo": "",
+                        "has_drm": bool(fb.get("drm", False)),
+                        "license_key": (fb.get("license_key") or "").strip(),
+                    }
+                )
+                existing_urls.add(fb_url)
+
+        # Terapkan filter allowlist untuk channel yang sudah dikurasi dari tes APK
+        if slug in CURATED_CHANNEL_PATTERNS:
+            raw_list = [x for x in raw_list if _curated_rank(slug, x["url"]) >= 0]
+            raw_list.sort(key=lambda x: _curated_rank(slug, x["url"]))
 
         for extra in EXTRA_BACKUP_SERVERS.get(slug, []):
             if extra.get("url"):
@@ -725,8 +895,13 @@ def main():
             elif slug in FORCE_INCLUDE_SLUGS:
                 forced_servers.append(server_obj)
 
-        active_servers.sort(key=lambda s: (1 if s["drm"] else 0))
-        servers_final = active_servers + forced_servers
+        # Untuk channel yang sudah dikurasi, pertahankan urutan pilihan APK; selain itu prioritaskan non-DRM
+        if slug in CURATED_CHANNEL_PATTERNS:
+            servers_final = active_servers + forced_servers
+            servers_final.sort(key=lambda s: _curated_rank(slug, s["url"]))
+        else:
+            active_servers.sort(key=lambda s: (1 if s["drm"] else 0))
+            servers_final = active_servers + forced_servers
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
