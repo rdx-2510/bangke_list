@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import re
+from urllib.parse import unquote, urlsplit
 import requests
 
 SOURCES: list[tuple[str, str]] = []
@@ -51,7 +52,19 @@ BLOCKED_URL_PATTERNS = [
     "warningfm",
     "donasi",
     "saweria",
+    "video_20260709",
+    "/api/v1/live-schedule",
+    "/api/v1/titles/",
 ]
+
+# Prefix negara asing di Play.m3u8 (format: "Negara ▎Nama Channel") yang bukan TV nasional ID
+FOREIGN_COUNTRY_PREFIX_RE = re.compile(
+    r"^(vietnam|india|malaysia|thailand|philippines|singapore|taiwan|china|"
+    r"hong\s*kong|korea|south\s*korea|japan|usa|united\s*states|united\s*kingdom|"
+    r"uk|australia|canada|france|germany|spain|italy|russia|turkey|arab|"
+    r"saudi|qatar|uae|brazil|argentina|mexico|cambodia|myanmar|laos)\s*▎",
+    re.IGNORECASE,
+)
 
 IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
 IPTV_ORG_LOGOS_URL = "https://iptv-org.github.io/api/logos.json"
@@ -104,41 +117,56 @@ def extract_attr(line: str, attr_name: str) -> str:
     pattern = re.compile(rf'{re.escape(attr_name)}="([^"]*)"', re.IGNORECASE)
     m = pattern.search(line)
     val = m.group(1).strip() if m else ""
-    return "" if val.lower() in ("nan", "null", "none", "-") else val
+    return "" if val.lower() in ("nan", "null", "none", "-", "non") else val
 
 
 def parse_extinf_attrs(extinf_line: str):
-    title = extinf_line.split(",", 1)[-1].strip()
-    ref = extract_attr(extinf_line, "http-referrer") or extract_attr(
-        extinf_line, "http-referrar"
-    )
-    ua = extract_attr(extinf_line, "http-user-agent")
-    logo = extract_attr(extinf_line, "tvg-logo")
-    group = extract_attr(extinf_line, "group-title")
+    # Split berdasarkan koma pertama di luar tanda kutip agar aman jika ada koma di atribut
+    parts = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', extinf_line, maxsplit=1)
+    meta = parts[0]
+    title = parts[1].strip() if len(parts) > 1 else ""
+
+    ref = extract_attr(meta, "http-referrer") or extract_attr(meta, "http-referrar")
+    ua = extract_attr(meta, "http-user-agent")
+    logo = extract_attr(meta, "tvg-logo")
+    group = extract_attr(meta, "group-title")
     return title, ref, ua, logo, group
 
 
-def split_url_and_pipe_headers(raw_url: str) -> tuple[str, str, str]:
-    """Pisahkan URL utama dari parameter setelah '|' (contoh: |User-Agent=...&Referer=...)."""
-    if "|" not in raw_url:
-        return raw_url.strip(), "", ""
+def normalize_stream_url(raw_url: str) -> str:
+    u = raw_url.strip()
+    u = re.sub(r"^https:/+(rtmp://)", r"\1", u, flags=re.IGNORECASE)
+    u = re.sub(r"^https{2,}://", "https://", u, flags=re.IGNORECASE)
+    u = re.sub(r"^httpp+://", "http://", u, flags=re.IGNORECASE)
+    return u
 
-    clean_url, param_str = raw_url.split("|", 1)
+
+def split_url_and_pipe_headers(raw_url: str) -> tuple[str, str, str, str]:
+    """Pisahkan URL utama dari parameter setelah '|' (contoh: |User-Agent=...&Referer=...)."""
+    normalized = normalize_stream_url(raw_url)
+    if "|" not in normalized:
+        return normalized, "", "", ""
+
+    clean_url, param_str = normalized.split("|", 1)
+    clean_url = clean_url.rstrip("?").strip()
     pipe_ua = ""
     pipe_ref = ""
+    pipe_origin = ""
 
     for part in param_str.split("&"):
         if "=" not in part:
             continue
         k, v = part.split("=", 1)
         key = k.strip().lower()
-        val = v.strip()
+        val = unquote(v.strip()).strip('"')
         if key == "user-agent":
             pipe_ua = val
         elif key in ("referer", "referrer"):
             pipe_ref = val
+        elif key == "origin":
+            pipe_origin = val
 
-    return clean_url.strip(), pipe_ua, pipe_ref
+    return clean_url, pipe_ua, pipe_ref, pipe_origin
 
 
 def is_private_or_invalid_url(url: str) -> bool:
@@ -151,12 +179,12 @@ def is_private_or_invalid_url(url: str) -> bool:
 
 
 def match_channel(raw_title: str, url: str, group_title: str = ""):
-    t = raw_title.lower()
+    t = raw_title.strip().lower()
     u = url.lower()
-    g = group_title.lower()
+    g = group_title.strip().lower()
     combined = f"{t} {u}"
 
-    if not t.strip() and "football league indonesia" not in g:
+    if not t and "football league indonesia" not in g:
         return None
 
     if any(pat in combined for pat in BLOCKED_URL_PATTERNS):
@@ -165,26 +193,33 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     if "ugtv" in combined or "gunadarma" in combined:
         return None
 
+    # Cek SPOTV lebih awal karena di Play.m3u8 bisa memakai prefix negara (misal Malaysia/Singapore ▎SPOTV)
+    if re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", t):
+        return "SPOTV"
+
+    # Cek BRI Super League (hindari false positive Super League negara lain di Itz Play)
+    foreign_league_markers = (
+        "malaysia", "china", "chinese", "india", "indian", "swiss",
+        "turkey", "turkish", "greece", "greek", "africa", "european",
+        "rugby", "women", "wsl",
+    )
     if (
-        re.search(r"\bbri\s*super\s*league\b|\bsuper\s*league\b|\bbri\s*liga\s*1\b", combined)
+        re.search(r"\bbri\s*super\s*league\b|\bbri\s*liga\s*1\b", combined)
         or "football league indonesia" in g
+        or (
+            re.search(r"\bsuper\s*league\b", combined)
+            and not any(fm in combined for fm in foreign_league_markers)
+        )
     ):
         return "BRI SUPER LEAGUE"
 
+    # Abaikan channel berawalan negara asing untuk seluruh TV nasional Indonesia
+    if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
+        return None
+
     india_news_markers = [
-        "telugu",
-        "hyderabad",
-        "andhra",
-        "telangana",
-        "ghmc",
-        "kcr",
-        "brs",
-        "india",
-        "tamil",
-        "kannada",
-        "malayalam",
-        "inews telugu",
-        "i news telugu",
+        "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
+        "india", "tamil", "kannada", "malayalam", "inews telugu", "i news telugu",
     ]
     if re.search(r"\bi[\s\-_]?news\+?\b", combined):
         if any(m in combined for m in india_news_markers):
@@ -192,17 +227,8 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         return "INEWS"
 
     foreign_gtv_markers = [
-        "korea",
-        "korean",
-        "worship",
-        "church",
-        "christian",
-        "cgtn",
-        "tvn",
-        "arirang",
-        "kbs",
-        "mbc",
-        "sbs",
+        "korea", "korean", "worship", "church", "christian", "cgtn",
+        "tvn", "arirang", "kbs", "mbc", "sbs", "taiwan", "vietnam",
     ]
     if re.search(r"\b(gtv\+?|global\s*tv)\b", combined):
         if any(m in combined for m in foreign_gtv_markers):
@@ -220,9 +246,6 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         return "SCTV"
     if re.search(r"\bindosiar\+?\b", combined):
         return "INDOSIAR"
-
-    if re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", t):
-        return "SPOTV"
 
     if re.search(r"\bsoccer\b", combined):
         return "SOCCER"
@@ -263,6 +286,7 @@ def parse_m3u(text: str, source_name: str):
     title = ""
     ua = ""
     ref = ""
+    origin = ""
     logo = ""
     group = ""
     has_drm = False
@@ -270,29 +294,53 @@ def parse_m3u(text: str, source_name: str):
     seen_url_for_entry = False
 
     def reset_state():
-        nonlocal title, ua, ref, logo, group, has_drm, license_key, seen_url_for_entry
+        nonlocal title, ua, ref, origin, logo, group, has_drm, license_key, seen_url_for_entry
         title = ""
         ua = ""
         ref = ""
+        origin = ""
         logo = ""
         group = ""
         has_drm = False
         license_key = ""
         seen_url_for_entry = False
 
-    for line in text.splitlines():
+    # Bersihkan BOM & pecah tag M3U yang menempel dalam satu baris
+    cleaned_text = re.sub(
+        r"(?<!^)(?<!\n)(#EXTINF:|#EXTVLCOPT:|#KODIPROP:|#EXTHTTP:)",
+        r"\n\1",
+        text.lstrip("\ufeff"),
+    )
+
+    for line in cleaned_text.splitlines():
         s = line.strip()
-        if not s:
+        if not s or s.startswith("#EXTM3U"):
             continue
 
+        # Abaikan URL yang di-comment (#https://...)
+        if re.match(r"^#+\s*(https?|rtmp)://", s, flags=re.IGNORECASE):
+            continue
+
+        # Normalisasi tag typo di Play.m3u8 ($EXTVLCOPT, EXTVLCOPT, #KODIPROPOP, KODIPROP)
+        if re.match(r"^\$?EXTVLCOPT:", s, flags=re.IGNORECASE):
+            s = "#" + s.lstrip("$")
+        elif re.match(r"^#?KODIPROP+:", s, flags=re.IGNORECASE):
+            s = re.sub(r"^#?KODIPROP+:", "#KODIPROP:", s, flags=re.IGNORECASE)
+
         if s.startswith("#EXTINF:"):
-            # Jika sebelumnya sudah membaca URL dari entry lama, bersihkan header lama dulu
-            if seen_url_for_entry:
+            # Jika sebelumnya ada entry #EXTINF terbuka (baik punya URL maupun kosong), reset metadata lama
+            if title != "" or seen_url_for_entry:
                 ua = ""
                 ref = ""
+                origin = ""
                 has_drm = False
                 license_key = ""
                 seen_url_for_entry = False
+
+            # Abaikan baris non-channel (misal #EXTINF:10.080000, billed-msg=...)
+            if "billed-msg=" in s or not s.startswith("#EXTINF:-1"):
+                reset_state()
+                continue
 
             title, attr_ref, attr_ua, attr_logo, group = parse_extinf_attrs(s)
             if attr_ua:
@@ -305,10 +353,13 @@ def parse_m3u(text: str, source_name: str):
             if seen_url_for_entry:
                 reset_state()
             opt = s.split(":", 1)[1].strip()
-            if opt.lower().startswith("http-user-agent="):
-                ua = opt.split("=", 1)[1].strip()
-            elif opt.lower().startswith(("http-referrer=", "http-referrar=")):
-                ref = opt.split("=", 1)[1].strip()
+            opt_l = opt.lower()
+            if opt_l.startswith("http-user-agent="):
+                ua = opt.split("=", 1)[1].strip().strip('"')
+            elif opt_l.startswith(("http-referrer=", "http-referer=", "http-referrar=")):
+                ref = opt.split("=", 1)[1].strip().strip('"')
+            elif opt_l.startswith("http-origin="):
+                origin = opt.split("=", 1)[1].strip().strip('"')
 
         elif s.startswith("#EXTHTTP:"):
             if seen_url_for_entry:
@@ -319,10 +370,15 @@ def parse_m3u(text: str, source_name: str):
                 if isinstance(hdr_obj, dict):
                     for k, v in hdr_obj.items():
                         kl = str(k).lower()
-                        if kl == "user-agent" and str(v).strip():
-                            ua = str(v).strip()
-                        elif kl in ("referer", "referrer") and str(v).strip():
-                            ref = str(v).strip()
+                        val = str(v).strip()
+                        if not val:
+                            continue
+                        if kl == "user-agent":
+                            ua = val
+                        elif kl in ("referer", "referrer"):
+                            ref = val
+                        elif kl == "origin":
+                            origin = val
             except Exception:
                 pass
 
@@ -336,13 +392,16 @@ def parse_m3u(text: str, source_name: str):
             elif "license_type" in kodi_val.lower() or "drm" in kodi_val.lower():
                 has_drm = True
 
-        elif s.startswith("#"):
-            # Komentar pembatas section di Play.m3u8 (misal ----RCTI+----) menandakan blok baru
-            if seen_url_for_entry and not s.startswith("#EXT"):
+        elif s.startswith(("#", "/", "-", "=", "•", "_")):
+            # Garis pembatas section (----RCTI+----, ////, dll.) menandakan blok baru
+            if not s.startswith("#EXT"):
                 reset_state()
 
-        elif s.startswith("http"):
-            clean_url, pipe_ua, pipe_ref = split_url_and_pipe_headers(s)
+        elif re.match(r"^(https?|httpp|httpss)://", s, flags=re.IGNORECASE):
+            if not title:
+                continue
+
+            clean_url, pipe_ua, pipe_ref, pipe_origin = split_url_and_pipe_headers(s)
             seen_url_for_entry = True
 
             if is_private_or_invalid_url(clean_url):
@@ -350,6 +409,7 @@ def parse_m3u(text: str, source_name: str):
 
             final_ua = pipe_ua or ua or DEFAULT_UA
             final_ref = pipe_ref or ref
+            final_origin = pipe_origin or origin
 
             label = match_channel(title, clean_url, group)
             if label:
@@ -360,6 +420,7 @@ def parse_m3u(text: str, source_name: str):
                         "source": source_name,
                         "url": clean_url,
                         "referer": final_ref,
+                        "origin": final_origin,
                         "user_agent": final_ua,
                         "logo": logo,
                         "has_drm": has_drm,
@@ -510,11 +571,25 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     return "#extm3u" in txt or "#ext-x-stream-inf" in txt
 
 
+def _derive_origin(referer: str) -> str:
+    if not referer:
+        return ""
+    try:
+        parts = urlsplit(referer)
+        if parts.scheme and parts.netloc:
+            return f"{parts.scheme}://{parts.netloc}"
+    except Exception:
+        pass
+    return referer.rstrip("/")
+
+
 def check_url(item: dict):
     headers = {"User-Agent": item["user_agent"]}
     if item["referer"]:
         headers["Referer"] = item["referer"]
-        headers["Origin"] = item["referer"].rstrip("/")
+        headers["Origin"] = item.get("origin") or _derive_origin(item["referer"])
+    elif item.get("origin"):
+        headers["Origin"] = item["origin"]
 
     try:
         r = requests.get(item["url"], headers=headers, stream=True, timeout=CHECK_TIMEOUT)
@@ -533,28 +608,28 @@ def check_url(item: dict):
         return 0, "ERR", False
 
 
-def check_urls_parallel(items: list[dict]) -> dict[str, tuple[int, str, bool]]:
-    unique_items: dict[str, dict] = {}
+def check_urls_parallel(items: list[dict]) -> dict[tuple[str, str, str], tuple[int, str, bool]]:
+    unique_items: dict[tuple[str, str, str], dict] = {}
     for item in items:
-        url = item["url"]
-        if url not in unique_items:
-            unique_items[url] = item
+        key = (item["url"], item.get("referer", ""), item.get("user_agent", ""))
+        if key not in unique_items:
+            unique_items[key] = item
 
-    results: dict[str, tuple[int, str, bool]] = {}
+    results: dict[tuple[str, str, str], tuple[int, str, bool]] = {}
     if not unique_items:
         return results
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        future_to_url = {
-            executor.submit(check_url, item): url
-            for url, item in unique_items.items()
+        future_to_key = {
+            executor.submit(check_url, item): key
+            for key, item in unique_items.items()
         }
-        for future in as_completed(future_to_url):
-            url = future_to_url[future]
+        for future in as_completed(future_to_key):
+            key = future_to_key[future]
             try:
-                results[url] = future.result()
+                results[key] = future.result()
             except Exception:
-                results[url] = (0, "ERR", False)
+                results[key] = (0, "ERR", False)
 
     return results
 
@@ -598,6 +673,7 @@ def main():
                         "source": extra.get("source") or "backup",
                         "url": extra["url"].strip(),
                         "referer": (extra.get("referer") or "").strip(),
+                        "origin": (extra.get("origin") or "").strip(),
                         "user_agent": (extra.get("user_agent") or DEFAULT_UA).strip(),
                         "logo": "",
                         "has_drm": bool(extra.get("drm", False)),
@@ -631,7 +707,8 @@ def main():
                 continue
             seen_urls.add(item["url"])
 
-            status, ct, playable = url_check_map.get(item["url"], (0, "ERR", False))
+            check_key = (item["url"], item.get("referer", ""), item.get("user_agent", ""))
+            status, ct, playable = url_check_map.get(check_key, (0, "ERR", False))
             server_obj = {
                 "label": f"{item['source']} ({status})",
                 "url": item["url"],
