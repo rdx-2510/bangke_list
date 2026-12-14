@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "01:00:53 AM 14-12-2026",
-    "total_matches": 2,
-    "live_match": 2,
+    "last_update_time": "02:00:52 AM 14-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Guadalajara Chivas vs Cruz Azul",
-            "timestamp": 1797210053,
+            "timestamp": 1797213651,
             "eventInfo": {
                 "teamA": "Guadalajara Chivas",
                 "teamB": "Cruz Azul",
@@ -16,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 01:00:53 AM"
+                "startTime": "14/12/2026 02:00:51 AM"
             },
             "streams": [
                 {
@@ -31,7 +31,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Santa Fe vs Bucaramanga",
-            "timestamp": 1797210053,
+            "timestamp": 1797213652,
             "eventInfo": {
                 "teamA": "Santa Fe",
                 "teamB": "Bucaramanga",
@@ -39,13 +39,36 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 01:00:53 AM"
+                "startTime": "14/12/2026 02:00:52 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.44/hls/QKKKAAA.m3u8",
                     "referer": "http://www.fawanews.sc/Santa%20Fe%20vs%20Bucaramanga.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Alianza Lima vs U de Deportes",
+            "timestamp": 1797213652,
+            "eventInfo": {
+                "teamA": "Alianza Lima",
+                "teamB": "U de Deportes",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 02:00:52 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/VGVGVGAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Alianza%20Lima%20vs%20U%20de%20Deportes.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
