@@ -1,14 +1,37 @@
 {
     "name": "Sports Data",
-    "last_update_time": "12:01:00 AM 14-12-2026",
-    "total_matches": 5,
-    "live_match": 5,
+    "last_update_time": "12:38:36 AM 14-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Guadalajara Chivas vs Cruz Azul",
+            "timestamp": 1797208715,
+            "eventInfo": {
+                "teamA": "Guadalajara Chivas",
+                "teamB": "Cruz Azul",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 12:38:35 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KBBBAaa.m3u8",
+                    "referer": "http://www.fawanews.sc/Guadalajara%20Chivas%20vs%20Cruz%20Azul.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Santa Fe vs Bucaramanga",
-            "timestamp": 1797206458,
+            "timestamp": 1797208716,
             "eventInfo": {
                 "teamA": "Santa Fe",
                 "teamB": "Bucaramanga",
@@ -16,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:58 AM"
+                "startTime": "14/12/2026 12:38:36 AM"
             },
             "streams": [
                 {
@@ -31,7 +54,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Alianza Lima vs U de Deportes",
-            "timestamp": 1797206459,
+            "timestamp": 1797208716,
             "eventInfo": {
                 "teamA": "Alianza Lima",
                 "teamB": "U de Deportes",
@@ -39,82 +62,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:59 AM"
+                "startTime": "14/12/2026 12:38:36 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.44/hls/VGVGVGAAAA.m3u8",
                     "referer": "http://www.fawanews.sc/Alianza%20Lima%20vs%20U%20de%20Deportes.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "U Catolica vs LDU Quito",
-            "timestamp": 1797206459,
-            "eventInfo": {
-                "teamA": "U Catolica",
-                "teamB": "LDU Quito",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "14/12/2026 12:00:59 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/VGVGVGAA.m3u8",
-                    "referer": "http://www.fawanews.sc/U%20Catolica%20vs%20LDU%20Quito.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Macara vs Aucas",
-            "timestamp": 1797206460,
-            "eventInfo": {
-                "teamA": "Macara",
-                "teamB": "Aucas",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "14/12/2026 12:01:00 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/VGVGVGA.m3u8",
-                    "referer": "http://www.fawanews.sc/Macara%20vs%20Aucas.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Colo Colo vs U De Chile",
-            "timestamp": 1797206460,
-            "eventInfo": {
-                "teamA": "Colo Colo",
-                "teamB": "U De Chile",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "14/12/2026 12:01:00 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/VGVGVG.m3u8",
-                    "referer": "http://www.fawanews.sc/Colo%20Colo%20vs%20U%20De%20Chile.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
