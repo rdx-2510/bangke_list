@@ -1,14 +1,60 @@
 {
     "name": "Sports Data",
-    "last_update_time": "11:01:02 PM 13-12-2026",
-    "total_matches": 12,
-    "live_match": 12,
+    "last_update_time": "12:01:00 AM 14-12-2026",
+    "total_matches": 5,
+    "live_match": 5,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Santa Fe vs Bucaramanga",
+            "timestamp": 1797206458,
+            "eventInfo": {
+                "teamA": "Santa Fe",
+                "teamB": "Bucaramanga",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 12:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/QKKKAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Santa%20Fe%20vs%20Bucaramanga.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Alianza Lima vs U de Deportes",
+            "timestamp": 1797206459,
+            "eventInfo": {
+                "teamA": "Alianza Lima",
+                "teamB": "U de Deportes",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 12:00:59 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/VGVGVGAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Alianza%20Lima%20vs%20U%20de%20Deportes.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "U Catolica vs LDU Quito",
-            "timestamp": 1797202858,
+            "timestamp": 1797206459,
             "eventInfo": {
                 "teamA": "U Catolica",
                 "teamB": "LDU Quito",
@@ -16,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "13/12/2026 11:00:58 PM"
+                "startTime": "14/12/2026 12:00:59 AM"
             },
             "streams": [
                 {
@@ -31,7 +77,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Macara vs Aucas",
-            "timestamp": 1797202859,
+            "timestamp": 1797206460,
             "eventInfo": {
                 "teamA": "Macara",
                 "teamB": "Aucas",
@@ -39,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "13/12/2026 11:00:59 PM"
+                "startTime": "14/12/2026 12:01:00 AM"
             },
             "streams": [
                 {
@@ -54,7 +100,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Colo Colo vs U De Chile",
-            "timestamp": 1797202859,
+            "timestamp": 1797206460,
             "eventInfo": {
                 "teamA": "Colo Colo",
                 "teamB": "U De Chile",
@@ -62,220 +108,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "13/12/2026 11:00:59 PM"
+                "startTime": "14/12/2026 12:01:00 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.44/hls/VGVGVG.m3u8",
                     "referer": "http://www.fawanews.sc/Colo%20Colo%20vs%20U%20De%20Chile.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "FC Porto vs Estrela",
-            "timestamp": 1797202859,
-            "eventInfo": {
-                "teamA": "FC Porto",
-                "teamB": "Estrela",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:00:59 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.47/hls/KKKKA.m3u8",
-                    "referer": "http://www.fawanews.sc/FC%20Porto%20vs%20Estrela.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "USA vs Jamaica",
-            "timestamp": 1797202860,
-            "eventInfo": {
-                "teamA": "USA",
-                "teamB": "Jamaica",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:00 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.47/hls/KKKK.m3u8",
-                    "referer": "http://www.fawanews.sc/USA%20vs%20Jamaica.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Valladolid vs Tenerife",
-            "timestamp": 1797202860,
-            "eventInfo": {
-                "teamA": "Valladolid",
-                "teamB": "Tenerife",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:00 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.47/hls/F222AAaA.m3u8",
-                    "referer": "http://www.fawanews.sc/Valladolid%20vs%20Tenerife.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "SA Bulo Bulo vs Bolivar",
-            "timestamp": 1797202860,
-            "eventInfo": {
-                "teamA": "SA Bulo Bulo",
-                "teamB": "Bolivar",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:00 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.47/hls/F222AAaAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/SA%20Bulo%20Bulo%20vs%20Bolivar.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Real Potosi vs Always Ready",
-            "timestamp": 1797202861,
-            "eventInfo": {
-                "teamA": "Real Potosi",
-                "teamB": "Always Ready",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:01 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.47/hls/F222AAaAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Real%20Potosi%20vs%20Always%20Ready.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Napoli vs AC Milan",
-            "timestamp": 1797202861,
-            "eventInfo": {
-                "teamA": "Napoli",
-                "teamB": "AC Milan",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:01 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/F222A.m3u8",
-                    "referer": "http://www.fawanews.sc/Napoli%20vs%20AC%20Milan.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Napoli vs AC Milan --- CH 22",
-            "timestamp": 1797202861,
-            "eventInfo": {
-                "teamA": "Napoli",
-                "teamB": "AC Milan --- CH 22",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:01 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/hd-zh-1-4549209_gqzm.m3u8?auth_key=1797200051-0-0-8f9da9ef88758de9c33947cbf9c03cf1&token=c9fa9d88cd7b9f91&device=4&platform=rrty",
-                    "referer": "http://www.fawanews.sc/Napoli%20vs%20AC%20Milan%20---%20CH%2022.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Lyon vs Marseille",
-            "timestamp": 1797202862,
-            "eventInfo": {
-                "teamA": "Lyon",
-                "teamB": "Marseille",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:02 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/F222AA.m3u8",
-                    "referer": "http://www.fawanews.sc/Lyon%20vs%20Marseille.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Lyon vs Marseille --- CH 2",
-            "timestamp": 1797202862,
-            "eventInfo": {
-                "teamA": "Lyon",
-                "teamB": "Marseille --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "13/12/2026 11:01:02 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/hd-zh-1-4550967_gqzm.m3u8?auth_key=1797198210-0-0-6eeab1b8bb7cbe0f7c092e93e0d1819e&token=ce41719af798e596&device=4&platform=rrty",
-                    "referer": "http://www.fawanews.sc/Lyon%20vs%20Marseille%20---%20CH%202.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
