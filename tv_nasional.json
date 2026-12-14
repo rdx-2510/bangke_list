@@ -83,6 +83,16 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=dash",
+        "referer": "",
+        "user_agent": "VidioPlayer/6.41.11",
+        "drm": true,
+        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/108/2c9f9082998232e0019b35e58e2f5b62/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -101,6 +111,16 @@
     "servers": [
       {
         "label": "Server 1 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
+        "referer": "",
+        "user_agent": "VidioPlayer/6.41.11",
+        "drm": true,
+        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/108/2c9f9082998232e0019b35e7220c5b63/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -119,6 +139,16 @@
     "servers": [
       {
         "label": "Server 1 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/9e9aba7068ca4c7f8a73381bef5f8742/index.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -128,7 +158,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/5/4028c6856c3db2cc016cd6e647532391/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -146,17 +176,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · rctiplus (200)",
-        "url": "https://linier-rcti.rctiplus.id/rcti-sdi.m3u8?auth_key=1797230369-dc5d226be3c10616571b334f4287c859-0-6a38f65bf83abbe7de95575bf490138d",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 1 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e825832393/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -166,7 +186,7 @@
         "content_type": "application/octet-stream"
       },
       {
-        "label": "Server 3 · itz_play (200)",
+        "label": "Server 2 · itz_play (200)",
         "url": "http://tvratu.my.id/nissa/index.mpd?id=665&type=dash",
         "referer": "",
         "user_agent": "VidioPlayer/6.41.11",
@@ -345,6 +365,16 @@
     "servers": [
       {
         "label": "Server 1 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/e930be336fed49e6b26a7554e113f7a4/index.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -354,7 +384,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e773b02392/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -554,6 +584,16 @@
       },
       {
         "label": "Server 11 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
+        "referer": "https://m.vidio.com/",
+        "user_agent": "Mozilla/5.0 (Linux; Android 14; Google TV Streamer Build/UTT3.240625.001.K5; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.60 Mobile Safari/537.36",
+        "drm": true,
+        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 12 · itz_play (200)",
         "url": "https://vidkon.biz.id/post.mpd?id=22261&type=dash&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMjYxIiwiZXhwIjoxNzkyMzEyNzc2fQ.a65RnrkPuqADxdNXNh4r_uusQxjAGquRAKDpUwdoS7c",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
@@ -563,7 +603,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 12 · itz_play (200)",
+        "label": "Server 13 · itz_play (200)",
         "url": "https://vidkon.biz.id/post.mpd?id=22434&type=dash&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyNDM0IiwiZXhwIjoxNzkyMzEyNzc2fQ.kI1cSH8g5QlL5yPhc7nTSROsGCag-bLFXB-r7KOWMGg",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
@@ -573,7 +613,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 13 · itz_play (200)",
+        "label": "Server 14 · itz_play (200)",
         "url": "https://vidkon.biz.id/post.mpd?id=22261&type=dash&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMjYxIiwiZXhwIjoxNzkyMzI2NjI3fQ.NBKuzeWwqpFd0FX01TrvtgHF_8BBNWgcQJ7a7ASZ-vs",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
@@ -583,7 +623,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 14 · itz_play (200)",
+        "label": "Server 15 · itz_play (200)",
         "url": "https://vidkon.biz.id/post.mpd?id=22316&type=dash&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMzE2IiwiZXhwIjoxNzkyMzM1NjMzfQ.gBiti7RzCMmxDTXDlaQMLpeSpx-pyzRuI-m3o9qXlkY",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
@@ -593,7 +633,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 15 · itz_play (200)",
+        "label": "Server 16 · itz_play (200)",
         "url": "https://vidkon.biz.id/post.mpd?id=22260&type=dash&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMjYwIiwiZXhwIjoxNzkyMzk4NjI5fQ.OvOmiId8e508wSpuQxbuc-bsMvVYeYSyOmXMfbF3KjY",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
@@ -603,17 +643,17 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 16 · itz_play (0)",
+        "label": "Server 17 · itz_play (404)",
         "url": "https://tvratu.my.id/vid/index.mpd?id=205&type=dash",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
         "drm": true,
         "license_key": "https://vidkon.biz.id/post.php?id=22207&type=drm&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMjA3IiwiZXhwIjoxNzkyMzEyNzc2fQ.yEkFUD3RI9WiIgUBWz-UT6dOhRQ7OK955vF-NyU0QSs",
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 404,
+        "content_type": "text/html"
       },
       {
-        "label": "Server 17 · itz_play (404)",
+        "label": "Server 18 · itz_play (404)",
         "url": "https://tvratu.my.id/vid/index.mpd?id=19353&type=dash",
         "referer": "https://m.vidio.com/",
         "user_agent": "Mozilla/5.0 (Linux; Android 14; Google TV Streamer Build/UTT3.240625.001.K5; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.60 Mobile Safari/537.36",
@@ -623,7 +663,7 @@
         "content_type": "text/html"
       },
       {
-        "label": "Server 18 · itz_play (404)",
+        "label": "Server 19 · itz_play (404)",
         "url": "https://tvratu.my.id/vid/index.mpd?id=19385&type=dash",
         "referer": "https://m.vidio.com/",
         "user_agent": "Mozilla/5.0 (Linux; Android 14; Google TV Streamer Build/UTT3.240625.001.K5; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.60 Mobile Safari/537.36",
@@ -633,7 +673,7 @@
         "content_type": "text/html"
       },
       {
-        "label": "Server 19 · itz_play (404)",
+        "label": "Server 20 · itz_play (404)",
         "url": "https://tvratu.my.id/vid/index.mpd?id=19354&type=dash",
         "referer": "https://m.vidio.com/",
         "user_agent": "Mozilla/5.0 (Linux; Android 14; Google TV Streamer Build/UTT3.240625.001.K5; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.60 Mobile Safari/537.36",
@@ -641,16 +681,6 @@
         "license_key": "https://tvratu.my.id/vid/index.mpd?id=19354&type=drm",
         "http_status": 404,
         "content_type": "text/html"
-      },
-      {
-        "label": "Server 20 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
-        "referer": "https://m.vidio.com/",
-        "user_agent": "Mozilla/5.0 (Linux; Android 14; Google TV Streamer Build/UTT3.240625.001.K5; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.60 Mobile Safari/537.36",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=drm",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
       },
       {
         "label": "Server 21 · itz_play (404)",
