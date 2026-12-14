@@ -4,53 +4,18 @@ import os
 import re
 import requests
 
-SOURCES = [
-    (
-        "yositapjani",
-        "https://raw.githubusercontent.com/yositapjani/iptv-indonesia/"
-        "refs/heads/main/indonesia.m3u",
-    ),
-    (
-        "iptv_org_id",
-        "https://raw.githubusercontent.com/iptv-org/iptv/"
-        "refs/heads/master/streams/id.m3u",
-    ),
-    (
-        "iptv_org_denstv",
-        "https://raw.githubusercontent.com/iptv-org/iptv/"
-        "refs/heads/master/streams/id_denstv.m3u",
-    ),
-]
+SOURCES: list[tuple[str, str]] = []
 
 # URL raw playlist .m3u tambahan
 EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
-        "lokal_campur",
-        "https://raw.githubusercontent.com/dhasap/dhanytv/main/dhanytv.m3u",
-    ),
-    (
-        "lokal_ott",
-        "https://raw.githubusercontent.com/dhasap/dhanytv/refs/heads/main/"
-        "dhanytv-ott.m3u",
-    ),
-    (
-        "iptv_putra",
-        "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
-        "IPTV-PUTRA%20(SFILE.MOBI).m3u",
-    ),
-    (
-        "iptv_indo_terbaru",
-        "https://raw.githubusercontent.com/rdx-2510/bangke_list/refs/heads/main/"
-        "IPTV%20INDO%20TERBARU%20(SFILE.MOBI).m3u",
-    ),
-    (
-        "indihometv",
-        "https://github.com/apistech/project/raw/refs/heads/main/IndihomeTV.m3u",
-    ),
-    (
         "rctiplus",
         "https://raw.githubusercontent.com/apistech/project/"
         "4179c7f84bb422c341def79579bd78b7646721d4/playlists/rctiplus.m3u",
+    ),
+    (
+        "itz_play",
+        "https://raw.githubusercontent.com/Fireredst/Itz-Play/refs/heads/main/Play.m3u8",
     ),
 ]
 
@@ -64,11 +29,9 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "antv": [],
     # "indosiar": [],
     # "inews": [],
-    # "bein_sports_1": [],
-    # "bein_sports_2": [],
-    # "bein_sports_3": [],
     # "spotv": [],
     # "soccer": [],
+    # "bri_super_league": [],
 }
 
 # Slug yang kandidat link-nya tetap diikutkan ke daftar server meski check_url dari runner gagal/tidak playable
@@ -77,9 +40,7 @@ FORCE_INCLUDE_SLUGS: set[str] = {
     "trans7",
     "sctv",
     "indosiar",
-    "bein_sports_1",
-    "bein_sports_2",
-    "bein_sports_3",
+    "bri_super_league",
 }
 
 BLOCKED_URL_PATTERNS = [
@@ -88,6 +49,8 @@ BLOCKED_URL_PATTERNS = [
     "pishow.tv",
     "karaa.web.id",
     "warningfm",
+    "donasi",
+    "saweria",
 ]
 
 IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
@@ -113,28 +76,19 @@ TARGET_CHANNELS = [
     ("KOMPASTV", "kompastv", ["kompas tv", "kompastv"]),
     ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
     ("INEWS", "inews", ["inews", "i news", "i-news", "inews+"]),
-    (
-        "BEIN SPORTS 1",
-        "bein_sports_1",
-        ["bein sports 1", "bein sport 1", "bein 1", "bein1", "beinsport 1", "beinsports 1"],
-    ),
-    (
-        "BEIN SPORTS 2",
-        "bein_sports_2",
-        ["bein sports 2", "bein sport 2", "bein 2", "bein2", "beinsport 2", "beinsports 2"],
-    ),
-    (
-        "BEIN SPORTS 3",
-        "bein_sports_3",
-        ["bein sports 3", "bein sport 3", "bein 3", "bein3", "beinsport 3", "beinsports 3"],
-    ),
     ("SPOTV", "spotv", ["spotv", "spotv hd", "spo tv", "spo"]),
     ("SOCCER", "soccer", ["soccer", "soccer hd"]),
+    (
+        "BRI SUPER LEAGUE",
+        "bri_super_league",
+        ["bri super league", "super league", "bri liga 1"],
+    ),
 ]
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
     # "tvone": "https://...",
     # "inews": "https://...",
+    "bri_super_league": "https://assets.football-logos.cc/logos/indonesia/512x512/indonesian-super-league.c6f22008.png",
 }
 
 DEFAULT_UA = (
@@ -149,7 +103,8 @@ MAX_WORKERS = 10
 def extract_attr(line: str, attr_name: str) -> str:
     pattern = re.compile(rf'{re.escape(attr_name)}="([^"]*)"', re.IGNORECASE)
     m = pattern.search(line)
-    return m.group(1).strip() if m else ""
+    val = m.group(1).strip() if m else ""
+    return "" if val.lower() in ("nan", "null", "none", "-") else val
 
 
 def parse_extinf_attrs(extinf_line: str):
@@ -159,19 +114,62 @@ def parse_extinf_attrs(extinf_line: str):
     )
     ua = extract_attr(extinf_line, "http-user-agent")
     logo = extract_attr(extinf_line, "tvg-logo")
-    return title, ref, ua, logo
+    group = extract_attr(extinf_line, "group-title")
+    return title, ref, ua, logo, group
 
 
-def match_channel(raw_title: str, url: str):
+def split_url_and_pipe_headers(raw_url: str) -> tuple[str, str, str]:
+    """Pisahkan URL utama dari parameter setelah '|' (contoh: |User-Agent=...&Referer=...)."""
+    if "|" not in raw_url:
+        return raw_url.strip(), "", ""
+
+    clean_url, param_str = raw_url.split("|", 1)
+    pipe_ua = ""
+    pipe_ref = ""
+
+    for part in param_str.split("&"):
+        if "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        key = k.strip().lower()
+        val = v.strip()
+        if key == "user-agent":
+            pipe_ua = val
+        elif key in ("referer", "referrer"):
+            pipe_ref = val
+
+    return clean_url.strip(), pipe_ua, pipe_ref
+
+
+def is_private_or_invalid_url(url: str) -> bool:
+    u = url.lower()
+    if not u.startswith(("http://", "https://")):
+        return True
+    if any(prefix in u for prefix in ("://192.168.", "://10.", "://127.", "://localhost")):
+        return True
+    return False
+
+
+def match_channel(raw_title: str, url: str, group_title: str = ""):
     t = raw_title.lower()
     u = url.lower()
+    g = group_title.lower()
     combined = f"{t} {u}"
+
+    if not t.strip() and "football league indonesia" not in g:
+        return None
 
     if any(pat in combined for pat in BLOCKED_URL_PATTERNS):
         return None
 
     if "ugtv" in combined or "gunadarma" in combined:
         return None
+
+    if (
+        re.search(r"\bbri\s*super\s*league\b|\bsuper\s*league\b|\bbri\s*liga\s*1\b", combined)
+        or "football league indonesia" in g
+    ):
+        return "BRI SUPER LEAGUE"
 
     india_news_markers = [
         "telugu",
@@ -212,6 +210,8 @@ def match_channel(raw_title: str, url: str):
         return "GTV"
 
     if "tvri" in combined:
+        if "world" in combined:
+            return None
         if any(k in combined for k in ["sport", "sports", "sporthd"]):
             return "TVRI SPORTS"
         return "TVRI NASIONAL"
@@ -220,13 +220,6 @@ def match_channel(raw_title: str, url: str):
         return "SCTV"
     if re.search(r"\bindosiar\+?\b", combined):
         return "INDOSIAR"
-
-    if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?1\b|\bbein[\s\-_]?1\b", combined):
-        return "BEIN SPORTS 1"
-    if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?2\b|\bbein[\s\-_]?2\b", combined):
-        return "BEIN SPORTS 2"
-    if re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?3\b|\bbein[\s\-_]?3\b", combined):
-        return "BEIN SPORTS 3"
 
     if re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", t):
         return "SPOTV"
@@ -242,11 +235,9 @@ def match_channel(raw_title: str, url: str):
             "GTV",
             "SCTV",
             "INDOSIAR",
-            "BEIN SPORTS 1",
-            "BEIN SPORTS 2",
-            "BEIN SPORTS 3",
             "SPOTV",
             "SOCCER",
+            "BRI SUPER LEAGUE",
         ):
             continue
         if any(kw in t for kw in keywords):
@@ -273,53 +264,108 @@ def parse_m3u(text: str, source_name: str):
     ua = ""
     ref = ""
     logo = ""
+    group = ""
     has_drm = False
     license_key = ""
+    seen_url_for_entry = False
+
+    def reset_state():
+        nonlocal title, ua, ref, logo, group, has_drm, license_key, seen_url_for_entry
+        title = ""
+        ua = ""
+        ref = ""
+        logo = ""
+        group = ""
+        has_drm = False
+        license_key = ""
+        seen_url_for_entry = False
 
     for line in text.splitlines():
         s = line.strip()
         if not s:
             continue
+
         if s.startswith("#EXTINF:"):
-            title, attr_ref, attr_ua, attr_logo = parse_extinf_attrs(s)
-            ua = attr_ua
-            ref = attr_ref
+            # Jika sebelumnya sudah membaca URL dari entry lama, bersihkan header lama dulu
+            if seen_url_for_entry:
+                ua = ""
+                ref = ""
+                has_drm = False
+                license_key = ""
+                seen_url_for_entry = False
+
+            title, attr_ref, attr_ua, attr_logo, group = parse_extinf_attrs(s)
+            if attr_ua:
+                ua = attr_ua
+            if attr_ref:
+                ref = attr_ref
             logo = attr_logo
-            has_drm = False
-            license_key = ""
-        elif s.startswith("#EXTVLCOPT:http-user-agent="):
-            ua = s.split("=", 1)[1].strip()
-        elif s.startswith("#EXTVLCOPT:http-referrer=") or s.startswith("#EXTVLCOPT:http-referrar="):
-            ref = s.split("=", 1)[1].strip()
+
+        elif s.startswith("#EXTVLCOPT:"):
+            if seen_url_for_entry:
+                reset_state()
+            opt = s.split(":", 1)[1].strip()
+            if opt.lower().startswith("http-user-agent="):
+                ua = opt.split("=", 1)[1].strip()
+            elif opt.lower().startswith(("http-referrer=", "http-referrar=")):
+                ref = opt.split("=", 1)[1].strip()
+
+        elif s.startswith("#EXTHTTP:"):
+            if seen_url_for_entry:
+                reset_state()
+            raw_json = s.split(":", 1)[1].strip()
+            try:
+                hdr_obj = json.loads(raw_json)
+                if isinstance(hdr_obj, dict):
+                    for k, v in hdr_obj.items():
+                        kl = str(k).lower()
+                        if kl == "user-agent" and str(v).strip():
+                            ua = str(v).strip()
+                        elif kl in ("referer", "referrer") and str(v).strip():
+                            ref = str(v).strip()
+            except Exception:
+                pass
+
         elif s.startswith("#KODIPROP:"):
+            if seen_url_for_entry:
+                reset_state()
             kodi_val = s.split(":", 1)[1].strip()
             if kodi_val.lower().startswith("inputstream.adaptive.license_key="):
                 license_key = kodi_val.split("=", 1)[1].strip()
                 has_drm = True
             elif "license_type" in kodi_val.lower() or "drm" in kodi_val.lower():
                 has_drm = True
+
+        elif s.startswith("#"):
+            # Komentar pembatas section di Play.m3u8 (misal ----RCTI+----) menandakan blok baru
+            if seen_url_for_entry and not s.startswith("#EXT"):
+                reset_state()
+
         elif s.startswith("http"):
-            label = match_channel(title, s)
+            clean_url, pipe_ua, pipe_ref = split_url_and_pipe_headers(s)
+            seen_url_for_entry = True
+
+            if is_private_or_invalid_url(clean_url):
+                continue
+
+            final_ua = pipe_ua or ua or DEFAULT_UA
+            final_ref = pipe_ref or ref
+
+            label = match_channel(title, clean_url, group)
             if label:
                 candidates.append(
                     {
                         "label": label,
-                        "raw_title": title,
+                        "raw_title": title or label,
                         "source": source_name,
-                        "url": s,
-                        "referer": ref,
-                        "user_agent": ua or DEFAULT_UA,
+                        "url": clean_url,
+                        "referer": final_ref,
+                        "user_agent": final_ua,
                         "logo": logo,
                         "has_drm": has_drm,
                         "license_key": license_key,
                     }
                 )
-            title = ""
-            ua = ""
-            ref = ""
-            logo = ""
-            has_drm = False
-            license_key = ""
 
     return candidates
 
@@ -337,16 +383,12 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return "cnn indonesia" in combined or combined.strip() == "cnn"
     if slug == "inews":
         return any(k in combined for k in ["inews", "i news", "i-news", "inews+"])
-    if slug == "bein_sports_1":
-        return bool(re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?1\b|\bbein[\s\-_]?1\b", combined))
-    if slug == "bein_sports_2":
-        return bool(re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?2\b|\bbein[\s\-_]?2\b", combined))
-    if slug == "bein_sports_3":
-        return bool(re.search(r"\bbein[\s\-_]?sport(?:s)?[\s\-_]?3\b|\bbein[\s\-_]?3\b", combined))
     if slug == "spotv":
         return bool(re.search(r"\bspo[\s\-_]?tv\b|\bspo\b", combined))
     if slug == "soccer":
         return bool(re.search(r"\bsoccer\b", combined))
+    if slug == "bri_super_league":
+        return any(k in combined for k in ["bri super league", "super league", "liga 1"])
 
     return any(kw in combined for kw in keywords)
 
@@ -462,7 +504,7 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     if any(k in ct for k in valid_stream_ct):
         return True
 
-    if ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u:
+    if ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u or "<mpd" in txt:
         return True
 
     return "#extm3u" in txt or "#ext-x-stream-inf" in txt
@@ -618,7 +660,7 @@ def main():
 
         ch_status = "active" if servers_final else "needs_check"
         print(
-            f"- {label:<14} | {ch_status:<11} | "
+            f"- {label:<16} | {ch_status:<11} | "
             f"200: {len(active_servers)} | srv: {len(servers_final)} | "
             f"logo: {'ya' if final_logo else 'kosong'}"
         )
