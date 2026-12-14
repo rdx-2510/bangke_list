@@ -1,14 +1,152 @@
 {
     "name": "Sports Data",
-    "last_update_time": "12:00:54 PM 14-12-2026",
-    "total_matches": 9,
-    "live_match": 9,
+    "last_update_time": "01:01:00 PM 14-12-2026",
+    "total_matches": 14,
+    "live_match": 14,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al Sadd vs Al Rayyan",
+            "timestamp": 1797253257,
+            "eventInfo": {
+                "teamA": "Al Sadd",
+                "teamB": "Al Rayyan",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 01:00:57 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/NGGGQQQQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Sadd%20vs%20Al%20Rayyan.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Karpaty Lviv vs Kryvbas",
+            "timestamp": 1797253257,
+            "eventInfo": {
+                "teamA": "Karpaty Lviv",
+                "teamB": "Kryvbas",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 01:00:57 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/NGGGQQQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Karpaty%20Lviv%20vs%20Kryvbas.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Slavia Sofia vs CSKA Sofia",
+            "timestamp": 1797253257,
+            "eventInfo": {
+                "teamA": "Slavia Sofia",
+                "teamB": "CSKA Sofia",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 01:00:57 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/NGGGQQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Slavia%20Sofia%20vs%20CSKA%20Sofia.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Neftci Baku vs Imisli FK",
+            "timestamp": 1797253258,
+            "eventInfo": {
+                "teamA": "Neftci Baku",
+                "teamB": "Imisli FK",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 01:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/NGGGQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Neftci%20Baku%20vs%20Imisli%20FK.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Smouha vs Zamalek",
+            "timestamp": 1797253258,
+            "eventInfo": {
+                "teamA": "Smouha",
+                "teamB": "Zamalek",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 01:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/NGGGQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Smouha%20vs%20Zamalek.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "ZED vs Petrojet",
+            "timestamp": 1797253258,
+            "eventInfo": {
+                "teamA": "ZED",
+                "teamB": "Petrojet",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 01:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/NGGGQ.m3u8",
+                    "referer": "http://www.fawanews.sc/ZED%20vs%20Petrojet.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Kerala Blasters vs Punjab",
-            "timestamp": 1797249653,
+            "timestamp": 1797253258,
             "eventInfo": {
                 "teamA": "Kerala Blasters",
                 "teamB": "Punjab",
@@ -16,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:53 PM"
+                "startTime": "14/12/2026 01:00:58 PM"
             },
             "streams": [
                 {
@@ -31,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Turan Tovuz vs Araz",
-            "timestamp": 1797249653,
+            "timestamp": 1797253259,
             "eventInfo": {
                 "teamA": "Turan Tovuz",
                 "teamB": "Araz",
@@ -39,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:53 PM"
+                "startTime": "14/12/2026 01:00:59 PM"
             },
             "streams": [
                 {
@@ -53,8 +191,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al Taee vs Al Najma",
+            "timestamp": 1797253259,
+            "eventInfo": {
+                "teamA": "Al Taee",
+                "teamB": "Al Najma",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "14/12/2026 01:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/POOOAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Taee%20vs%20Al%20Najma.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Persik Kediri vs Persijap Jepara",
-            "timestamp": 1797249653,
+            "timestamp": 1797253259,
             "eventInfo": {
                 "teamA": "Persik Kediri",
                 "teamB": "Persijap Jepara",
@@ -62,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:53 PM"
+                "startTime": "14/12/2026 01:00:59 PM"
             },
             "streams": [
                 {
@@ -77,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Persib Bandung vs PSS Sleman",
-            "timestamp": 1797249653,
+            "timestamp": 1797253259,
             "eventInfo": {
                 "teamA": "Persib Bandung",
                 "teamB": "PSS Sleman",
@@ -85,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:53 PM"
+                "startTime": "14/12/2026 01:00:59 PM"
             },
             "streams": [
                 {
@@ -100,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Obolon vs Epitsentr",
-            "timestamp": 1797249654,
+            "timestamp": 1797253259,
             "eventInfo": {
                 "teamA": "Obolon",
                 "teamB": "Epitsentr",
@@ -108,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:54 PM"
+                "startTime": "14/12/2026 01:00:59 PM"
             },
             "streams": [
                 {
@@ -123,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Ararat-Armenia vs Ararat",
-            "timestamp": 1797249654,
+            "timestamp": 1797253260,
             "eventInfo": {
                 "teamA": "Ararat-Armenia",
                 "teamB": "Ararat",
@@ -131,7 +292,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:54 PM"
+                "startTime": "14/12/2026 01:01:00 PM"
             },
             "streams": [
                 {
@@ -146,7 +307,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Van vs Alashkert",
-            "timestamp": 1797249654,
+            "timestamp": 1797253260,
             "eventInfo": {
                 "teamA": "Van",
                 "teamB": "Alashkert",
@@ -154,59 +315,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "14/12/2026 12:00:54 PM"
+                "startTime": "14/12/2026 01:01:00 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/VEEEAA.m3u8",
                     "referer": "http://www.fawanews.sc/Van%20vs%20Alashkert.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "PSIM Yogyakarta vs Arema FC",
-            "timestamp": 1797249654,
-            "eventInfo": {
-                "teamA": "PSIM Yogyakarta",
-                "teamB": "Arema FC",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "14/12/2026 12:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/VEEEA.m3u8",
-                    "referer": "http://www.fawanews.sc/PSIM%20Yogyakarta%20vs%20Arema%20FC.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Persita vs FC Bhayangkara",
-            "timestamp": 1797249654,
-            "eventInfo": {
-                "teamA": "Persita",
-                "teamB": "FC Bhayangkara",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "14/12/2026 12:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/VEEE.m3u8",
-                    "referer": "http://www.fawanews.sc/Persita%20vs%20FC%20Bhayangkara.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
