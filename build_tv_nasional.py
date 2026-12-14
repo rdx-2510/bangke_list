@@ -7,12 +7,11 @@ import requests
 
 SOURCES: list[tuple[str, str]] = []
 
-# URL raw playlist .m3u tambahan
+# URL raw playlist .m3u tambahan (branch main agar selalu mengikuti update terbaru)
 EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
         "rctiplus",
-        "https://raw.githubusercontent.com/apistech/project/"
-        "4179c7f84bb422c341def79579bd78b7646721d4/playlists/rctiplus.m3u",
+        "https://raw.githubusercontent.com/apistech/project/refs/heads/main/playlists/rctiplus.m3u",
     ),
     (
         "itz_play",
@@ -26,10 +25,10 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "bri_super_league": [],
 }
 
-# Filter & urutan server terverifikasi berdasarkan hasil pengujian langsung di APK.
-# Channel yang tidak ada di dict ini (misal: rcti, bri_super_league, tvri, cnn, soccer)
-# akan tetap mengambil semua kandidat aktif seperti biasa.
-CURATED_CHANNEL_PATTERNS: dict[str, list[str]] = {
+# Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK.
+# Server yang cocok dengan pola di bawah akan ditempatkan di urutan paling atas (Server 1, dst.),
+# sedangkan server baru lainnya yang berstatus 200 OK tetap ikut masuk di bawahnya.
+PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "transtv": [
         "live.cnnindonesia.com/transtv/",
     ],
@@ -68,124 +67,14 @@ CURATED_CHANNEL_PATTERNS: dict[str, list[str]] = {
     ],
 }
 
-# Fallback otomatis jika salah satu server terverifikasi di atas sementara hilang dari M3U sumber
-CURATED_FALLBACK_SERVERS: dict[str, list[dict]] = {
-    "transtv": [
-        {
-            "source": "itz_play",
-            "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w26855752598_b744100_sleng.m3u8",
-            "referer": "https://20.detik.com/",
-            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
-            "drm": False,
-            "license_key": "",
-        }
-    ],
-    "trans7": [
-        {
-            "source": "itz_play",
-            "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w26855752592_b744100_sleng.m3u8",
-            "referer": "https://20.detik.com/",
-            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
-            "drm": False,
-            "license_key": "",
-        }
-    ],
-    "tvone": [
-        {
-            "source": "itz_play",
-            "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h40/01.m3u8",
-            "referer": "",
-            "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-            "drm": False,
-            "license_key": "",
-        },
-        {
-            "source": "itz_play",
-            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=dash",
-            "referer": "",
-            "user_agent": "VidioPlayer/6.41.11",
-            "drm": True,
-            "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=drm",
-        },
-    ],
-    "antv": [
-        {
-            "source": "itz_play",
-            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
-            "referer": "",
-            "user_agent": "VidioPlayer/6.41.11",
-            "drm": True,
-            "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
-        }
-    ],
-    "sctv": [
-        {
-            "source": "itz_play",
-            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
-            "referer": "https://www.vidio.com/",
-            "user_agent": "VidioPlayer/6.31.6",
-            "drm": False,
-            "license_key": "",
-        }
-    ],
-    "indosiar": [
-        {
-            "source": "itz_play",
-            "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
-            "referer": "https://www.vidio.com/",
-            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
-            "drm": False,
-            "license_key": "",
-        }
-    ],
-    "kompastv": [
-        {
-            "source": "itz_play",
-            "url": "https://op-flashcon-digdayahd-1.dens.tv/s/s104/index.m3u8",
-            "referer": "",
-            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
-            "drm": False,
-            "license_key": "",
-        }
-    ],
-    "moji_tv": [
-        {
-            "source": "itz_play",
-            "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/02.m3u8",
-            "referer": "",
-            "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-            "drm": False,
-            "license_key": "",
-        },
-        {
-            "source": "itz_play",
-            "url": "http://tvratu.my.id/nissa/index.mpd?id=206&type=dash",
-            "referer": "http://www.vidio.com/",
-            "user_agent": "VidioPlayer/6.31.6",
-            "drm": False,
-            "license_key": "",
-        },
-        {
-            "source": "itz_play",
-            "url": "http://013tv.com:8080/F33848/cbd9779b/298550",
-            "referer": "",
-            "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-            "drm": False,
-            "license_key": "",
-        },
-    ],
-}
+# Pola URL yang tetap diloloskan meski IP runner GitHub Actions kena geo-block (status 0)
+GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
+    "live.cnnindonesia.com/transtv/",
+    "live.cnnindonesia.com/trans7/",
+)
 
-# Slug yang kandidat link-nya tetap diikutkan ke daftar server meski check_url dari runner gagal/geo-blocked
+# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal/tidak playable
 FORCE_INCLUDE_SLUGS: set[str] = {
-    "transtv",
-    "trans7",
-    "tvone",
-    "antv",
-    "sctv",
-    "indosiar",
-    "kompastv",
-    "moji_tv",
     "bri_super_league",
 }
 
@@ -767,15 +656,21 @@ def check_urls_parallel(items: list[dict]) -> dict[tuple[str, str, str], tuple[i
     return results
 
 
-def _curated_rank(slug: str, url: str) -> int:
-    patterns = CURATED_CHANNEL_PATTERNS.get(slug)
+def _priority_rank(slug: str, url: str) -> int:
+    """Urutan 0, 1, 2... untuk server pilihan APK; 999 untuk server aktif tambahan lainnya."""
+    patterns = PREFERRED_SERVER_PATTERNS.get(slug)
     if not patterns:
-        return 0
+        return 999
     u_low = url.lower()
     for idx, pat in enumerate(patterns):
         if pat.lower() in u_low:
             return idx
-    return -1
+    return 999
+
+
+def _is_geo_blocked_allowed(url: str) -> bool:
+    u_low = url.lower()
+    return any(pat.lower() in u_low for pat in GEO_BLOCKED_ALLOW_PATTERNS)
 
 
 def main():
@@ -807,32 +702,6 @@ def main():
             non_reg = [x for x in raw_list if not is_regional_tvri(x["raw_title"], x["url"])]
             reg = [x for x in raw_list if is_regional_tvri(x["raw_title"], x["url"])]
             raw_list = non_reg if non_reg else reg
-
-        # Tambahkan fallback terverifikasi jika belum ada di hasil scrape M3U
-        existing_urls = {x["url"] for x in raw_list}
-        for fb in CURATED_FALLBACK_SERVERS.get(slug, []):
-            fb_url = fb["url"].strip()
-            if fb_url and fb_url not in existing_urls:
-                raw_list.append(
-                    {
-                        "label": label,
-                        "raw_title": label,
-                        "source": fb.get("source") or "verified",
-                        "url": fb_url,
-                        "referer": (fb.get("referer") or "").strip(),
-                        "origin": (fb.get("origin") or "").strip(),
-                        "user_agent": (fb.get("user_agent") or DEFAULT_UA).strip(),
-                        "logo": "",
-                        "has_drm": bool(fb.get("drm", False)),
-                        "license_key": (fb.get("license_key") or "").strip(),
-                    }
-                )
-                existing_urls.add(fb_url)
-
-        # Terapkan filter allowlist untuk channel yang sudah dikurasi dari tes APK
-        if slug in CURATED_CHANNEL_PATTERNS:
-            raw_list = [x for x in raw_list if _curated_rank(slug, x["url"]) >= 0]
-            raw_list.sort(key=lambda x: _curated_rank(slug, x["url"]))
 
         for extra in EXTRA_BACKUP_SERVERS.get(slug, []):
             if extra.get("url"):
@@ -892,16 +761,17 @@ def main():
 
             if playable:
                 active_servers.append(server_obj)
-            elif slug in FORCE_INCLUDE_SLUGS:
+            elif slug in FORCE_INCLUDE_SLUGS or _is_geo_blocked_allowed(item["url"]):
                 forced_servers.append(server_obj)
 
-        # Untuk channel yang sudah dikurasi, pertahankan urutan pilihan APK; selain itu prioritaskan non-DRM
-        if slug in CURATED_CHANNEL_PATTERNS:
-            servers_final = active_servers + forced_servers
-            servers_final.sort(key=lambda s: _curated_rank(slug, s["url"]))
-        else:
-            active_servers.sort(key=lambda s: (1 if s["drm"] else 0))
-            servers_final = active_servers + forced_servers
+        # Urutkan: (1) Server pilihan APK paling atas, (2) Server aktif baru (non-DRM dulu, lalu DRM)
+        servers_final = active_servers + forced_servers
+        servers_final.sort(
+            key=lambda s: (
+                _priority_rank(slug, s["url"]),
+                1 if s["drm"] else 0,
+            )
+        )
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
