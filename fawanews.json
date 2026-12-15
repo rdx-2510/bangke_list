@@ -1,14 +1,37 @@
 {
     "name": "Sports Data",
-    "last_update_time": "05:00:55 PM 15-12-2026",
-    "total_matches": 6,
-    "live_match": 6,
+    "last_update_time": "06:00:56 PM 15-12-2026",
+    "total_matches": 8,
+    "live_match": 8,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Kruger United vs Siwelele",
+            "timestamp": 1797357654,
+            "eventInfo": {
+                "teamA": "Kruger United",
+                "teamB": "Siwelele",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "15/12/2026 06:00:54 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/IKIUKIU.m3u8",
+                    "referer": "http://www.fawanews.sc/Kruger%20United%20vs%20Siwelele.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Omonia Aradippou vs Omonia",
-            "timestamp": 1797354054,
+            "timestamp": 1797357654,
             "eventInfo": {
                 "teamA": "Omonia Aradippou",
                 "teamB": "Omonia",
@@ -16,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "15/12/2026 05:00:54 PM"
+                "startTime": "15/12/2026 06:00:54 PM"
             },
             "streams": [
                 {
@@ -30,8 +53,77 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Zamora vs Real Betis",
+            "timestamp": 1797357655,
+            "eventInfo": {
+                "teamA": "Zamora",
+                "teamB": "Real Betis",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "15/12/2026 06:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/DYYYA.m3u8",
+                    "referer": "http://www.fawanews.sc/Zamora%20vs%20Real%20Betis.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wadi Degla vs Ceramica Cleopatra",
+            "timestamp": 1797357655,
+            "eventInfo": {
+                "teamA": "Wadi Degla",
+                "teamB": "Ceramica Cleopatra",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "15/12/2026 06:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/DYYYAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Wadi%20Degla%20vs%20Ceramica%20Cleopatra.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Qanah vs Al Ittihad",
+            "timestamp": 1797357655,
+            "eventInfo": {
+                "teamA": "Al Qanah",
+                "teamB": "Al Ittihad",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "15/12/2026 06:00:55 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/DYYYAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Qanah%20vs%20Al%20Ittihad.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Al Ahli SC vs Al Ettifaq",
-            "timestamp": 1797354054,
+            "timestamp": 1797357656,
             "eventInfo": {
                 "teamA": "Al Ahli SC",
                 "teamB": "Al Ettifaq",
@@ -39,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "15/12/2026 05:00:54 PM"
+                "startTime": "15/12/2026 06:00:56 PM"
             },
             "streams": [
                 {
@@ -54,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Concordia vs Steaua Bucuresti",
-            "timestamp": 1797354055,
+            "timestamp": 1797357656,
             "eventInfo": {
                 "teamA": "Concordia",
                 "teamB": "Steaua Bucuresti",
@@ -62,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "15/12/2026 05:00:55 PM"
+                "startTime": "15/12/2026 06:00:56 PM"
             },
             "streams": [
                 {
@@ -77,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Levski Sofia vs Ludogorets",
-            "timestamp": 1797354055,
+            "timestamp": 1797357656,
             "eventInfo": {
                 "teamA": "Levski Sofia",
                 "teamB": "Ludogorets",
@@ -85,59 +177,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "15/12/2026 05:00:55 PM"
+                "startTime": "15/12/2026 06:00:56 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.59/hls/DUUUA.m3u8",
                     "referer": "http://www.fawanews.sc/Levski%20Sofia%20vs%20Ludogorets.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "El Gouna vs Abu Qir Semad",
-            "timestamp": 1797354055,
-            "eventInfo": {
-                "teamA": "El Gouna",
-                "teamB": "Abu Qir Semad",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "15/12/2026 05:00:55 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/DUUU.m3u8",
-                    "referer": "http://www.fawanews.sc/El%20Gouna%20vs%20Abu%20Qir%20Semad.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Hazem vs Al Qadsiah",
-            "timestamp": 1797354055,
-            "eventInfo": {
-                "teamA": "Al Hazem",
-                "teamB": "Al Qadsiah",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "15/12/2026 05:00:55 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/NDDDAAAaA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Hazem%20vs%20Al%20Qadsiah.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
