@@ -1,28 +1,51 @@
 {
     "name": "Sports Data",
-    "last_update_time": "09:00:55 AM 16-12-2026",
-    "total_matches": 1,
-    "live_match": 1,
+    "last_update_time": "10:00:59 AM 16-12-2026",
+    "total_matches": 2,
+    "live_match": 2,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "America De Cali vs Once Caldas",
-            "timestamp": 1797411655,
+            "event_name": "Kashima Antlers vs Machida",
+            "timestamp": 1797415259,
             "eventInfo": {
-                "teamA": "America De Cali",
-                "teamB": "Once Caldas",
+                "teamA": "Kashima Antlers",
+                "teamB": "Machida",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "16/12/2026 09:00:55 AM"
+                "startTime": "16/12/2026 10:00:59 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/SSSSA.m3u8",
-                    "referer": "http://www.fawanews.sc/America%20De%20Cali%20vs%20Once%20Caldas.html",
+                    "stream_url": "http://193.47.62.44/hls/VVVVa.m3u8",
+                    "referer": "http://www.fawanews.sc/Kashima%20Antlers%20vs%20Machida.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Gamba Osaka vs Kashiwa Reysol",
+            "timestamp": 1797415259,
+            "eventInfo": {
+                "teamA": "Gamba Osaka",
+                "teamB": "Kashiwa Reysol",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "16/12/2026 10:00:59 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/VVVV.m3u8",
+                    "referer": "http://www.fawanews.sc/Gamba%20Osaka%20vs%20Kashiwa%20Reysol.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
