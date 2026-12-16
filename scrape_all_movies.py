@@ -68,12 +68,12 @@ PLAYER_DOMAINS_PATTERN = (
     r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|vikingfile|hydrax|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
 )
 
-# Urutan prioritas server agar WebView langsung memuat player tercepat & bebas blokir
+# Prioritaskan Streamtape (streamta.pe) sebagai UTAMA karena langsung MP4 asli tanpa video dummy
 PROVIDER_PRIORITY = [
-    "hydrax",
     "streamtape-720",
-    "streamtape-1080",
     "streamtape-480",
+    "streamtape-1080",
+    "hydrax",
     "gdriveplayer",
     "vikingfile-720",
     "vikingfile-1080",
@@ -81,14 +81,26 @@ PROVIDER_PRIORITY = [
 ]
 
 PROVIDER_LABELS = {
-    "hydrax": "Hydrax (SuperPlayer)",
-    "streamtape-1080": "Streamtape 1080p",
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
+    "streamtape-1080": "Streamtape 1080p",
+    "hydrax": "Hydrax (SuperPlayer)",
     "gdriveplayer": "GDPlayer",
-    "vikingfile-1080": "VikingFile 1080p",
     "vikingfile-720": "VikingFile 720p",
+    "vikingfile-1080": "VikingFile 1080p",
     "vikingfile-480": "VikingFile 480p",
+}
+
+SERVER_NAME_RANK = {
+    "Streamtape 720p": 0,
+    "Streamtape 480p": 1,
+    "Streamtape": 2,
+    "Streamtape 1080p": 3,
+    "Hydrax (SuperPlayer)": 4,
+    "GDPlayer": 5,
+    "VikingFile 720p": 6,
+    "VikingFile 1080p": 7,
+    "VikingFile 480p": 8,
 }
 
 
@@ -123,6 +135,27 @@ def _normalize_player_url(raw_url: str) -> str:
   return clean
 
 
+def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
+  """Mengurutkan daftar server agar Streamtape 720p/480p selalu berada di urutan teratas."""
+
+  def rank_fn(srv):
+    name = str(srv.get("name", "")).strip()
+    url = str(srv.get("url", "")).lower()
+    if name in SERVER_NAME_RANK:
+      return SERVER_NAME_RANK[name]
+    if "streamta.pe" in url or "streamtape" in url:
+      return 2
+    if "superplayer" in url or "hydrax" in url:
+      return 4
+    if "gdriveplayer" in url or "gdplayer" in url:
+      return 5
+    if "vikingfile" in url:
+      return 7
+    return 99
+
+  return sorted(servers, key=rank_fn)
+
+
 def _decode_script_payload(raw_text: str) -> str:
   """Menormalkan escape JSON/React/Next payload agar URL embed & atribut terbaca bersih."""
   text = str(raw_text or "")
@@ -155,7 +188,6 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
           "kotakajaib.me" not in item.get("embed_url", "").lower()
       )
 
-      # Pertahankan tag khusus seperti "Film India Jadul" jika salah satu duplikat memilikinya
       has_india_jadul = "Film India Jadul" in existing.get(
           "genres", []
       ) or "Film India Jadul" in item.get("genres", [])
@@ -187,7 +219,7 @@ def resolve_kotakajaib(
 ) -> list[dict]:
   """
     Membongkar halaman embed kotakajaib.me untuk mengambil daftar URL mirror asli
-    (SuperPlayer/Hydrax, Streamtape via streamta.pe, GDPlayer, VikingFile).
+    (Streamtape via streamta.pe, Hydrax/SuperPlayer, GDPlayer, VikingFile).
     """
   clean_kotak_url = _decode_script_payload(kotak_url).strip()
   if not clean_kotak_url.startswith("http"):
@@ -223,7 +255,6 @@ def resolve_kotakajaib(
     if not raw_providers:
       return []
 
-    # Urutkan provider sesuai prioritas
     ordered_providers = [p for p in PROVIDER_PRIORITY if p in raw_providers]
     for p in raw_providers:
       if p not in ordered_providers:
@@ -258,7 +289,7 @@ def resolve_kotakajaib(
       except Exception:
         continue
 
-    return resolved_servers
+    return _sort_servers_by_priority(resolved_servers)
   except Exception:
     return []
 
@@ -332,7 +363,6 @@ def _extract_servers_from_page(
   decoded = _decode_script_payload(html_text)
   raw_candidates = []
 
-  # 1. Tag <iframe src="..."> pada HTML maupun string yang sudah didekode
   for src_text in (html_text, decoded):
     iframe_srcs = re.findall(
         r'<iframe[^>]+(?:src|data-src|data-lazy-src)=[\'"](https?://[^\'"]+)[\'"]',
@@ -341,7 +371,6 @@ def _extract_servers_from_page(
     )
     raw_candidates.extend(iframe_srcs)
 
-  # 2. URL embed langsung dari domain player yang dikenal (termasuk di dalam payload Next.js)
   embed_matches = re.findall(
       rf'https?://[^\s\'"<>\\]*(?:{PLAYER_DOMAINS_PATTERN})[^\s\'"<>\\]*',
       decoded,
@@ -362,7 +391,6 @@ def _extract_servers_from_page(
 
     low_url = clean_url.lower()
     if "kotakajaib" in low_url:
-      # Bongkar seluruh server asli di balik kotakajaib.me
       resolved = resolve_kotakajaib(clean_url, referer=page_referer)
       if resolved:
         for srv in resolved:
@@ -370,7 +398,6 @@ def _extract_servers_from_page(
             seen_urls.add(srv["url"])
             servers.append(srv)
       else:
-        # Cadangan jika sementara gagal di-resolve
         servers.append({"name": "KotakAjaib", "url": clean_url})
     elif "superplayer" in low_url or "hydrax" in low_url:
       servers.append({"name": "Hydrax (SuperPlayer)", "url": clean_url})
@@ -383,7 +410,7 @@ def _extract_servers_from_page(
     else:
       servers.append({"name": f"Server {len(servers) + 1}", "url": clean_url})
 
-  return servers
+  return _sort_servers_by_priority(servers)
 
 
 def process_single_movie(movie_url):
@@ -449,7 +476,6 @@ def process_single_movie(movie_url):
     )
     original_poster = poster_match.group(1) if poster_match else ""
 
-    # Cek apakah poster dari payload Next.js memakai TMDB langsung
     if not original_poster:
       tmdb_img_m = re.search(
           r'"posterUrl"\s*:\s*"(https://image\.tmdb\.org/[^"]+)"',
@@ -464,7 +490,6 @@ def process_single_movie(movie_url):
     final_poster = tmdb_poster if tmdb_poster else original_poster
     final_backdrop = tmdb_backdrop if tmdb_backdrop else final_poster
 
-    # Prioritaskan rating dari TMDb; fallback ke IMDb di halaman web (abaikan rating widget 1.5)
     rating = tmdb_rating if tmdb_rating else "0.0"
     if rating == "0.0":
       imdb_match = re.search(
@@ -560,10 +585,6 @@ def process_single_movie(movie_url):
 
 
 def build_pagination_url(base, page):
-  """
-    Format pagination: menyisipkan /page/{page}/ sebelum query string (?)
-    Contoh: .../movie?sort=latest -> .../movie/page/2/?sort=latest
-    """
   if page == 1:
     return base
   if "?" in base:
@@ -609,10 +630,6 @@ def _extract_movie_links_from_listing(
 
 
 def _migrate_old_kotakajaib_items(movies_data: list[dict]) -> int:
-  """
-    Memperbarui otomatis film-film lama di pelem.json yang masih memakai
-    link kotakajaib.me agar langsung mendapat URL player aktif.
-    """
   items_to_fix = [
       item
       for item in movies_data
@@ -742,7 +759,10 @@ def scrape_pusatfilm():
     except Exception as e:
       print(f"[!] Gagal memproses manual_movies.json: {e}")
 
-  print("[*] Memeriksa & membersihkan server iklan dari data lama...")
+  print(
+      "[*] Memeriksa, membersihkan iklan, & mengurutkan server utama"
+      " (Streamtape)..."
+  )
   cleaned_count = 0
   for item in movies_data:
     if "servers" in item and isinstance(item["servers"], list):
@@ -753,6 +773,7 @@ def scrape_pusatfilm():
         if not _is_ad_url(s_url):
           s["url"] = _normalize_player_url(s_url)
           cleaned_servers.append(s)
+      cleaned_servers = _sort_servers_by_priority(cleaned_servers)
       item["servers"] = cleaned_servers
       if len(item["servers"]) < orig_len:
         cleaned_count += 1
@@ -782,7 +803,6 @@ def scrape_pusatfilm():
     ):
       item["poster"] = ""
 
-  # Perbarui rating, poster, & backdrop film lama lewat TMDb API
   items_need_tmdb = [
       item
       for item in movies_data
@@ -1027,7 +1047,6 @@ def scrape_pusatfilm():
 
   movies_data = film_terbaru + film_reguler + film_india_jadul
 
-  # Geser film yang belum punya mirror aktif (masih kotakajaib.me atau kosong) ke paling bawah
   playable_movies = [
       m
       for m in movies_data
