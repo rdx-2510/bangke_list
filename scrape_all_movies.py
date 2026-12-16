@@ -18,6 +18,7 @@ OUTPUT_FILE = "pelem.json"
 BASE_URLS = [
     "https://new2.pusatfilm21info.com/movie?sort=latest",
     "https://new2.pusatfilm21info.com/movie?sort=latest&country=indonesia",
+"https://new2.pusatfilm21info.com/country/indonesia"
     "https://new2.pusatfilm21info.com/movie?sort=latest&genre=horror&country=indonesia",
     "https://new2.pusatfilm21info.com/movie",
     "https://new2.pusatfilm21info.com/series",
