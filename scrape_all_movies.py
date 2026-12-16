@@ -5,6 +5,7 @@ import re
 import time
 import random
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urljoin, urlparse
 import requests
 
 # === KONFIGURASI TMDB UNTUK POSTER, BACKDROP & RATING ASLI ===
@@ -21,29 +22,66 @@ BASE_URLS = [
     "https://new1.pusatfilm21info.com/genre/action",
     "https://new1.pusatfilm21info.com/genre/horror",
     "https://new1.pusatfilm21info.com/genre/comedy",
-    "https://new1.pusatfilm21info.com/network/netflix"
+    "https://new1.pusatfilm21info.com/network/netflix",
 ]
 
 START_PAGE = 1
 END_PAGE = 10
 
 HEADERS = {
-    'User-Agent': (
-        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,'
-        ' like Gecko) Chrome/122.0.0.0 Safari/537.36'
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,"
+        " like Gecko) Chrome/122.0.0.0 Safari/537.36"
     ),
-    'Accept': (
-        'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8'
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,"
+        "image/webp,image/apng,*/*;q=0.8"
     ),
-    'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7',
-    'Referer': 'https://new1.pusatfilm21info.com/',
+    "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Referer": "https://new1.pusatfilm21info.com/",
 }
 
 AD_DOMAINS = [
-    'decafeligiblyhad', 'adsterra', 'popads', 'histats', 'bet365',
-    'slot', 'gacor', 'doubleclick', 'analytics', 'greentrafsa',
-    'smartpop', 'trafsa', 'clickadu', 'propellerads', 'exoclick'
+    "decafeligiblyhad",
+    "adsterra",
+    "popads",
+    "histats",
+    "bet365",
+    "slot",
+    "gacor",
+    "doubleclick",
+    "analytics",
+    "greentrafsa",
+    "smartpop",
+    "trafsa",
+    "clickadu",
+    "propellerads",
+    "exoclick",
+    "cutt.ly",
+    "bit.ly",
+    "tinyurl.com",
+    "ouo.io",
+    "shrinkearn",
 ]
+
+PLAYER_DOMAINS_PATTERN = (
+    r"kotakajaib|streamtape|vikingfile|hydrax|gdplayer|dood|voe|filemoon|mixdrop"
+)
+
+
+def _is_ad_url(url: str) -> bool:
+    low = str(url or "").strip().lower()
+    if not low.startswith("http"):
+        return True
+    return any(ad in low for ad in AD_DOMAINS)
+
+
+def _decode_script_payload(raw_text: str) -> str:
+    """Menormalkan escape JSON/React/Next payload agar URL embed & atribut terbaca bersih."""
+    text = str(raw_text or "")
+    text = text.replace("\\u0026", "&").replace("\\u003d", "=").replace("\\u002f", "/")
+    text = text.replace('\\"', '"').replace("\\/", "/")
+    return html.unescape(text)
 
 
 def fetch_tmdb_details(title, year="", is_tv=False):
@@ -54,7 +92,7 @@ def fetch_tmdb_details(title, year="", is_tv=False):
     if not TMDB_API_KEY or TMDB_API_KEY == "MASUKKAN_API_KEY_TMDB_KAMU_DISINI":
         return "", "", ""
 
-    clean_title = re.sub(r'(?i)(Season \d+|Episode \d+)', '', title).strip()
+    clean_title = re.sub(r"(?i)(Season \d+|Episode \d+)", "", title).strip()
     search_type = "tv" if is_tv else "movie"
     base_search_url = (
         f"https://api.themoviedb.org/3/search/{search_type}"
@@ -102,106 +140,207 @@ def fetch_tmdb_details(title, year="", is_tv=False):
     return "", "", ""
 
 
+def _extract_servers_from_page(html_text: str) -> list[dict]:
+    """Mengekstrak URL embed/iframe baik dari HTML biasa maupun payload skrip/JSON."""
+    decoded = _decode_script_payload(html_text)
+    raw_candidates = []
+
+    # 1. Tag <iframe src="..."> pada HTML maupun string yang sudah didekode
+    for src_text in (html_text, decoded):
+        iframe_srcs = re.findall(
+            r'<iframe[^>]+(?:src|data-src|data-lazy-src)=[\'"](https?://[^\'"]+)[\'"]',
+            src_text,
+            flags=re.IGNORECASE,
+        )
+        raw_candidates.extend(iframe_srcs)
+
+    # 2. URL embed langsung dari domain player yang dikenal (termasuk di dalam payload skrip)
+    embed_matches = re.findall(
+        rf'https?://[^\s\'"<>\\]*(?:{PLAYER_DOMAINS_PATTERN})[^\s\'"<>\\]*',
+        decoded,
+        flags=re.IGNORECASE,
+    )
+    raw_candidates.extend(embed_matches)
+
+    servers = []
+    seen_urls = set()
+
+    for cand in raw_candidates:
+        clean_url = str(cand or "").strip().rstrip("\\\"',;]}")
+        if not clean_url.startswith("http") or _is_ad_url(clean_url):
+            continue
+        if clean_url in seen_urls:
+            continue
+        seen_urls.add(clean_url)
+
+        low_url = clean_url.lower()
+        if "kotakajaib" in low_url:
+            server_name = "KotakAjaib"
+        elif "streamtape" in low_url:
+            server_name = "Streamtape"
+        elif "vikingfile" in low_url:
+            server_name = "Vikingfile"
+        elif "hydrax" in low_url:
+            server_name = "Hydrax"
+        elif "gdplayer" in low_url:
+            server_name = "GDPlayer"
+        else:
+            server_name = f"Server {len(servers) + 1}"
+
+        servers.append({"name": server_name, "url": clean_url})
+
+    return servers
+
+
 def process_single_movie(movie_url):
     if not movie_url or not str(movie_url).startswith("http"):
         return None
     try:
-        res = requests.get(movie_url, headers=HEADERS, timeout=15)
+        parsed_init = urlparse(movie_url)
+        dyn_headers = dict(HEADERS)
+        dyn_headers["Referer"] = f"{parsed_init.scheme}://{parsed_init.netloc}/"
+
+        res = requests.get(
+            movie_url, headers=dyn_headers, timeout=15, allow_redirects=True
+        )
         if res.status_code != 200:
             return None
 
-        content_type = "series" if "/tv/" in movie_url or "/episode/" in movie_url else "movie"
+        final_movie_url = res.url or movie_url
+        decoded_text = _decode_script_payload(res.text)
+        content_type = (
+            "series"
+            if "/tv/" in final_movie_url or "/episode/" in final_movie_url
+            else "movie"
+        )
 
-        title_match = re.search(r'<meta property="og:title" content="([^"]+)"', res.text)
+        title_match = re.search(
+            r'<meta property="og:title" content="([^"]+)"', res.text
+        )
         if title_match:
             raw_title = title_match.group(1)
         else:
-            h1_match = re.search(r'<h1[^>]*>(.+?)</h1>', res.text, re.DOTALL)
-            raw_title = re.sub(r'<[^>]+>', '', h1_match.group(1)).strip() if h1_match else 'Unknown Title'
+            h1_match = re.search(r"<h1[^>]*>(.+?)</h1>", decoded_text, re.DOTALL)
+            raw_title = (
+                re.sub(r"<[^>]+>", "", h1_match.group(1)).strip()
+                if h1_match
+                else ""
+            )
 
-        year_match = re.search(r'\((\d{4})\)', raw_title)
-        year = year_match.group(1) if year_match else ''
+        if not raw_title:
+            slug_part = urlparse(final_movie_url).path.rstrip("/").split("/")[-1]
+            slug_part = re.sub(r"-\d{4}$", "", slug_part)
+            raw_title = slug_part.replace("-", " ").title() or "Unknown Title"
 
-        title = re.sub(r'(?i)(Nonton\s*Film|Nonton|Sub\s*Indo|Streaming|/.*PUSATFILM21|\(\d{4}\))', '', raw_title).strip()
+        year_match = re.search(r"\((\d{4})\)", raw_title)
+        year = year_match.group(1) if year_match else ""
+        if not year:
+            slug_year = re.search(r"-(\d{4})(?:/|$)", urlparse(final_movie_url).path)
+            if slug_year:
+                year = slug_year.group(1)
+
+        title = re.sub(
+            r"(?i)(Nonton\s*Film|Nonton|Sub\s*Indo|Streaming|/.*PUSATFILM21|\(\d{4}\))",
+            "",
+            raw_title,
+        ).strip()
         title = html.unescape(title)
 
-        poster_match = re.search(r'<meta property="og:image" content="([^"]+)"', res.text)
-        original_poster = poster_match.group(1) if poster_match else ''
+        poster_match = re.search(
+            r'<meta property="og:image" content="([^"]+)"', res.text
+        )
+        original_poster = poster_match.group(1) if poster_match else ""
 
-        tmdb_poster, tmdb_backdrop, tmdb_rating = fetch_tmdb_details(title, year, content_type == "series")
+        tmdb_poster, tmdb_backdrop, tmdb_rating = fetch_tmdb_details(
+            title, year, content_type == "series"
+        )
         final_poster = tmdb_poster if tmdb_poster else original_poster
         final_backdrop = tmdb_backdrop if tmdb_backdrop else final_poster
 
         # Prioritaskan rating dari TMDb; fallback ke IMDb di halaman web (abaikan rating widget 1.5)
-        rating = tmdb_rating if tmdb_rating else '0.0'
-        if rating == '0.0':
-            imdb_match = re.search(r'(?:imdb|IMDb)[^\d]{0,15}(\d+\.\d+)', res.text)
-            if imdb_match and imdb_match.group(1) != '1.5':
+        rating = tmdb_rating if tmdb_rating else "0.0"
+        if rating == "0.0":
+            imdb_match = re.search(r"(?:imdb|IMDb)[^\d]{0,15}(\d+\.\d+)", decoded_text)
+            if imdb_match and imdb_match.group(1) != "1.5":
                 rating = imdb_match.group(1)
 
-        genre_slugs = re.findall(r'href=[\'"](?:https?://[^\'"]+)?/genre/([a-zA-Z0-9-]+)/?[\'"]', res.text)
-        genres = [g.replace('-', ' ').title() for g in set(genre_slugs)] if genre_slugs else ['Movie']
+        genre_slugs = re.findall(
+            r'href=[\'"](?:https?://[^\'"]+)?/genre/([a-zA-Z0-9-]+)/?[\'"]',
+            decoded_text,
+        )
+        genres = (
+            [g.replace("-", " ").title() for g in set(genre_slugs)]
+            if genre_slugs
+            else ["Movie"]
+        )
 
-        syn_match = re.search(r'<meta (?:property="og:description"|name="description") content="([^"]+)"', res.text, re.IGNORECASE)
+        syn_match = re.search(
+            r'<meta (?:property="og:description"|name="description") content="([^"]+)"',
+            res.text,
+            re.IGNORECASE,
+        )
         raw_synopsis = syn_match.group(1) if syn_match else ""
-        synopsis = re.sub(r'(?i)Nonton\s+.*?(?:PUSATFILM21|subtitle Indonesia).*?(?:\.|$)', '', raw_synopsis).strip()
+        synopsis = re.sub(
+            r"(?i)Nonton\s+.*?(?:PUSATFILM21|subtitle Indonesia).*?(?:\.|$)",
+            "",
+            raw_synopsis,
+        ).strip()
         synopsis = html.unescape(synopsis)
 
-        country, cast, duration, director = '', '', '', ''
-        seo_match = re.search(r'(Film\s+[^<]+?dari\s+[^<]+?disutradarai[^<]+)', res.text, re.IGNORECASE)
+        country, cast, duration, director = "", "", "", ""
+        seo_match = re.search(
+            r"(Film\s+[^<]+?dari\s+[^<]+?disutradarai[^<]+)",
+            decoded_text,
+            re.IGNORECASE,
+        )
         if seo_match:
             seo_text = seo_match.group(1)
-            c_match = re.search(r'dari\s+([A-Z][a-zA-Z\s]+?)\s+ini', seo_text)
+            c_match = re.search(r"dari\s+([A-Z][a-zA-Z\s]+?)\s+ini", seo_text)
             if c_match:
                 country = c_match.group(1).strip()
-            dir_match = re.search(r'disutradarai\s+(.+?)\s+dan\s+dibintangi', seo_text)
+            dir_match = re.search(
+                r"disutradarai\s+(.+?)\s+dan\s+dibintangi", seo_text
+            )
             if dir_match:
                 director = dir_match.group(1).strip()
-            cast_match = re.search(r'dibintangi\s+(.+?)\.', seo_text)
+            cast_match = re.search(r"dibintangi\s+(.+?)\.", seo_text)
             if cast_match:
                 cast = cast_match.group(1).strip()
 
-        dur_match = re.search(r'Durasi\s+(\d+\s*jam\s*\d*\s*menit|\d+\s*menit)', res.text, re.IGNORECASE)
+        dur_match = re.search(
+            r"Durasi\s+(\d+\s*jam\s*\d*\s*menit|\d+\s*menit)",
+            decoded_text,
+            re.IGNORECASE,
+        )
         if not dur_match:
-            dur_match = re.search(r'>\s*(\d+j\s*\d+m|\d+m)\s*<', res.text)
+            dur_match = re.search(r">\s*(\d+j\s*\d+m|\d+m)\s*<", decoded_text)
         if dur_match:
             duration = dur_match.group(1).strip()
 
-        servers = []
-        all_iframes = re.findall(r'<iframe[^>]+src=[\'"](https?://[^\'"]+)[\'"]', res.text)
-        all_embeds = re.findall(r'https?://(?:kotakajaib|streamtape|vikingfile|hydrax|gdplayer)[^\s\'"]+', res.text, re.IGNORECASE)
-
-        clean_iframes = [link for link in all_iframes if not any(ad in link.lower() for ad in AD_DOMAINS)]
-        combined_links = list(set(clean_iframes + all_embeds))
-
-        for idx, link in enumerate(combined_links):
-            server_name = "Server Utama"
-            if "kotakajaib" in link:
-                server_name = "KotakAjaib"
-            elif "streamtape" in link:
-                server_name = "Streamtape"
-            elif "vikingfile" in link:
-                server_name = "Vikingfile"
-            elif "hydrax" in link:
-                server_name = "Hydrax"
-            elif "gdplayer" in link:
-                server_name = "GDPlayer"
-            else:
-                server_name = f"Server {idx+1}"
-
-            servers.append({"name": server_name, "url": link})
-
+        servers = _extract_servers_from_page(res.text)
         embed_url = servers[0]["url"] if servers else ""
 
         if servers or embed_url:
             status_poster = "TMDb" if tmdb_poster else "Web/Thumbnail"
-            print(f'[OK] Tersimpan: {title} | Rating: {rating} | Server: {len(servers)} | Poster: {status_poster}')
+            print(
+                f"[OK] Tersimpan: {title} | Rating: {rating} | Server: {len(servers)} | Poster: {status_poster}"
+            )
             return {
-                'title': title, 'type': content_type, 'year': year, 'rating': rating,
-                'duration': duration, 'country': country, 'director': director, 'cast': cast,
-                'synopsis': synopsis, 'genres': genres,
-                'poster': final_poster, 'backdrop': final_backdrop,
-                'url': movie_url, 'embed_url': embed_url, 'servers': servers
+                "title": title,
+                "type": content_type,
+                "year": year,
+                "rating": rating,
+                "duration": duration,
+                "country": country,
+                "director": director,
+                "cast": cast,
+                "synopsis": synopsis,
+                "genres": genres,
+                "poster": final_poster,
+                "backdrop": final_backdrop,
+                "url": final_movie_url,
+                "embed_url": embed_url,
+                "servers": servers,
             }
     except Exception:
         pass
@@ -215,146 +354,213 @@ def build_pagination_url(base, page):
     """
     if page == 1:
         return base
-    if '?' in base:
-        path, query = base.split('?', 1)
+    if "?" in base:
+        path, query = base.split("?", 1)
         return f"{path.rstrip('/')}/page/{page}/?{query}"
     return f"{base.rstrip('/')}/page/{page}/"
+
+
+def _extract_movie_links_from_listing(html_text: str, page_url: str) -> list[str]:
+    decoded = _decode_script_payload(html_text)
+    parsed_page = urlparse(page_url)
+    base_origin = f"{parsed_page.scheme}://{parsed_page.netloc}"
+
+    found_links = []
+    for src_text in (html_text, decoded):
+        abs_links = re.findall(
+            r'https?://[^\s\'"<>\\]+pusatfilm21[^\s\'"<>\\]*/(?:movie|tv|episode)/[^\s\'"<>\\]+',
+            src_text,
+            flags=re.IGNORECASE,
+        )
+        found_links.extend(abs_links)
+
+        rel_links = re.findall(
+            r'/(?:movie|tv|episode)/[a-zA-Z0-9._-]+/?',
+            src_text,
+        )
+        for rel in rel_links:
+            found_links.append(urljoin(base_origin + "/", rel.lstrip("/")))
+
+    cleaned = []
+    seen = set()
+    for link in found_links:
+        clean = str(link or "").strip().rstrip("\\\"',;]}")
+        if not clean.startswith("http") or "/page/" in clean or _is_ad_url(clean):
+            continue
+        if clean not in seen:
+            seen.add(clean)
+            cleaned.append(clean)
+    return cleaned
 
 
 def scrape_pusatfilm():
     movies_data = []
     if os.path.exists(OUTPUT_FILE):
-        with open(OUTPUT_FILE, 'r', encoding='utf-8') as f:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
             try:
                 movies_data = json.load(f)
             except Exception:
                 movies_data = []
 
-    if not movies_data and os.path.exists('movies.json'):
-        with open('movies.json', 'r', encoding='utf-8') as f:
+    if not movies_data and os.path.exists("movies.json"):
+        with open("movies.json", "r", encoding="utf-8") as f:
             try:
                 movies_data = json.load(f)
             except Exception:
                 movies_data = []
 
-    movies_data = [m for m in movies_data if m.get('url')]
+    movies_data = [m for m in movies_data if m.get("url")]
 
     # === PROSES & SUNTIKKAN MANUAL DARI manual_movies.json ===
     manual_category_map = {}
-    if os.path.exists('manual_movies.json'):
+    if os.path.exists("manual_movies.json"):
         try:
-            with open('manual_movies.json', 'r', encoding='utf-8') as mf:
+            with open("manual_movies.json", "r", encoding="utf-8") as mf:
                 manual_movies = json.load(mf)
                 for mm in manual_movies:
-                    m_url = (mm.get('url') or mm.get('stream_url') or '').strip()
-                    if m_url.startswith('http'):
-                        manual_category_map[m_url] = mm.get('category', 'Film India Jadul')
+                    m_url = (mm.get("url") or mm.get("stream_url") or "").strip()
+                    if m_url.startswith("http") and not _is_ad_url(m_url):
+                        manual_category_map[m_url] = mm.get(
+                            "category", "Film India Jadul"
+                        )
 
-                existing_urls = {m.get('url') for m in movies_data}
-                urls_to_scrape = [u for u in manual_category_map if u not in existing_urls]
+                existing_urls = {m.get("url") for m in movies_data}
+                urls_to_scrape = [
+                    u for u in manual_category_map if u not in existing_urls
+                ]
 
                 if urls_to_scrape:
-                    print(f"[*] Mengambil poster TMDb & link player untuk {len(urls_to_scrape)} film dari manual_movies.json...")
+                    print(
+                        f"[*] Mengambil poster TMDb & link player untuk {len(urls_to_scrape)} film dari manual_movies.json..."
+                    )
                     with ThreadPoolExecutor(max_workers=5) as executor:
-                        manual_results = list(executor.map(process_single_movie, urls_to_scrape))
+                        manual_results = list(
+                            executor.map(process_single_movie, urls_to_scrape)
+                        )
 
                     injected_count = 0
                     for item in manual_results:
                         if item:
-                            cat = manual_category_map.get(item['url'], 'Film India Jadul')
-                            if cat not in item['genres']:
-                                item['genres'].insert(0, cat)
+                            cat = manual_category_map.get(
+                                item["url"], "Film India Jadul"
+                            )
+                            if cat not in item["genres"]:
+                                item["genres"].insert(0, cat)
                             movies_data.append(item)
                             injected_count += 1
-                    print(f"[✓] Berhasil menyuntikkan {injected_count} film lengkap dengan poster & server dari manual_movies.json!")
+                    print(
+                        f"[✓] Berhasil menyuntikkan {injected_count} film lengkap dengan poster & server dari manual_movies.json!"
+                    )
 
                 for m in movies_data:
-                    u = m.get('url')
+                    u = m.get("url")
                     if u in manual_category_map:
                         cat = manual_category_map[u]
-                        if 'genres' not in m or not isinstance(m['genres'], list):
-                            m['genres'] = [cat]
-                        elif cat not in m['genres']:
-                            m['genres'].insert(0, cat)
+                        if "genres" not in m or not isinstance(m["genres"], list):
+                            m["genres"] = [cat]
+                        elif cat not in m["genres"]:
+                            m["genres"].insert(0, cat)
         except Exception as e:
             print(f"[!] Gagal memproses manual_movies.json: {e}")
 
     print("[*] Memeriksa & membersihkan server iklan dari data lama...")
     cleaned_count = 0
     for item in movies_data:
-        if 'servers' in item and isinstance(item['servers'], list):
-            orig_len = len(item['servers'])
-            item['servers'] = [
-                s for s in item['servers']
-                if not any(ad in s.get('url', '').lower() for ad in AD_DOMAINS)
+        if "servers" in item and isinstance(item["servers"], list):
+            orig_len = len(item["servers"])
+            item["servers"] = [
+                s for s in item["servers"] if not _is_ad_url(s.get("url", ""))
             ]
-            if len(item['servers']) < orig_len:
+            if len(item["servers"]) < orig_len:
                 cleaned_count += 1
-                if item['servers']:
-                    item['embed_url'] = item['servers'][0]['url']
+                if item["servers"]:
+                    item["embed_url"] = item["servers"][0]["url"]
                 else:
-                    item['embed_url'] = ""
+                    item["embed_url"] = ""
 
     if cleaned_count > 0:
         print(f"[✓] Berhasil menyapu server iklan dari {cleaned_count} film lama!")
 
-    print("[*] Memeriksa & mereset poster lama agar diperbarui otomatis ke TMDb...")
+    print(
+        "[*] Memeriksa & mereset poster lama agar diperbarui otomatis ke TMDb..."
+    )
     for item in movies_data:
-        current_poster = item.get('poster', '')
-        if not current_poster or "pusatfilm21" in current_poster or "image.tmdb.org" not in current_poster:
-            item['poster'] = ""
+        current_poster = item.get("poster", "")
+        if (
+            not current_poster
+            or "pusatfilm21" in current_poster
+            or "image.tmdb.org" not in current_poster
+        ):
+            item["poster"] = ""
 
     # Perbarui rating, poster, & backdrop film lama lewat TMDb API
     items_need_tmdb = [
-        item for item in movies_data
-        if item.get('title') and (
-            item.get('rating') in ('', '0.0', '1.5', None)
-            or not item.get('backdrop')
-            or "image.tmdb.org" not in item.get('backdrop', '')
+        item
+        for item in movies_data
+        if item.get("title")
+        and (
+            item.get("rating") in ("", "0.0", "1.5", None)
+            or not item.get("backdrop")
+            or "image.tmdb.org" not in item.get("backdrop", "")
         )
     ]
     if items_need_tmdb:
-        print(f"[*] Memperbarui rating & backdrop TMDb untuk {len(items_need_tmdb)} film lama...")
+        print(
+            f"[*] Memperbarui rating & backdrop TMDb untuk {len(items_need_tmdb)} film lama..."
+        )
 
         def refresh_tmdb_item(item):
             poster, backdrop, rating = fetch_tmdb_details(
-                item.get('title', ''),
-                item.get('year', ''),
-                item.get('type') == 'series'
+                item.get("title", ""),
+                item.get("year", ""),
+                item.get("type") == "series",
             )
             if rating:
-                item['rating'] = rating
-            elif item.get('rating') == '1.5':
-                item['rating'] = '0.0'
-            if poster and not item.get('poster'):
-                item['poster'] = poster
+                item["rating"] = rating
+            elif item.get("rating") == "1.5":
+                item["rating"] = "0.0"
+            if poster and not item.get("poster"):
+                item["poster"] = poster
             if backdrop:
-                item['backdrop'] = backdrop
-            elif not item.get('backdrop'):
-                item['backdrop'] = item.get('poster', '')
+                item["backdrop"] = backdrop
+            elif not item.get("backdrop"):
+                item["backdrop"] = item.get("poster", "")
 
         with ThreadPoolExecutor(max_workers=8) as executor:
             list(executor.map(refresh_tmdb_item, items_need_tmdb))
         print("[✓] Pembaruan rating & backdrop film lama selesai.")
 
-    processed_urls = {item.get('url') for item in movies_data if item.get('url')}
+    processed_urls = {item.get("url") for item in movies_data if item.get("url")}
     latest_urls_ordered = []
 
-    force_check_urls = [item['url'] for item in movies_data if item.get('url') and not item.get('poster')]
+    force_check_urls = [
+        item["url"]
+        for item in movies_data
+        if item.get("url") and not item.get("poster")
+    ]
     if force_check_urls:
-        print(f"[*] Mencoba memperbarui {len(force_check_urls)} poster yang masih kosong...")
+        print(
+            f"[*] Mencoba memperbarui {len(force_check_urls)} poster yang masih kosong..."
+        )
         with ThreadPoolExecutor(max_workers=5) as executor:
             poster_results = list(executor.map(process_single_movie, force_check_urls))
         updated_posters = 0
         for item in poster_results:
-            if item and item.get('poster'):
-                existing_idx = next((i for i, m in enumerate(movies_data) if m.get('url') == item['url']), -1)
+            if item and item.get("poster"):
+                existing_idx = next(
+                    (i for i, m in enumerate(movies_data) if m.get("url") == item["url"]),
+                    -1,
+                )
                 if existing_idx != -1:
                     movies_data[existing_idx] = item
                     updated_posters += 1
-        print(f"[✓] Pembaruan poster selesai ({updated_posters} poster diperbarui).")
+        print(
+            f"[✓] Pembaruan poster selesai ({updated_posters} poster diperbarui)."
+        )
 
-    print(f"\n[+] Memulai Scraping Multi-Kategori (Maks {END_PAGE} Halaman/Kategori)...")
+    print(
+        f"\n[+] Memulai Scraping Multi-Kategori (Maks {END_PAGE} Halaman/Kategori)..."
+    )
 
     for base_url in BASE_URLS:
         is_latest_source = "sort=latest" in base_url
@@ -368,69 +574,94 @@ def scrape_pusatfilm():
             print(f"\n[->] Memindai Halaman {page}: {url}")
 
             try:
-                res = requests.get(url, headers=HEADERS, timeout=15)
+                parsed_req = urlparse(url)
+                step_headers = dict(HEADERS)
+                step_headers["Referer"] = (
+                    f"{parsed_req.scheme}://{parsed_req.netloc}/"
+                )
+                res = requests.get(
+                    url, headers=step_headers, timeout=15, allow_redirects=True
+                )
 
                 if res.status_code == 404:
-                    print(f"[!] Halaman {page} tidak ditemukan (404). Kategori ini sudah habis ditelusuri.")
+                    print(
+                        f"[!] Halaman {page} tidak ditemukan (404). Kategori ini sudah habis ditelusuri."
+                    )
                     break
 
                 if res.status_code != 200:
-                    print(f"[!] Gagal dimuat (Status: {res.status_code}). Lanjut halaman berikutnya...")
+                    print(
+                        f"[!] Gagal dimuat (Status: {res.status_code}). Lanjut halaman berikutnya..."
+                    )
                     continue
 
-                movie_links = re.findall(
-                    r'href=[\'"](https?://new1\.pusatfilm21info\.com/(?:movie|tv|episode)/[^\'"]+)[\'"]',
-                    res.text,
-                )
-                if not movie_links:
-                    movie_links = re.findall(r'href=[\'"](/(?:movie|tv|episode)/[^\'"]+)[\'"]', res.text)
-                    movie_links = [f'https://new1.pusatfilm21info.com{l}' for l in movie_links]
+                effective_url = res.url or url
+                if effective_url != url:
+                    print(f"  [i] Redirect ke: {effective_url}")
 
-                valid_links = [l for l in dict.fromkeys(movie_links) if '/page/' not in l]
+                valid_links = _extract_movie_links_from_listing(res.text, effective_url)
 
-                new_links_in_cat = [l for l in valid_links if l not in seen_in_category]
+                new_links_in_cat = [
+                    l for l in valid_links if l not in seen_in_category
+                ]
                 if page > 1 and not new_links_in_cat:
-                    print(f"[*] Halaman {page} tidak memuat judul baru (batas halaman/infinite scroll). Lanjut kategori berikutnya.")
+                    print(
+                        f"[*] Halaman {page} tidak memuat judul baru (batas halaman/infinite scroll). Lanjut kategori berikutnya."
+                    )
                     break
                 seen_in_category.update(valid_links)
 
                 if is_latest_source and page <= 3:
                     for l in valid_links:
-                        if l not in manual_category_map and l not in latest_urls_ordered:
+                        if (
+                            l not in manual_category_map
+                            and l not in latest_urls_ordered
+                        ):
                             latest_urls_ordered.append(l)
 
                 target_urls = [l for l in valid_links if l not in processed_urls]
 
                 if not target_urls:
-                    print(f"[*] Semua film di halaman {page} sudah ada di database.")
+                    print(
+                        f"[*] Semua film di halaman {page} sudah ada di database."
+                    )
                 else:
                     print(f"[*] Memproses {len(target_urls)} film baru...")
 
                     with ThreadPoolExecutor(max_workers=5) as executor:
-                        results = list(executor.map(process_single_movie, target_urls))
+                        results = list(
+                            executor.map(process_single_movie, target_urls)
+                        )
 
                     added = 0
                     for item in results:
                         if item:
-                            if item['url'] in manual_category_map:
-                                cat = manual_category_map[item['url']]
-                                if cat not in item['genres']:
-                                    item['genres'].insert(0, cat)
+                            if item["url"] in manual_category_map:
+                                cat = manual_category_map[item["url"]]
+                                if cat not in item["genres"]:
+                                    item["genres"].insert(0, cat)
                             elif is_latest_source and page <= 3:
-                                if 'Film Terbaru' not in item['genres']:
-                                    item['genres'].insert(0, 'Film Terbaru')
+                                if "Film Terbaru" not in item["genres"]:
+                                    item["genres"].insert(0, "Film Terbaru")
 
                             movies_data.insert(0, item)
-                            processed_urls.add(item['url'])
+                            processed_urls.add(item["url"])
                             added += 1
 
-                    with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-                        json.dump(movies_data, f, ensure_ascii=False, separators=(',', ':'))
+                    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+                        json.dump(
+                            movies_data,
+                            f,
+                            ensure_ascii=False,
+                            separators=(",", ":"),
+                        )
 
-                    print(f"[+] Halaman {page} selesai. Menambahkan {added} film baru.")
+                    print(
+                        f"[+] Halaman {page} selesai. Menambahkan {added} film baru."
+                    )
 
             except Exception as e:
-                print(f'[-] Error saat memproses halaman {page}: {e}')
+                print(f"[-] Error saat memproses halaman {page}: {e}")
 
             delay = random.uniform(1.5, 3.0)
             print(f"[*] Jeda aman {delay:.2f} detik agar tidak diblokir...")
@@ -439,9 +670,11 @@ def scrape_pusatfilm():
     # =========================================================================
     # PENGURUTAN TAMPILAN KATEGORI BANGKETV
     # =========================================================================
-    print("\n[*] Mengatur urutan tampilan: Film Terbaru di atas, Film India Jadul di bawah...")
+    print(
+        "\n[*] Mengatur urutan tampilan: Film Terbaru di atas, Film India Jadul di bawah..."
+    )
     latest_url_set = set(latest_urls_ordered)
-    movie_by_url = {m.get('url'): m for m in movies_data if m.get('url')}
+    movie_by_url = {m.get("url"): m for m in movies_data if m.get("url")}
 
     film_terbaru = []
     seen_terbaru = set()
@@ -449,11 +682,11 @@ def scrape_pusatfilm():
     for u in latest_urls_ordered:
         if u in movie_by_url and u not in manual_category_map:
             m = movie_by_url[u]
-            genres = m.get('genres', [])
-            if 'Film Terbaru' in genres:
-                genres.remove('Film Terbaru')
-            genres.insert(0, 'Film Terbaru')
-            m['genres'] = genres
+            genres = m.get("genres", [])
+            if "Film Terbaru" in genres:
+                genres.remove("Film Terbaru")
+            genres.insert(0, "Film Terbaru")
+            m["genres"] = genres
             film_terbaru.append(m)
             seen_terbaru.add(u)
 
@@ -461,32 +694,34 @@ def scrape_pusatfilm():
     film_india_jadul = []
 
     for m in movies_data:
-        u = m.get('url')
+        u = m.get("url")
         if u in seen_terbaru:
             continue
 
-        genres = m.get('genres', [])
-        if 'Film India Jadul' in genres or u in manual_category_map:
-            if 'Film India Jadul' in genres:
-                genres.remove('Film India Jadul')
-            genres.insert(0, 'Film India Jadul')
-            m['genres'] = genres
+        genres = m.get("genres", [])
+        if "Film India Jadul" in genres or u in manual_category_map:
+            if "Film India Jadul" in genres:
+                genres.remove("Film India Jadul")
+            genres.insert(0, "Film India Jadul")
+            m["genres"] = genres
             film_india_jadul.append(m)
         else:
-            if 'Film Terbaru' in genres and u not in latest_url_set:
-                genres.remove('Film Terbaru')
+            if "Film Terbaru" in genres and u not in latest_url_set:
+                genres.remove("Film Terbaru")
                 if not genres:
-                    genres = ['Movie']
-                m['genres'] = genres
+                    genres = ["Movie"]
+                m["genres"] = genres
             film_reguler.append(m)
 
     movies_data = film_terbaru + film_reguler + film_india_jadul
 
-    with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(movies_data, f, ensure_ascii=False, separators=(',', ':'))
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(movies_data, f, ensure_ascii=False, separators=(",", ":"))
 
-    print(f'\n[v] MISI SELESAI! Total: {len(movies_data)} film (Film Terbaru: {len(film_terbaru)} | Reguler: {len(film_reguler)} | Film India Jadul: {len(film_india_jadul)})')
+    print(
+        f"\n[v] MISI SELESAI! Total: {len(movies_data)} film (Film Terbaru: {len(film_terbaru)} | Reguler: {len(film_reguler)} | Film India Jadul: {len(film_india_jadul)})"
+    )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     scrape_pusatfilm()
