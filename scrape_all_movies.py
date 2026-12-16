@@ -33,8 +33,8 @@ MAX_RETRY_OLD_ITEMS_PER_RUN = 25
 
 HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like"
-        " Gecko) Chrome/122.0.0.0 Mobile Safari/537.36"
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,"
+        " like Gecko) Chrome/122.0.0.0 Safari/537.36"
     ),
     "Accept": (
         "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,"
@@ -71,7 +71,6 @@ PLAYER_DOMAINS_PATTERN = (
     r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|vikingfile|hydrax|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
 )
 
-# Urutan mirror cadangan setelah KotakAjaib (Utama)
 PROVIDER_PRIORITY = [
     "streamtape-720",
     "streamtape-480",
@@ -87,25 +86,11 @@ PROVIDER_LABELS = {
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
     "streamtape-1080": "Streamtape 1080p",
-    "hydrax": "Hydrax Direct",
+    "hydrax": "Hydrax (SuperPlayer)",
     "vikingfile-720": "VikingFile 720p",
     "vikingfile-1080": "VikingFile 1080p",
     "vikingfile-480": "VikingFile 480p",
     "gdriveplayer": "GDPlayer",
-}
-
-SERVER_NAME_RANK = {
-    "KotakAjaib": 0,
-    "Streamtape 720p": 1,
-    "Streamtape 480p": 2,
-    "Streamtape": 3,
-    "Streamtape 1080p": 4,
-    "Hydrax Direct": 5,
-    "Hydrax (SuperPlayer)": 5,
-    "VikingFile 720p": 6,
-    "VikingFile 1080p": 7,
-    "VikingFile 480p": 8,
-    "GDPlayer": 99,
 }
 
 _thread_local = threading.local()
@@ -155,21 +140,34 @@ def _normalize_player_url(raw_url: str) -> str:
 
 
 def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
-  """Memastikan KotakAjaib selalu berada di urutan teratas (UTAMA), diikuti mirror cadangan."""
+  """
+    Jika film memiliki Streamtape (streamta.pe), jadikan Streamtape 720p/480p sebagai UTAMA.
+    Jika film tidak memiliki Streamtape (seperti mayoritas Film India Jadul),
+    jadikan KotakAjaib sebagai UTAMA agar superplayer berjalan di dalam iframe resminya.
+    """
+  has_streamtape = any(
+      "streamta.pe" in str(s.get("url", "")).lower()
+      or "streamtape" in str(s.get("url", "")).lower()
+      for s in servers
+  )
 
   def rank_fn(srv):
     name = str(srv.get("name", "")).strip()
     url = str(srv.get("url", "")).lower()
-    if "kotakajaib" in url or name == "KotakAjaib":
-      return 0
-    if name in SERVER_NAME_RANK:
-      return SERVER_NAME_RANK[name]
     if "streamta.pe" in url or "streamtape" in url:
-      return 2
+      if "720" in name:
+        return 1
+      if "480" in name:
+        return 2
+      if "1080" in name:
+        return 4
+      return 3
+    if "kotakajaib" in url or name == "KotakAjaib":
+      return 5 if has_streamtape else 0
     if "superplayer" in url or "hydrax" in url:
-      return 5
+      return 10
     if "vikingfile" in url:
-      return 7
+      return 15
     if "gdriveplayer" in url or "gdplayer" in url:
       return 99
     return 50
@@ -215,10 +213,7 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
       chosen = existing
       if not existing_has_kotak and new_has_kotak:
         chosen = item
-      elif (
-          bool(item.get("embed_url"))
-          and not existing.get("embed_url")
-      ):
+      elif bool(item.get("embed_url")) and not existing.get("embed_url"):
         chosen = item
       elif (
           existing_has_kotak == new_has_kotak
@@ -242,7 +237,6 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
 def resolve_kotakajaib(
     kotak_url: str, referer: str = "https://new2.pusatfilm21info.com/"
 ) -> list[dict]:
-  """Mengambil mirror cadangan dari kotakajaib.me untuk tombol alternatif di player."""
   clean_kotak_url = _decode_script_payload(kotak_url).strip()
   if not clean_kotak_url.startswith("http"):
     return []
@@ -369,11 +363,6 @@ def fetch_tmdb_details(title, year="", is_tv=False):
 def _extract_servers_from_page(
     html_text: str, page_referer: str = "https://new2.pusatfilm21info.com/"
 ) -> list[dict]:
-  """
-    Menyimpan URL kotakajaib.me sebagai server UTAMA (karena membungkus superplayer
-    di dalam iframe resmi sehingga bebas video decoy & seluruh film India jadul lancar),
-    lalu menambahkan mirror langsung sebagai opsi cadangan.
-    """
   decoded = _decode_script_payload(html_text)
   raw_candidates = []
 
@@ -405,16 +394,14 @@ def _extract_servers_from_page(
 
     low_url = clean_url.lower()
     if "kotakajaib" in low_url:
-      # 1. Jadikan KotakAjaib sebagai UTAMA
       servers.append({"name": "KotakAjaib", "url": clean_url})
-      # 2. Tambahkan mirror hasil bongkaran sebagai cadangan
       resolved = resolve_kotakajaib(clean_url, referer=page_referer)
       for srv in resolved:
         if srv["url"] not in seen_urls:
           seen_urls.add(srv["url"])
           servers.append(srv)
     elif "superplayer" in low_url or "hydrax" in low_url:
-      servers.append({"name": "Hydrax Direct", "url": clean_url})
+      servers.append({"name": "Hydrax (SuperPlayer)", "url": clean_url})
     elif "streamtape" in low_url or "streamta.pe" in low_url:
       servers.append({"name": "Streamtape", "url": clean_url})
     elif "vikingfile" in low_url:
@@ -648,11 +635,6 @@ def _extract_movie_links_from_listing(
 
 
 def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
-  """
-    Memulihkan kembali link kotakajaib.me sebagai server UTAMA pada film-film
-    yang sebelumnya sempat tertimpa link langsung (diprioritaskan untuk seluruh
-    Film India Jadul terlebih dahulu).
-    """
   india_missing = []
   other_missing = []
 
@@ -674,7 +656,7 @@ def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
     return 0
 
   print(
-      f"[*] Memulihkan server KotakAjaib (Utama) untuk {len(india_missing)} Film"
+      f"[*] Memulihkan server KotakAjaib untuk {len(india_missing)} Film"
       f" India Jadul & {min(len(other_missing), MAX_RETRY_OLD_ITEMS_PER_RUN)}"
       " film lainnya..."
   )
@@ -718,8 +700,7 @@ def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
 
   restored = sum(1 for r in results if r)
   print(
-      f"[✓] Berhasil memulihkan KotakAjaib (Utama) pada {restored}/{len(targets)}"
-      " film!"
+      f"[✓] Berhasil memulihkan KotakAjaib pada {restored}/{len(targets)} film!"
   )
   return restored
 
@@ -743,7 +724,6 @@ def scrape_pusatfilm():
 
   movies_data = [m for m in movies_data if m.get("url")]
 
-  # Bersihkan duplikat lama akibat pergantian subdomain new1 -> new2
   before_dedup = len(movies_data)
   movies_data = _deduplicate_movies(movies_data)
   if len(movies_data) < before_dedup:
@@ -814,7 +794,7 @@ def scrape_pusatfilm():
     except Exception as e:
       print(f"[!] Gagal memproses manual_movies.json: {e}")
 
-  # === BERSIHKAN IKLAN & PASTIKAN KOTAKAJAIB DI URUTAN UTAMA ===
+  # === BERSIHKAN IKLAN & URUTKAN SERVER ===
   cleaned_count = 0
   for item in movies_data:
     if "servers" in item and isinstance(item["servers"], list):
