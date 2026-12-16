@@ -4,9 +4,11 @@ import json
 import os
 import random
 import re
+import threading
 import time
 from urllib.parse import quote, urljoin, urlparse
 import requests
+from requests.adapters import HTTPAdapter
 
 # === KONFIGURASI TMDB UNTUK POSTER, BACKDROP & RATING ASLI ===
 TMDB_API_KEY = os.getenv("TMDB_API_KEY")
@@ -14,19 +16,20 @@ OUTPUT_FILE = "pelem.json"
 
 # DAFTAR URL TARGET
 BASE_URLS = [
-    "https://new1.pusatfilm21info.com/movie?sort=latest",
-    "https://new1.pusatfilm21info.com/movie?sort=latest&country=indonesia",
-    "https://new1.pusatfilm21info.com/movie?sort=latest&genre=horror&country=indonesia",
-    "https://new1.pusatfilm21info.com/movie",
-    "https://new1.pusatfilm21info.com/series",
-    "https://new1.pusatfilm21info.com/genre/action",
-    "https://new1.pusatfilm21info.com/genre/horror",
-    "https://new1.pusatfilm21info.com/genre/comedy",
-    "https://new1.pusatfilm21info.com/network/netflix",
+    "https://new2.pusatfilm21info.com/movie?sort=latest",
+    "https://new2.pusatfilm21info.com/movie?sort=latest&country=indonesia",
+    "https://new2.pusatfilm21info.com/movie?sort=latest&genre=horror&country=indonesia",
+    "https://new2.pusatfilm21info.com/movie",
+    "https://new2.pusatfilm21info.com/series",
+    "https://new2.pusatfilm21info.com/genre/action",
+    "https://new2.pusatfilm21info.com/genre/horror",
+    "https://new2.pusatfilm21info.com/genre/comedy",
+    "https://new2.pusatfilm21info.com/network/netflix",
 ]
 
 START_PAGE = 1
-END_PAGE = 10
+END_PAGE = 5
+MAX_RETRY_OLD_ITEMS_PER_RUN = 15
 
 HEADERS = {
     "User-Agent": (
@@ -103,6 +106,21 @@ SERVER_NAME_RANK = {
     "VikingFile 480p": 8,
 }
 
+_thread_local = threading.local()
+
+
+def get_http_session() -> requests.Session:
+  """Menggunakan Session per-thread dengan connection pooling (Keep-Alive) agar jauh lebih cepat."""
+  sess = getattr(_thread_local, "session", None)
+  if sess is None:
+    sess = requests.Session()
+    adapter = HTTPAdapter(pool_connections=12, pool_maxsize=12, max_retries=1)
+    sess.mount("http://", adapter)
+    sess.mount("https://", adapter)
+    sess.headers.update(HEADERS)
+    _thread_local.session = sess
+  return sess
+
 
 def _canonical_movie_key(url: str) -> str:
   """Menghasilkan kunci unik berbasis path slug (/movie/judul-tahun) agar kebal rotasi domain."""
@@ -125,7 +143,6 @@ def _normalize_player_url(raw_url: str) -> str:
   clean = str(raw_url or "").replace("\\/", "/").strip().rstrip("\\\"',;]}")
   if clean.startswith("//"):
     clean = "https:" + clean
-  # Ganti domain streamtape utama ke mirror anti-blokir DNS Indonesia
   clean = re.sub(
       r"^https?://(?:www\.)?streamtape\.(?:net|com|to|xyz)/",
       "https://streamta.pe/",
@@ -157,7 +174,6 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
 
 
 def _decode_script_payload(raw_text: str) -> str:
-  """Menormalkan escape JSON/React/Next payload agar URL embed & atribut terbaca bersih."""
   text = str(raw_text or "")
   text = (
       text.replace("\\u0026", "&")
@@ -217,26 +233,13 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
 def resolve_kotakajaib(
     kotak_url: str, referer: str = "https://new2.pusatfilm21info.com/"
 ) -> list[dict]:
-  """
-    Membongkar halaman embed kotakajaib.me untuk mengambil daftar URL mirror asli
-    (Streamtape via streamta.pe, Hydrax/SuperPlayer, GDPlayer, VikingFile).
-    """
   clean_kotak_url = _decode_script_payload(kotak_url).strip()
   if not clean_kotak_url.startswith("http"):
     return []
 
-  sess = requests.Session()
-  sess.headers.update({
-      "User-Agent": HEADERS["User-Agent"],
-      "Accept": (
-          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-      ),
-      "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
-      "Referer": referer,
-  })
-
+  sess = get_http_session()
   try:
-    res = sess.get(clean_kotak_url, timeout=15)
+    res = sess.get(clean_kotak_url, headers={"Referer": referer}, timeout=10)
     if res.status_code != 200:
       return []
     res.encoding = "utf-8"
@@ -260,11 +263,11 @@ def resolve_kotakajaib(
       if p not in ordered_providers:
         ordered_providers.append(p)
 
-    sess.headers.update({
+    ajax_headers = {
         "Referer": clean_kotak_url,
         "X-Requested-With": "XMLHttpRequest",
         "Accept": "application/json, text/javascript, */*; q=0.01",
-    })
+    }
 
     resolved_servers = []
     seen_urls = set()
@@ -274,7 +277,7 @@ def resolve_kotakajaib(
           f"https://kotakajaib.me/embed/{share}/source/{p}?t={quote(token)}"
       )
       try:
-        api_res = sess.get(api_url, timeout=10)
+        api_res = sess.get(api_url, headers=ajax_headers, timeout=8)
         if api_res.status_code == 200:
           payload = api_res.json()
           real_url = _normalize_player_url(payload.get("u", ""))
@@ -295,10 +298,6 @@ def resolve_kotakajaib(
 
 
 def fetch_tmdb_details(title, year="", is_tv=False):
-  """
-    Mencari poster (portrait), backdrop (landscape 16:9), & rating asli dari TMDb.
-    Mengembalikan tuple: (poster_url, backdrop_url, rating_str)
-    """
   if not TMDB_API_KEY or TMDB_API_KEY == "MASUKKAN_API_KEY_TMDB_KAMU_DISINI":
     return "", "", ""
 
@@ -336,15 +335,16 @@ def fetch_tmdb_details(title, year="", is_tv=False):
       pass
     return poster_url, backdrop_url, rating_str
 
+  sess = get_http_session()
   try:
-    res = requests.get(url_with_year, timeout=5)
+    res = sess.get(url_with_year, timeout=5)
     if res.status_code == 200:
       data = res.json()
       if data.get("results"):
         return extract_info(data["results"][0])
 
     if year:
-      res_no_year = requests.get(base_search_url, timeout=5)
+      res_no_year = sess.get(base_search_url, timeout=5)
       if res_no_year.status_code == 200:
         data_no = res_no_year.json()
         if data_no.get("results"):
@@ -359,7 +359,6 @@ def fetch_tmdb_details(title, year="", is_tv=False):
 def _extract_servers_from_page(
     html_text: str, page_referer: str = "https://new2.pusatfilm21info.com/"
 ) -> list[dict]:
-  """Mengekstrak URL embed/iframe dan otomatis membongkar kotakajaib.me menjadi server langsung."""
   decoded = _decode_script_payload(html_text)
   raw_candidates = []
 
@@ -416,13 +415,16 @@ def _extract_servers_from_page(
 def process_single_movie(movie_url):
   if not movie_url or not str(movie_url).startswith("http"):
     return None
+  sess = get_http_session()
   try:
     parsed_init = urlparse(movie_url)
-    dyn_headers = dict(HEADERS)
-    dyn_headers["Referer"] = f"{parsed_init.scheme}://{parsed_init.netloc}/"
+    ref_init = f"{parsed_init.scheme}://{parsed_init.netloc}/"
 
-    res = requests.get(
-        movie_url, headers=dyn_headers, timeout=15, allow_redirects=True
+    res = sess.get(
+        movie_url,
+        headers={"Referer": ref_init},
+        timeout=12,
+        allow_redirects=True,
     )
     if res.status_code != 200:
       return None
@@ -578,6 +580,7 @@ def process_single_movie(movie_url):
           "url": final_movie_url,
           "embed_url": embed_url,
           "servers": servers,
+          "tmdb_checked": True,
       }
   except Exception:
     pass
@@ -630,16 +633,18 @@ def _extract_movie_links_from_listing(
 
 
 def _migrate_old_kotakajaib_items(movies_data: list[dict]) -> int:
-  items_to_fix = [
+  all_pending = [
       item
       for item in movies_data
       if "kotakajaib" in str(item.get("embed_url", "")).lower()
   ]
-  if not items_to_fix:
+  if not all_pending:
     return 0
 
+  # Batasi per run agar eksekusi cepat dan tidak memblokir jadwal utama
+  items_to_fix = all_pending[:MAX_RETRY_OLD_ITEMS_PER_RUN]
   print(
-      f"[*] Membongkar ulang {len(items_to_fix)} film lama yang masih memakai"
+      f"[*] Membongkar {len(items_to_fix)}/{len(all_pending)} film lama"
       " kotakajaib.me..."
   )
 
@@ -659,18 +664,19 @@ def _migrate_old_kotakajaib_items(movies_data: list[dict]) -> int:
       return True
     return False
 
-  with ThreadPoolExecutor(max_workers=5) as executor:
+  with ThreadPoolExecutor(max_workers=6) as executor:
     results = list(executor.map(fix_single_item, items_to_fix))
 
   fixed_count = sum(1 for r in results if r)
   print(
       f"[✓] Berhasil memperbarui {fixed_count}/{len(items_to_fix)} film lama ke"
-      " server player aktif!"
+      " server aktif."
   )
   return fixed_count
 
 
 def scrape_pusatfilm():
+  start_ts = time.time()
   movies_data = []
   if os.path.exists(OUTPUT_FILE):
     with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
@@ -726,7 +732,7 @@ def scrape_pusatfilm():
               "[*] Mengambil poster TMDb & link player untuk"
               f" {len(urls_to_scrape)} film dari manual_movies.json..."
           )
-          with ThreadPoolExecutor(max_workers=5) as executor:
+          with ThreadPoolExecutor(max_workers=6) as executor:
             manual_results = list(
                 executor.map(process_single_movie, urls_to_scrape)
             )
@@ -759,10 +765,7 @@ def scrape_pusatfilm():
     except Exception as e:
       print(f"[!] Gagal memproses manual_movies.json: {e}")
 
-  print(
-      "[*] Memeriksa, membersihkan iklan, & mengurutkan server utama"
-      " (Streamtape)..."
-  )
+  # === BERSIHKAN IKLAN & URUTKAN SERVER UTAMA (STREAMTAPE) ===
   cleaned_count = 0
   for item in movies_data:
     if "servers" in item and isinstance(item["servers"], list):
@@ -785,15 +788,10 @@ def scrape_pusatfilm():
   if cleaned_count > 0:
     print(f"[✓] Berhasil menyapu server iklan dari {cleaned_count} film lama!")
 
-  # === PERBAIKI FILM LAMA YANG MASIH MENGGUNAKAN KOTAKAJAIB.ME ===
-  migrated_count = _migrate_old_kotakajaib_items(movies_data)
-  if migrated_count > 0:
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-      json.dump(movies_data, f, ensure_ascii=False, separators=(",", ":"))
+  # === PERBAIKI MAKS 15 FILM LAMA YANG MASIH KOTAKAJAIB.ME ===
+  _migrate_old_kotakajaib_items(movies_data)
 
-  print(
-      "[*] Memeriksa & mereset poster lama agar diperbarui otomatis ke TMDb..."
-  )
+  # === REFRESH TMDB HANYA UNTUK ITEM YANG BELUM PERNAH DICEK (MAKS 15/RUN) ===
   for item in movies_data:
     current_poster = item.get("poster", "")
     if (
@@ -807,16 +805,19 @@ def scrape_pusatfilm():
       item
       for item in movies_data
       if item.get("title")
+      and not item.get("tmdb_checked")
       and (
-          item.get("rating") in ("", "0.0", "1.5", None)
+          not item.get("poster")
+          or item.get("rating") in ("", "0.0", "1.5", None)
           or not item.get("backdrop")
           or "image.tmdb.org" not in item.get("backdrop", "")
       )
-  ]
+  ][:MAX_RETRY_OLD_ITEMS_PER_RUN]
+
   if items_need_tmdb:
     print(
-        f"[*] Memperbarui rating & backdrop TMDb untuk {len(items_need_tmdb)}"
-        " film lama..."
+        f"[*] Memperbarui metadata TMDb untuk {len(items_need_tmdb)} film"
+        " lama..."
     )
 
     def refresh_tmdb_item(item):
@@ -825,6 +826,7 @@ def scrape_pusatfilm():
           item.get("year", ""),
           item.get("type") == "series",
       )
+      item["tmdb_checked"] = True
       if rating:
         item["rating"] = rating
       elif item.get("rating") == "1.5":
@@ -838,7 +840,6 @@ def scrape_pusatfilm():
 
     with ThreadPoolExecutor(max_workers=8) as executor:
       list(executor.map(refresh_tmdb_item, items_need_tmdb))
-    print("[✓] Pembaruan rating & backdrop film lama selesai.")
 
   processed_keys = {
       _canonical_movie_key(item.get("url"))
@@ -847,79 +848,45 @@ def scrape_pusatfilm():
   }
   latest_keys_ordered = []
 
-  force_check_urls = [
-      item["url"]
-      for item in movies_data
-      if item.get("url") and not item.get("poster")
-  ]
-  if force_check_urls:
-    print(
-        f"[*] Mencoba memperbarui {len(force_check_urls)} poster yang masih"
-        " kosong..."
-    )
-    with ThreadPoolExecutor(max_workers=5) as executor:
-      poster_results = list(executor.map(process_single_movie, force_check_urls))
-    updated_posters = 0
-    for item in poster_results:
-      if item and item.get("poster"):
-        item_key = _canonical_movie_key(item["url"])
-        existing_idx = next(
-            (
-                i
-                for i, m in enumerate(movies_data)
-                if _canonical_movie_key(m.get("url")) == item_key
-            ),
-            -1,
-        )
-        if existing_idx != -1:
-          movies_data[existing_idx] = item
-          updated_posters += 1
-    print(
-        f"[✓] Pembaruan poster selesai ({updated_posters} poster diperbarui)."
-    )
-
   print(
-      f"\n[+] Memulai Scraping Multi-Kategori (Maks {END_PAGE}"
-      " Halaman/Kategori)..."
+      f"\n[+] Memulai Scraping Cepat Multi-Kategori (Maks {END_PAGE}"
+      " Halaman, Auto-Skip jika tidak ada film baru)..."
   )
+
+  sess = get_http_session()
 
   for base_url in BASE_URLS:
     is_latest_source = "sort=latest" in base_url
     seen_in_category = set()
+    consecutive_empty_pages = 0
     print("\n==================================================")
     print(f"[>] MEMASUKI KATEGORI: {base_url}")
     print("==================================================")
 
     for page in range(START_PAGE, END_PAGE + 1):
       url = build_pagination_url(base_url, page)
-      print(f"\n[->] Memindai Halaman {page}: {url}")
+      print(f"[->] Memindai Halaman {page}: {url}")
 
       try:
         parsed_req = urlparse(url)
-        step_headers = dict(HEADERS)
-        step_headers["Referer"] = f"{parsed_req.scheme}://{parsed_req.netloc}/"
-        res = requests.get(
-            url, headers=step_headers, timeout=15, allow_redirects=True
+        ref_hdr = f"{parsed_req.scheme}://{parsed_req.netloc}/"
+        res = sess.get(
+            url,
+            headers={"Referer": ref_hdr},
+            timeout=12,
+            allow_redirects=True,
         )
 
         if res.status_code == 404:
-          print(
-              f"[!] Halaman {page} tidak ditemukan (404). Kategori ini sudah"
-              " habis ditelusuri."
-          )
+          print(f"[!] Halaman {page} (404). Lanjut kategori berikutnya.")
           break
 
         if res.status_code != 200:
-          print(
-              f"[!] Gagal dimuat (Status: {res.status_code}). Lanjut halaman"
-              " berikutnya..."
-          )
+          print(f"[!] Status {res.status_code}. Lanjut...")
           continue
 
         res.encoding = "utf-8"
         effective_url = res.url or url
-        if effective_url != url:
-          print(f"  [i] Redirect ke: {effective_url}")
 
         valid_links = _extract_movie_links_from_listing(res.text, effective_url)
 
@@ -929,14 +896,11 @@ def scrape_pusatfilm():
             if _canonical_movie_key(l) not in seen_in_category
         ]
         if page > 1 and not new_links_in_cat:
-          print(
-              f"[*] Halaman {page} tidak memuat judul baru (batas"
-              " halaman/infinite scroll). Lanjut kategori berikutnya."
-          )
+          print(f"[*] Halaman {page} duplikat/habis. Lanjut kategori lain.")
           break
         seen_in_category.update(_canonical_movie_key(l) for l in valid_links)
 
-        if is_latest_source and page <= 3:
+        if is_latest_source and page <= 2:
           for l in valid_links:
             l_key = _canonical_movie_key(l)
             if (
@@ -953,11 +917,17 @@ def scrape_pusatfilm():
         ]
 
         if not target_urls:
-          print(f"[*] Semua film di halaman {page} sudah ada di database.")
+          consecutive_empty_pages += 1
+          print(f"[*] Halaman {page} sudah ada semua di database.")
+          # Langsung lompat ke kategori berikutnya jika sudah tidak ada judul baru
+          if not (is_latest_source and page < 2) and consecutive_empty_pages >= 1:
+            print("[*] Tidak ada judul baru lagi di kategori ini. Skip sisa halaman.")
+            break
         else:
+          consecutive_empty_pages = 0
           print(f"[*] Memproses {len(target_urls)} film baru...")
 
-          with ThreadPoolExecutor(max_workers=5) as executor:
+          with ThreadPoolExecutor(max_workers=6) as executor:
             results = list(executor.map(process_single_movie, target_urls))
 
           added = 0
@@ -970,7 +940,7 @@ def scrape_pusatfilm():
                 cat = manual_category_by_key[item_key]
                 if cat not in item["genres"]:
                   item["genres"].insert(0, cat)
-              elif is_latest_source and page <= 3:
+              elif is_latest_source and page <= 2:
                 if "Film Terbaru" not in item["genres"]:
                   item["genres"].insert(0, "Film Terbaru")
 
@@ -978,30 +948,16 @@ def scrape_pusatfilm():
               processed_keys.add(item_key)
               added += 1
 
-          with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-            json.dump(
-                movies_data,
-                f,
-                ensure_ascii=False,
-                separators=(",", ":"),
-            )
-
-          print(f"[+] Halaman {page} selesai. Menambahkan {added} film baru.")
+          print(f"[+] Halaman {page} selesai (+{added} film baru).")
 
       except Exception as e:
-        print(f"[-] Error saat memproses halaman {page}: {e}")
+        print(f"[-] Error halaman {page}: {e}")
 
-      delay = random.uniform(1.5, 3.0)
-      print(f"[*] Jeda aman {delay:.2f} detik agar tidak diblokir...")
-      time.sleep(delay)
+      time.sleep(random.uniform(0.6, 1.2))
 
   # =========================================================================
   # PENGURUTAN TAMPILAN KATEGORI BANGKETV
   # =========================================================================
-  print(
-      "\n[*] Mengatur urutan tampilan: Film Terbaru di atas, Film India Jadul di"
-      " bawah..."
-  )
   movies_data = _deduplicate_movies(movies_data)
   latest_key_set = set(latest_keys_ordered)
   movie_by_key = {
@@ -1064,8 +1020,9 @@ def scrape_pusatfilm():
   with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
     json.dump(movies_data, f, ensure_ascii=False, separators=(",", ":"))
 
+  elapsed = time.time() - start_ts
   print(
-      f"\n[v] MISI SELESAI! Total: {len(movies_data)} film "
+      f"\n[v] MISI SELESAI dalam {elapsed:.1f} detik! Total: {len(movies_data)} film "
       f"(Siap Putar: {len(playable_movies)} | Belum Ada Mirror: {len(unplayable_movies)} | "
       f"Film Terbaru: {len(film_terbaru)} | Reguler: {len(film_reguler)} | "
       f"Film India Jadul: {len(film_india_jadul)})"
