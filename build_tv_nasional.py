@@ -21,6 +21,10 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "nontontv",
         "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
     ),
+    (
+        "rajaweb_prem",
+        "https://raw.githubusercontent.com/rajawebtvnew/iptv/refs/heads/main/premium",
+    ),
 ]
 
 # Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
