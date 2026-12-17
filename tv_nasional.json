@@ -169,6 +169,16 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      },
+      {
+        "label": "Server 4 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/5/4028c6856c3db2cc016cd6e647532391/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -197,16 +207,6 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e825832393/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -216,7 +216,7 @@
         "content_type": "application/octet-stream"
       },
       {
-        "label": "Server 4 · itz_play (200)",
+        "label": "Server 3 · itz_play (200)",
         "url": "http://tvratu.my.id/nissa/index.mpd?id=665&type=dash",
         "referer": "",
         "user_agent": "VidioPlayer/6.41.11",
@@ -544,16 +544,6 @@
     "servers": [
       {
         "label": "Server 1 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/162138",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 2 · itz_play (200)",
         "url": "https://vidkon.biz.id/post.mpd?id=22262&type=dash&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMjYyIiwiZXhwIjoxNzkyMzEyNzc2fQ.DY9ytF0SSY2RTGm-IHHsydJ9RO_xhcLRcNr9E1n6Tk8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -563,7 +553,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 3 · itz_play (0)",
+        "label": "Server 2 · itz_play (0)",
         "url": "http://202.150.172.59/Indosiar/index.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
@@ -573,7 +563,7 @@
         "content_type": "ERR"
       },
       {
-        "label": "Server 4 · itz_play (401)",
+        "label": "Server 3 · itz_play (401)",
         "url": "http://ktpremium.world:2095/oc100138/3826778900/73617",
         "referer": "",
         "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
@@ -583,7 +573,7 @@
         "content_type": "video/mp2t"
       },
       {
-        "label": "Server 5 · itz_play (404)",
+        "label": "Server 4 · itz_play (404)",
         "url": "https://ogietv.biz.id:443/Livetv/234/1325.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
@@ -593,7 +583,7 @@
         "content_type": "text/html; charset=UTF-8"
       },
       {
-        "label": "Server 6 · itz_play (401)",
+        "label": "Server 5 · itz_play (401)",
         "url": "http://filex.me:8080/live/3114654477/5787654467/302264.ts",
         "referer": "",
         "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
@@ -603,7 +593,7 @@
         "content_type": "text/html; charset=utf-8"
       },
       {
-        "label": "Server 7 · itz_play (0)",
+        "label": "Server 6 · itz_play (0)",
         "url": "https://bigdickgital.semar26.xyz/fetch?id=idigital.m3u8&auth=idgtlsemar25",
         "referer": "",
         "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
@@ -611,6 +601,16 @@
         "license_key": "",
         "http_status": 0,
         "content_type": "ERR"
+      },
+      {
+        "label": "Server 7 · itz_play (404)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162138",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
+        "drm": false,
+        "license_key": "",
+        "http_status": 404,
+        "content_type": "text/html; charset=UTF-8"
       },
       {
         "label": "Server 8 · itz_play (401)",
@@ -743,14 +743,14 @@
         "content_type": "text/html"
       },
       {
-        "label": "Server 21 · itz_play (525)",
+        "label": "Server 21 · itz_play (404)",
         "url": "https://tvratu.my.id/vid/index.mpd?id=19543&type=dash",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
         "drm": true,
         "license_key": "https://vidkon.biz.id/post.php?id=22261&type=drm&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMjYxIiwiZXhwIjoxNzkyMzEyNzc2fQ.a65RnrkPuqADxdNXNh4r_uusQxjAGquRAKDpUwdoS7c",
-        "http_status": 525,
-        "content_type": "text/html; charset=UTF-8"
+        "http_status": 404,
+        "content_type": "text/html"
       },
       {
         "label": "Server 22 · itz_play (404)",
