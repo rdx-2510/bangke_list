@@ -17,6 +17,10 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "itz_play",
         "https://raw.githubusercontent.com/Fireredst/Itz-Play/refs/heads/main/Play.m3u8",
     ),
+    (
+        "nontontv",
+        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
+    ),
 ]
 
 # Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
@@ -25,9 +29,9 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "bri_super_league": [],
 }
 
-# Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK.
+# Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
 # Server yang cocok dengan pola di bawah akan ditempatkan di urutan paling atas (Server 1, dst.),
-# sedangkan server baru lainnya yang berstatus 200 OK tetap ikut masuk di bawahnya.
+# sedangkan server aktif lainnya (200 OK) tetap ikut masuk di bawahnya.
 PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "transtv": [
         "live.cnnindonesia.com/transtv/",
@@ -38,12 +42,15 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "tvone": [
         "dens.tv/h/h40/",
         "nextgenz.my.id/event/pidio/play.mpd?id=783",
+        "dsgtq5sngxkde.cloudfront.net/tvone/",
     ],
     "antv": [
         "nextgenz.my.id/event/pidio/play.mpd?id=782",
+        "dsgtq5sngxkde.cloudfront.net/antv/",
     ],
     "sctv": [
         "nextgenz.my.id/event/pidio/play.mpd?id=204",
+        "astatv.karaa.web.id/api/s/",
     ],
     "mnctv": [
         "linier-mnctv.rctiplus.id/",
@@ -53,9 +60,11 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     ],
     "indosiar": [
         "nextgenz.my.id/event/pidio/play.mpd?id=205",
+        "astatv.karaa.web.id/api/s/",
     ],
     "kompastv": [
         "dens.tv/s/s104/",
+        "dsgtq5sngxkde.cloudfront.net/kompas/",
     ],
     "moji_tv": [
         "dens.tv/h/h207/",
@@ -64,6 +73,55 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     ],
     "inews": [
         "linier-inews.rctiplus.id/",
+        "dsgtq5sngxkde.cloudfront.net/inews/",
+    ],
+    "cnn_indonesia": [
+        "video.detik.com/livecnn/",
+    ],
+    "cnbc_indonesia": [
+        "video.detik.com/livecnbc/",
+    ],
+    "tvri_nasional": [
+        "dens.tv/h/h17/",
+        "ott-balancer.tvri.go.id/",
+    ],
+    "tvri_world": [
+        "ott-balancer.tvri.go.id/live/eds/tvriworld/",
+    ],
+    "rtv": [
+        "rtvstream.rtv.co.id",
+        "dens.tv/h/h10/",
+    ],
+    "mdtv": [
+        "dens.tv/h/h223/",
+    ],
+    "magna": [
+        "edge.medcom.id/live-edge/",
+        "dens.tv/h/h24/",
+    ],
+    "beritasatu": [
+        "dens.tv/h/h314/",
+    ],
+    "daai_tv": [
+        "pull.daaiplus.com/",
+    ],
+    "nusantara_tv": [
+        "nusantaratv.siar.us/",
+    ],
+    "indonesiana_tv": [
+        "tvstreamcast.com/indonesiana.m3u8",
+    ],
+    "bein_sports_1": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_2": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_3": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_extra": [
+        "amagi.tv/playlist.m3u8",
     ],
 }
 
@@ -71,6 +129,8 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "live.cnnindonesia.com/transtv/",
     "live.cnnindonesia.com/trans7/",
+    # Buka komentar baris bawah jika SCTV/Indosiar dari nontontv kena geo-block di runner GitHub Actions:
+    # "astatv.karaa.web.id/api/s/",
 )
 
 # Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal/tidak playable
@@ -82,7 +142,6 @@ BLOCKED_URL_PATTERNS = [
     "renotv.my.id",
     "/db/block/",
     "pishow.tv",
-    "karaa.web.id",
     "warningfm",
     "donasi",
     "saweria",
@@ -91,12 +150,29 @@ BLOCKED_URL_PATTERNS = [
     "/api/v1/titles/",
 ]
 
+# Server lisensi DRM Widevine yang sudah terkonfirmasi mati (LIC:404) agar tidak mengotori MPD aktif
+BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
+    "bandeltv.xyz",
+)
+
 # Prefix negara asing di Play.m3u8 (format: "Negara ▎Nama Channel") yang bukan TV nasional ID
 FOREIGN_COUNTRY_PREFIX_RE = re.compile(
     r"^(vietnam|india|malaysia|thailand|philippines|singapore|taiwan|china|"
     r"hong\s*kong|korea|south\s*korea|japan|usa|united\s*states|united\s*kingdom|"
     r"uk|australia|canada|france|germany|spain|italy|russia|turkey|arab|"
     r"saudi|qatar|uae|brazil|argentina|mexico|cambodia|myanmar|laos)\s*▎",
+    re.IGNORECASE,
+)
+
+FOREIGN_RTV_MARKERS = (
+    "india", "telugu", "canada", "malaysia", "russia", "serbia",
+    "romania", "slovakia", "czech", "poland", "bahrain", "pakistan",
+    "bangla", "spain", "san marino", "albania", "kosovo", "bosnia",
+    "turkish", "persian", "arabic", "vietnam", "thailand",
+)
+
+FOREIGN_BEIN_MARKERS_RE = re.compile(
+    r"\b(max|mena|news|nba|tennis|espanol|spanish|france|french|arabic|turk|turkey|australia|e?xtra)\b",
     re.IGNORECASE,
 )
 
@@ -117,12 +193,25 @@ TARGET_CHANNELS = [
     ),
     ("GTV", "gtv", ["gtv", "global tv", "gtv+"]),
     ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia"]),
+    ("CNBC INDONESIA", "cnbc_indonesia", ["cnbc indonesia"]),
     ("TVRI SPORTS", "tvri_sports", ["tvri sport", "tvri sports"]),
     ("TVRI NASIONAL", "tvri_nasional", ["tvri nasional", "tvri"]),
+    ("TVRI WORLD", "tvri_world", ["tvri world"]),
     ("INDOSIAR", "indosiar", ["indosiar", "indosiar hd", "indosiar+"]),
     ("KOMPASTV", "kompastv", ["kompas tv", "kompastv"]),
     ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
     ("INEWS", "inews", ["inews", "i news", "i-news", "inews+"]),
+    ("RTV", "rtv", ["rtv", "rajawali televisi"]),
+    ("MDTV", "mdtv", ["mdtv", "md tv"]),
+    ("MAGNA", "magna", ["magna", "magna channel", "magna tv"]),
+    ("BERITASATU", "beritasatu", ["beritasatu", "berita satu"]),
+    ("DAAI TV", "daai_tv", ["daai tv", "daai"]),
+    ("NUSANTARA TV", "nusantara_tv", ["nusantara tv", "nusantaratv"]),
+    ("INDONESIANA TV", "indonesiana_tv", ["indonesiana tv", "indonesiana"]),
+    ("BEIN SPORTS 1", "bein_sports_1", ["bein sports 1", "bein sport 1"]),
+    ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
+    ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
+    ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
     ("SOCCER", "soccer", ["soccer", "soccer hd"]),
     (
         "BRI SUPER LEAGUE",
@@ -130,6 +219,30 @@ TARGET_CHANNELS = [
         ["bri super league", "super league", "bri liga 1"],
     ),
 ]
+
+CUSTOM_MATCHED_LABELS = {
+    "TVRI SPORTS",
+    "TVRI NASIONAL",
+    "TVRI WORLD",
+    "INEWS",
+    "GTV",
+    "SCTV",
+    "INDOSIAR",
+    "CNBC INDONESIA",
+    "RTV",
+    "MDTV",
+    "MAGNA",
+    "BERITASATU",
+    "DAAI TV",
+    "NUSANTARA TV",
+    "INDONESIANA TV",
+    "BEIN SPORTS 1",
+    "BEIN SPORTS 2",
+    "BEIN SPORTS 3",
+    "BEIN SPORTS EXTRA",
+    "SOCCER",
+    "BRI SUPER LEAGUE",
+}
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
     # "tvone": "https://...",
@@ -240,9 +353,20 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     ):
         return "BRI SUPER LEAGUE"
 
-    # Abaikan channel berawalan negara asing untuk TV nasional Indonesia
+    # Abaikan channel berawalan negara asing
     if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
         return None
+
+    # beIN Sports (EXTRA dicek duluan sebelum 1/2/3)
+    if re.search(r"\bbein\s*sports?\s*e?xtra\b", t):
+        return "BEIN SPORTS EXTRA"
+    if not FOREIGN_BEIN_MARKERS_RE.search(t):
+        if re.search(r"\bbein\s*sports?\s*1\b(?!\d)", t):
+            return "BEIN SPORTS 1"
+        if re.search(r"\bbein\s*sports?\s*2\b(?!\d)", t):
+            return "BEIN SPORTS 2"
+        if re.search(r"\bbein\s*sports?\s*3\b(?!\d)", t):
+            return "BEIN SPORTS 3"
 
     india_news_markers = [
         "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
@@ -264,7 +388,7 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
 
     if "tvri" in combined:
         if "world" in combined:
-            return None
+            return "TVRI WORLD"
         if any(k in combined for k in ["sport", "sports", "sporthd"]):
             return "TVRI SPORTS"
         return "TVRI NASIONAL"
@@ -274,20 +398,29 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     if re.search(r"\bindosiar\+?\b", combined):
         return "INDOSIAR"
 
+    if re.search(r"\bcnbc\s*indonesia\b", t):
+        return "CNBC INDONESIA"
+    if re.search(r"\brtv\b|rajawali\s*(?:tv|televisi)", t):
+        if not any(m in combined for m in FOREIGN_RTV_MARKERS):
+            return "RTV"
+    if re.search(r"\b(mdtv|md\s*tv)\b", t):
+        return "MDTV"
+    if re.search(r"\bmagna(?:\s*(?:channel|tv))?\b", t):
+        return "MAGNA"
+    if re.search(r"\b(beritasatu|berita\s*satu)\b", t):
+        return "BERITASATU"
+    if re.search(r"\bdaai(?:\s*tv|\s*plus)?\b", t):
+        return "DAAI TV"
+    if re.search(r"\b(nusantara\s*tv|nusantaratv)\b", t):
+        return "NUSANTARA TV"
+    if re.search(r"\bindonesiana(?:\s*tv)?\b", t):
+        return "INDONESIANA TV"
+
     if re.search(r"\bsoccer\b", combined):
         return "SOCCER"
 
     for label, _, keywords in TARGET_CHANNELS:
-        if label in (
-            "TVRI SPORTS",
-            "TVRI NASIONAL",
-            "INEWS",
-            "GTV",
-            "SCTV",
-            "INDOSIAR",
-            "SOCCER",
-            "BRI SUPER LEAGUE",
-        ):
+        if label in CUSTOM_MATCHED_LABELS:
             continue
         if any(kw in t for kw in keywords):
             return label
@@ -359,7 +492,8 @@ def parse_m3u(text: str, source_name: str):
                 license_key = ""
                 seen_url_for_entry = False
 
-            if "billed-msg=" in s or not s.startswith("#EXTINF:-1"):
+            # Terima #EXTINF:-1 maupun #EXTINF:0 (dipakai BEIN SPORTS 1/2/3 di nontontv)
+            if "billed-msg=" in s or not re.match(r"^#EXTINF:(?:-1|0)\b", s):
                 reset_state()
                 continue
 
@@ -427,6 +561,24 @@ def parse_m3u(text: str, source_name: str):
             if is_private_or_invalid_url(clean_url):
                 continue
 
+            entry_has_drm = has_drm
+            entry_license_key = license_key
+            if entry_license_key and any(
+                bp in entry_license_key.lower() for bp in BLOCKED_LICENSE_PATTERNS
+            ):
+                if ".mpd" in clean_url.lower():
+                    continue
+                if "live.cnnindonesia.com/" in clean_url.lower():
+                    entry_has_drm = False
+                    entry_license_key = ""
+            elif (
+                entry_has_drm
+                and "live.cnnindonesia.com/" in clean_url.lower()
+                and ".m3u8" in clean_url.lower()
+            ):
+                entry_has_drm = False
+                entry_license_key = ""
+
             final_ua = pipe_ua or ua or DEFAULT_UA
             final_ref = pipe_ref or ref
             final_origin = pipe_origin or origin
@@ -443,8 +595,8 @@ def parse_m3u(text: str, source_name: str):
                         "origin": final_origin,
                         "user_agent": final_ua,
                         "logo": logo,
-                        "has_drm": has_drm,
-                        "license_key": license_key,
+                        "has_drm": entry_has_drm,
+                        "license_key": entry_license_key,
                     }
                 )
 
@@ -456,14 +608,44 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
     if not combined.strip():
         return False
 
+    if slug == "tvri_world":
+        return "tvri" in combined and "world" in combined
     if slug == "tvri_sports":
         return "tvri" in combined and ("sport" in combined or "sports" in combined)
     if slug == "tvri_nasional":
-        return "tvri" in combined and "sport" not in combined and "sports" not in combined
+        return (
+            "tvri" in combined
+            and "sport" not in combined
+            and "sports" not in combined
+            and "world" not in combined
+        )
     if slug == "cnn_indonesia":
         return "cnn indonesia" in combined or combined.strip() == "cnn"
+    if slug == "cnbc_indonesia":
+        return "cnbc indonesia" in combined
     if slug == "inews":
         return any(k in combined for k in ["inews", "i news", "i-news", "inews+"])
+    if slug == "rtv":
+        return bool(re.search(r"\brtv\b|rajawali\s*(?:tv|televisi)", combined))
+    if slug == "mdtv":
+        return bool(re.search(r"\b(mdtv|md\s*tv)\b", combined))
+    if slug == "magna":
+        return bool(re.search(r"\bmagna(?:\s*(?:channel|tv))?\b", combined))
+    if slug == "beritasatu":
+        return "beritasatu" in combined or "berita satu" in combined
+    if slug == "daai_tv":
+        return bool(re.search(r"\bdaai(?:\s*tv|\s*plus)?\b", combined))
+    if slug == "nusantara_tv":
+        return "nusantara tv" in combined or "nusantaratv" in combined
+    if slug == "indonesiana_tv":
+        return "indonesiana" in combined
+    if slug == "bein_sports_extra":
+        return bool(re.search(r"\bbein\s*sports?\s*e?xtra\b", combined))
+    if slug in ("bein_sports_1", "bein_sports_2", "bein_sports_3"):
+        num = slug.rsplit("_", 1)[1]
+        if FOREIGN_BEIN_MARKERS_RE.search(combined):
+            return False
+        return bool(re.search(rf"\bbein\s*sports?\s*{num}\b(?!\d)", combined))
     if slug == "soccer":
         return bool(re.search(r"\bsoccer\b", combined))
     if slug == "bri_super_league":
@@ -614,30 +796,36 @@ def check_url(item: dict):
         headers["Origin"] = item["origin"]
 
     try:
-        r = requests.get(item["url"], headers=headers, stream=True, timeout=CHECK_TIMEOUT)
-        status = r.status_code
-        ct = r.headers.get("Content-Type", "-")
-        sample = ""
-        try:
-            chunk = next(r.iter_content(chunk_size=1024), b"")
-            sample = chunk.decode("utf-8", errors="ignore")
-        except Exception:
+        with requests.get(
+            item["url"], headers=headers, stream=True, timeout=CHECK_TIMEOUT
+        ) as r:
+            status = r.status_code
+            ct = r.headers.get("Content-Type", "-")
             sample = ""
-        r.close()
-        playable = is_likely_playable_response(item["url"], status, ct, sample)
-        return status, ct, playable
+            try:
+                chunk = next(r.iter_content(chunk_size=1024), b"")
+                sample = chunk.decode("utf-8", errors="ignore")
+            except Exception:
+                sample = ""
+            playable = is_likely_playable_response(item["url"], status, ct, sample)
+            return status, ct, playable
     except Exception:
         return 0, "ERR", False
 
 
-def check_urls_parallel(items: list[dict]) -> dict[tuple[str, str, str], tuple[int, str, bool]]:
-    unique_items: dict[tuple[str, str, str], dict] = {}
+def check_urls_parallel(items: list[dict]) -> dict[tuple[str, str, str, str], tuple[int, str, bool]]:
+    unique_items: dict[tuple[str, str, str, str], dict] = {}
     for item in items:
-        key = (item["url"], item.get("referer", ""), item.get("user_agent", ""))
+        key = (
+            item["url"],
+            item.get("referer", ""),
+            item.get("user_agent", ""),
+            item.get("origin", ""),
+        )
         if key not in unique_items:
             unique_items[key] = item
 
-    results: dict[tuple[str, str, str], tuple[int, str, bool]] = {}
+    results: dict[tuple[str, str, str, str], tuple[int, str, bool]] = {}
     if not unique_items:
         return results
 
@@ -666,6 +854,16 @@ def _priority_rank(slug: str, url: str) -> int:
         if pat.lower() in u_low:
             return idx
     return 999
+
+
+def _drm_rank(server: dict) -> int:
+    """0 = non-DRM, 1 = ClearKey (kid:key), 2 = Widevine / license URL."""
+    if not server.get("drm"):
+        return 0
+    lic = (server.get("license_key") or "").strip().lower()
+    if ":" in lic and not lic.startswith("http"):
+        return 1
+    return 2
 
 
 def _is_geo_blocked_allowed(url: str) -> bool:
@@ -739,14 +937,23 @@ def main():
         m3u_logo = ""
 
         for item in raw_list:
-            if not m3u_logo and item.get("logo"):
-                m3u_logo = item["logo"]
+            item_logo = (item.get("logo") or "").strip()
+            if item_logo and (
+                not m3u_logo
+                or (m3u_logo.startswith("http://") and item_logo.startswith("https://"))
+            ):
+                m3u_logo = item_logo
 
             if item["url"] in seen_urls:
                 continue
             seen_urls.add(item["url"])
 
-            check_key = (item["url"], item.get("referer", ""), item.get("user_agent", ""))
+            check_key = (
+                item["url"],
+                item.get("referer", ""),
+                item.get("user_agent", ""),
+                item.get("origin", ""),
+            )
             status, ct, playable = url_check_map.get(check_key, (0, "ERR", False))
             server_obj = {
                 "label": f"{item['source']} ({status})",
@@ -764,12 +971,12 @@ def main():
             elif slug in FORCE_INCLUDE_SLUGS or _is_geo_blocked_allowed(item["url"]):
                 forced_servers.append(server_obj)
 
-        # Urutkan: (1) Server pilihan APK paling atas, (2) Server aktif baru (non-DRM dulu, lalu DRM)
+        # Urutkan: (1) Server pilihan APK paling atas, (2) Non-DRM -> ClearKey -> Widevine
         servers_final = active_servers + forced_servers
         servers_final.sort(
             key=lambda s: (
                 _priority_rank(slug, s["url"]),
-                1 if s["drm"] else 0,
+                _drm_rank(s),
             )
         )
 
@@ -782,7 +989,7 @@ def main():
 
         ch_status = "active" if servers_final else "needs_check"
         print(
-            f"- {label:<16} | {ch_status:<11} | "
+            f"- {label:<18} | {ch_status:<11} | "
             f"200: {len(active_servers)} | srv: {len(servers_final)} | "
             f"logo: {'ya' if final_logo else 'kosong'}"
         )
