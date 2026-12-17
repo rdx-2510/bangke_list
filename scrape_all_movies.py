@@ -1,1052 +1,1019 @@
-from concurrent.futures import ThreadPoolExecutor
-import html
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
-import random
 import re
-import threading
-import time
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import unquote, urlsplit
 import requests
-from requests.adapters import HTTPAdapter
 
-# === KONFIGURASI TMDB UNTUK POSTER, BACKDROP & RATING ASLI ===
-TMDB_API_KEY = os.getenv("TMDB_API_KEY")
-OUTPUT_FILE = "pelem.json"
+SOURCES: list[tuple[str, str]] = []
 
-# DAFTAR URL TARGET
-BASE_URLS = [
-    "https://new2.pusatfilm21info.com/movie?sort=latest",
-    "https://new2.pusatfilm21info.com/movie?sort=latest&country=indonesia",
-"https://new2.pusatfilm21info.com/country/indonesia"
-    "https://new2.pusatfilm21info.com/movie?sort=latest&genre=horror&country=indonesia",
-    "https://new2.pusatfilm21info.com/movie",
-    "https://new2.pusatfilm21info.com/series",
-    "https://new2.pusatfilm21info.com/genre/action",
-    "https://new2.pusatfilm21info.com/genre/horror",
-    "https://new2.pusatfilm21info.com/genre/comedy",
-    "https://new2.pusatfilm21info.com/network/netflix",
+# URL raw playlist .m3u tambahan (branch main agar selalu mengikuti update terbaru)
+EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
+    (
+        "rctiplus",
+        "https://raw.githubusercontent.com/apistech/project/refs/heads/main/playlists/rctiplus.m3u",
+    ),
+    (
+        "itz_play",
+        "https://raw.githubusercontent.com/Fireredst/Itz-Play/refs/heads/main/Play.m3u8",
+    ),
+    (
+        "nontontv",
+        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
+    ),
 ]
 
-START_PAGE = 1
-END_PAGE = 5
-MAX_RESTORE_KOTAK_PER_RUN = 150
-MAX_RETRY_TMDB_PER_RUN = 25
-
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,"
-        " like Gecko) Chrome/122.0.0.0 Safari/537.36"
-    ),
-    "Accept": (
-        "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,"
-        "image/webp,image/apng,*/*;q=0.8"
-    ),
-    "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
-    "Referer": "https://new2.pusatfilm21info.com/",
+# Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
+EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
+    # "rcti": [],
+    # "bri_super_league": [],
 }
 
-AD_DOMAINS = [
-    "decafeligiblyhad",
-    "adsterra",
-    "popads",
-    "histats",
-    "bet365",
-    "slot",
-    "gacor",
-    "doubleclick",
-    "analytics",
-    "greentrafsa",
-    "smartpop",
-    "trafsa",
-    "clickadu",
-    "propellerads",
-    "exoclick",
-    "cutt.ly",
-    "bit.ly",
-    "tinyurl.com",
-    "ouo.io",
-    "shrinkearn",
-]
+# Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
+# Server yang cocok dengan pola di bawah akan ditempatkan di urutan paling atas (Server 1, dst.),
+# sedangkan server aktif lainnya (200 OK) tetap ikut masuk di bawahnya.
+PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
+    "transtv": [
+        "live.cnnindonesia.com/transtv/",
+    ],
+    "trans7": [
+        "live.cnnindonesia.com/trans7/",
+    ],
+    "tvone": [
+        "dens.tv/h/h40/",
+        "nextgenz.my.id/event/pidio/play.mpd?id=783",
+        "dsgtq5sngxkde.cloudfront.net/tvone/",
+    ],
+    "antv": [
+        "nextgenz.my.id/event/pidio/play.mpd?id=782",
+        "dsgtq5sngxkde.cloudfront.net/antv/",
+    ],
+    "sctv": [
+        "nextgenz.my.id/event/pidio/play.mpd?id=204",
+        "astatv.karaa.web.id/api/s/",
+    ],
+    "mnctv": [
+        "linier-mnctv.rctiplus.id/",
+    ],
+    "gtv": [
+        "linier-gtv.rctiplus.id/",
+    ],
+    "indosiar": [
+        "nextgenz.my.id/event/pidio/play.mpd?id=205",
+        "astatv.karaa.web.id/api/s/",
+    ],
+    "kompastv": [
+        "dens.tv/s/s104/",
+        "dsgtq5sngxkde.cloudfront.net/kompas/",
+    ],
+    "moji_tv": [
+        "dens.tv/h/h207/",
+        "tvratu.my.id/nissa/index.mpd?id=206",
+        "013tv.com:8080/F33848/cbd9779b/298550",
+    ],
+    "inews": [
+        "linier-inews.rctiplus.id/",
+        "dsgtq5sngxkde.cloudfront.net/inews/",
+    ],
+    "cnn_indonesia": [
+        "video.detik.com/livecnn/",
+    ],
+    "cnbc_indonesia": [
+        "video.detik.com/livecnbc/",
+    ],
+    "tvri_nasional": [
+        "dens.tv/h/h17/",
+        "ott-balancer.tvri.go.id/",
+    ],
+    "tvri_world": [
+        "ott-balancer.tvri.go.id/live/eds/tvriworld/",
+    ],
+    "rtv": [
+        "rtvstream.rtv.co.id",
+        "dens.tv/h/h10/",
+    ],
+    "mdtv": [
+        "dens.tv/h/h223/",
+    ],
+    "magna": [
+        "edge.medcom.id/live-edge/",
+        "dens.tv/h/h24/",
+    ],
+    "beritasatu": [
+        "dens.tv/h/h314/",
+    ],
+    "daai_tv": [
+        "pull.daaiplus.com/",
+    ],
+    "nusantara_tv": [
+        "nusantaratv.siar.us/",
+    ],
+    "indonesiana_tv": [
+        "tvstreamcast.com/indonesiana.m3u8",
+    ],
+    "bein_sports_1": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_2": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_3": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_extra": [
+        "amagi.tv/playlist.m3u8",
+    ],
+}
 
-PLAYER_DOMAINS_PATTERN = (
-    r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|vikingfile|hydrax|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
+# Pola URL yang tetap diloloskan meski IP runner GitHub Actions kena geo-block (status 0)
+GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
+    "live.cnnindonesia.com/transtv/",
+    "live.cnnindonesia.com/trans7/",
+    # Buka komentar baris bawah jika SCTV/Indosiar dari nontontv kena geo-block di runner GitHub Actions:
+    # "astatv.karaa.web.id/api/s/",
 )
 
-PROVIDER_PRIORITY = [
-    "streamtape-720",
-    "streamtape-480",
-    "streamtape-1080",
-    "hydrax",
-    "vikingfile-720",
-    "vikingfile-1080",
-    "vikingfile-480",
-    "gdriveplayer",
-]
-
-PROVIDER_LABELS = {
-    "streamtape-720": "Streamtape 720p",
-    "streamtape-480": "Streamtape 480p",
-    "streamtape-1080": "Streamtape 1080p",
-    "hydrax": "Hydrax (SuperPlayer)",
-    "vikingfile-720": "VikingFile 720p",
-    "vikingfile-1080": "VikingFile 1080p",
-    "vikingfile-480": "VikingFile 480p",
-    "gdriveplayer": "GDPlayer",
+# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal/tidak playable
+FORCE_INCLUDE_SLUGS: set[str] = {
+    "bri_super_league",
 }
 
-_thread_local = threading.local()
+BLOCKED_URL_PATTERNS = [
+    "renotv.my.id",
+    "/db/block/",
+    "pishow.tv",
+    "warningfm",
+    "donasi",
+    "saweria",
+    "video_20260709",
+    "/api/v1/live-schedule",
+    "/api/v1/titles/",
+]
+
+# Server lisensi DRM Widevine yang sudah terkonfirmasi mati (LIC:404) agar tidak mengotori MPD aktif
+BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
+    "bandeltv.xyz",
+)
+
+# Prefix negara asing di Play.m3u8 (format: "Negara ▎Nama Channel") yang bukan TV nasional ID
+FOREIGN_COUNTRY_PREFIX_RE = re.compile(
+    r"^(vietnam|india|malaysia|thailand|philippines|singapore|taiwan|china|"
+    r"hong\s*kong|korea|south\s*korea|japan|usa|united\s*states|united\s*kingdom|"
+    r"uk|australia|canada|france|germany|spain|italy|russia|turkey|arab|"
+    r"saudi|qatar|uae|brazil|argentina|mexico|cambodia|myanmar|laos)\s*▎",
+    re.IGNORECASE,
+)
+
+FOREIGN_RTV_MARKERS = (
+    "india", "telugu", "canada", "malaysia", "russia", "serbia",
+    "romania", "slovakia", "czech", "poland", "bahrain", "pakistan",
+    "bangla", "spain", "san marino", "albania", "kosovo", "bosnia",
+    "turkish", "persian", "arabic", "vietnam", "thailand",
+)
+
+FOREIGN_BEIN_MARKERS_RE = re.compile(
+    r"\b(max|mena|news|nba|tennis|espanol|spanish|france|french|arabic|turk|turkey|australia|e?xtra)\b",
+    re.IGNORECASE,
+)
+
+IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
+IPTV_ORG_LOGOS_URL = "https://iptv-org.github.io/api/logos.json"
+
+TARGET_CHANNELS = [
+    ("TRANSTV", "transtv", ["trans tv", "transtv"]),
+    ("TRANS7", "trans7", ["trans7", "trans 7"]),
+    ("TVONE", "tvone", ["tvone", "tv one"]),
+    ("ANTV", "antv", ["antv", "antv hd", "antv+"]),
+    ("SCTV", "sctv", ["sctv", "sctv hd", "sctv+", "surya citra televisi"]),
+    ("RCTI", "rcti", ["rcti"]),
+    (
+        "MNCTV",
+        "mnctv",
+        ["mnctv", "mnctv hd", "mnc tv", "mnc tv hd", "mnc-tv", "mnc_tv", "mnc+"],
+    ),
+    ("GTV", "gtv", ["gtv", "global tv", "gtv+"]),
+    ("CNN INDONESIA", "cnn_indonesia", ["cnn indonesia"]),
+    ("CNBC INDONESIA", "cnbc_indonesia", ["cnbc indonesia"]),
+    ("TVRI SPORTS", "tvri_sports", ["tvri sport", "tvri sports"]),
+    ("TVRI NASIONAL", "tvri_nasional", ["tvri nasional", "tvri"]),
+    ("TVRI WORLD", "tvri_world", ["tvri world"]),
+    ("INDOSIAR", "indosiar", ["indosiar", "indosiar hd", "indosiar+"]),
+    ("KOMPASTV", "kompastv", ["kompas tv", "kompastv"]),
+    ("MOJI TV", "moji_tv", ["moji", "moji tv", "o channel", "ochannel"]),
+    ("INEWS", "inews", ["inews", "i news", "i-news", "inews+"]),
+    ("RTV", "rtv", ["rtv", "rajawali televisi"]),
+    ("MDTV", "mdtv", ["mdtv", "md tv"]),
+    ("MAGNA", "magna", ["magna", "magna channel", "magna tv"]),
+    ("BERITASATU", "beritasatu", ["beritasatu", "berita satu"]),
+    ("DAAI TV", "daai_tv", ["daai tv", "daai"]),
+    ("NUSANTARA TV", "nusantara_tv", ["nusantara tv", "nusantaratv"]),
+    ("INDONESIANA TV", "indonesiana_tv", ["indonesiana tv", "indonesiana"]),
+    ("BEIN SPORTS 1", "bein_sports_1", ["bein sports 1", "bein sport 1"]),
+    ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
+    ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
+    ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
+    ("SOCCER", "soccer", ["soccer", "soccer hd"]),
+    (
+        "BRI SUPER LEAGUE",
+        "bri_super_league",
+        ["bri super league", "super league", "bri liga 1"],
+    ),
+]
+
+CUSTOM_MATCHED_LABELS = {
+    "TVRI SPORTS",
+    "TVRI NASIONAL",
+    "TVRI WORLD",
+    "INEWS",
+    "GTV",
+    "SCTV",
+    "INDOSIAR",
+    "CNBC INDONESIA",
+    "RTV",
+    "MDTV",
+    "MAGNA",
+    "BERITASATU",
+    "DAAI TV",
+    "NUSANTARA TV",
+    "INDONESIANA TV",
+    "BEIN SPORTS 1",
+    "BEIN SPORTS 2",
+    "BEIN SPORTS 3",
+    "BEIN SPORTS EXTRA",
+    "SOCCER",
+    "BRI SUPER LEAGUE",
+}
+
+MANUAL_LOGO_OVERRIDES: dict[str, str] = {
+    # "tvone": "https://...",
+    # "inews": "https://...",
+    "bri_super_league": "https://assets.football-logos.cc/logos/indonesia/512x512/indonesian-super-league.c6f22008.png",
+}
+
+DEFAULT_UA = (
+    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+)
+
+CHECK_TIMEOUT = 4.5
+MAX_WORKERS = 10
 
 
-def get_http_session() -> requests.Session:
-    """Menggunakan Session per-thread dengan connection pooling (Keep-Alive)."""
-    sess = getattr(_thread_local, "session", None)
-    if sess is None:
-        sess = requests.Session()
-        adapter = HTTPAdapter(pool_connections=15, pool_maxsize=15, max_retries=1)
-        sess.mount("http://", adapter)
-        sess.mount("https://", adapter)
-        sess.headers.update(HEADERS)
-        _thread_local.session = sess
-    return sess
+def extract_attr(line: str, attr_name: str) -> str:
+    pattern = re.compile(rf'{re.escape(attr_name)}="([^"]*)"', re.IGNORECASE)
+    m = pattern.search(line)
+    val = m.group(1).strip() if m else ""
+    return "" if val.lower() in ("nan", "null", "none", "-", "non") else val
 
 
-def _canonical_movie_key(url: str) -> str:
-    """Menghasilkan kunci unik berbasis path slug (/movie/judul-tahun) agar kebal rotasi domain."""
-    raw = str(url or "").strip()
-    if not raw:
-        return ""
-    parsed = urlparse(raw)
-    path = re.sub(r"/+", "/", parsed.path).rstrip("/").lower()
-    return path or raw.lower()
+def parse_extinf_attrs(extinf_line: str):
+    parts = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', extinf_line, maxsplit=1)
+    meta = parts[0]
+    title = parts[1].strip() if len(parts) > 1 else ""
+
+    ref = extract_attr(meta, "http-referrer") or extract_attr(meta, "http-referrar")
+    ua = extract_attr(meta, "http-user-agent")
+    logo = extract_attr(meta, "tvg-logo")
+    group = extract_attr(meta, "group-title")
+    return title, ref, ua, logo, group
 
 
-def _is_ad_url(url: str) -> bool:
-    low = str(url or "").strip().lower()
-    if not low.startswith("http"):
+def normalize_stream_url(raw_url: str) -> str:
+    u = raw_url.strip()
+    u = re.sub(r"^https:/+(rtmp://)", r"\1", u, flags=re.IGNORECASE)
+    u = re.sub(r"^https{2,}://", "https://", u, flags=re.IGNORECASE)
+    u = re.sub(r"^httpp+://", "http://", u, flags=re.IGNORECASE)
+    return u
+
+
+def split_url_and_pipe_headers(raw_url: str) -> tuple[str, str, str, str]:
+    normalized = normalize_stream_url(raw_url)
+    if "|" not in normalized:
+        return normalized, "", "", ""
+
+    clean_url, param_str = normalized.split("|", 1)
+    clean_url = clean_url.rstrip("?").strip()
+    pipe_ua = ""
+    pipe_ref = ""
+    pipe_origin = ""
+
+    for part in param_str.split("&"):
+        if "=" not in part:
+            continue
+        k, v = part.split("=", 1)
+        key = k.strip().lower()
+        val = unquote(v.strip()).strip('"')
+        if key == "user-agent":
+            pipe_ua = val
+        elif key in ("referer", "referrer"):
+            pipe_ref = val
+        elif key == "origin":
+            pipe_origin = val
+
+    return clean_url, pipe_ua, pipe_ref, pipe_origin
+
+
+def is_private_or_invalid_url(url: str) -> bool:
+    u = url.lower()
+    if not u.startswith(("http://", "https://")):
         return True
-    return any(ad in low for ad in AD_DOMAINS)
+    if any(prefix in u for prefix in ("://192.168.", "://10.", "://127.", "://localhost")):
+        return True
+    return False
 
 
-def _normalize_player_url(raw_url: str) -> str:
-    clean = str(raw_url or "").replace("\\/", "/").strip().rstrip("\\\"',;]}")
-    if clean.startswith("//"):
-        clean = "https:" + clean
-    clean = re.sub(
-        r"^https?://(?:www\.)?streamtape\.(?:net|com|to|xyz)/",
-        "https://streamta.pe/",
-        clean,
-        flags=re.IGNORECASE,
-    )
-    return clean
+def match_channel(raw_title: str, url: str, group_title: str = ""):
+    t = raw_title.strip().lower()
+    u = url.lower()
+    g = group_title.strip().lower()
+    combined = f"{t} {u}"
 
-
-def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
-    """
-    Selalu menjadikan KotakAjaib (kotakajaib.me) sebagai UTAMA (urutan ke-1)
-    untuk semua film agar langsung jalan tanpa delay/stalling Streamtape di awal.
-    """
-    def rank_fn(srv):
-        name = str(srv.get("name", "")).strip()
-        url = str(srv.get("url", "")).lower()
-        if "kotakajaib" in url or name == "KotakAjaib":
-            return 0
-        if "streamta.pe" in url or "streamtape" in url:
-            if "720" in name:
-                return 1
-            if "480" in name:
-                return 2
-            if "1080" in name:
-                return 4
-            return 3
-        if "superplayer" in url or "hydrax" in url:
-            return 10
-        if "vikingfile" in url:
-            return 15
-        if "gdriveplayer" in url or "gdplayer" in url:
-            return 99
-        return 50
-
-    return sorted(servers, key=rank_fn)
-
-
-def _decode_script_payload(raw_text: str) -> str:
-    text = str(raw_text or "")
-    text = (
-        text.replace("\\u0026", "&")
-        .replace("\\u003d", "=")
-        .replace("\\u002f", "/")
-    )
-    text = text.replace('\\"', '"').replace("\\/", "/")
-    return html.unescape(text)
-
-
-def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
-    """Menghapus duplikat film berdasarkan canonical path URL sambil mempertahankan versi terbaik."""
-    dedup_map = {}
-    for item in movies_data:
-        url = item.get("url", "")
-        key = _canonical_movie_key(url)
-        if not key:
-            continue
-
-        if key not in dedup_map:
-            dedup_map[key] = item
-        else:
-            existing = dedup_map[key]
-            existing_has_kotak = "kotakajaib.me" in str(
-                existing.get("embed_url", "")
-            ).lower()
-            new_has_kotak = "kotakajaib.me" in str(
-                item.get("embed_url", "")
-            ).lower()
-
-            has_india_jadul = "Film India Jadul" in existing.get(
-                "genres", []
-            ) or "Film India Jadul" in item.get("genres", [])
-
-            chosen = existing
-            if not existing_has_kotak and new_has_kotak:
-                chosen = item
-            elif bool(item.get("embed_url")) and not existing.get("embed_url"):
-                chosen = item
-            elif (
-                existing_has_kotak == new_has_kotak
-                and not existing.get("poster")
-                and item.get("poster")
-            ):
-                chosen = item
-
-            if has_india_jadul:
-                genres = list(chosen.get("genres") or [])
-                if "Film India Jadul" in genres:
-                    genres.remove("Film India Jadul")
-                genres.insert(0, "Film India Jadul")
-                chosen["genres"] = genres
-
-            dedup_map[key] = chosen
-
-    return list(dedup_map.values())
-
-
-def resolve_kotakajaib(
-    kotak_url: str, referer: str = "https://new2.pusatfilm21info.com/"
-) -> list[dict]:
-    clean_kotak_url = _decode_script_payload(kotak_url).strip()
-    if not clean_kotak_url.startswith("http"):
-        return []
-
-    sess = get_http_session()
-    try:
-        res = sess.get(clean_kotak_url, headers={"Referer": referer}, timeout=10)
-        if res.status_code != 200:
-            return []
-        res.encoding = "utf-8"
-        page_html = res.text
-
-        share_m = re.search(r'data-share="([^"]+)"', page_html)
-        token_m = re.search(r'data-token="([^"]+)"', page_html)
-        if not share_m or not token_m:
-            return []
-
-        share = share_m.group(1)
-        token = token_m.group(1)
-        raw_providers = list(
-            dict.fromkeys(re.findall(r'data-p="([^"]+)"', page_html))
-        )
-        if not raw_providers:
-            return []
-
-        ordered_providers = [p for p in PROVIDER_PRIORITY if p in raw_providers]
-        for p in raw_providers:
-            if p not in ordered_providers:
-                ordered_providers.append(p)
-
-        ajax_headers = {
-            "Referer": clean_kotak_url,
-            "X-Requested-With": "XMLHttpRequest",
-            "Accept": "application/json, text/javascript, */*; q=0.01",
-        }
-
-        resolved_servers = []
-        seen_urls = set()
-
-        for p in ordered_providers:
-            api_url = (
-                f"https://kotakajaib.me/embed/{share}/source/{p}?t={quote(token)}"
-            )
-            try:
-                api_res = sess.get(api_url, headers=ajax_headers, timeout=8)
-                if api_res.status_code == 200:
-                    payload = api_res.json()
-                    real_url = _normalize_player_url(payload.get("u", ""))
-                    if (
-                        real_url.startswith("http")
-                        and not _is_ad_url(real_url)
-                        and real_url not in seen_urls
-                    ):
-                        seen_urls.add(real_url)
-                        label = PROVIDER_LABELS.get(p, p.replace("-", " ").title())
-                        resolved_servers.append({"name": label, "url": real_url})
-            except Exception:
-                continue
-
-        return resolved_servers
-    except Exception:
-        return []
-
-
-def fetch_tmdb_details(title, year="", is_tv=False):
-    if not TMDB_API_KEY or TMDB_API_KEY == "MASUKKAN_API_KEY_TMDB_KAMU_DISINI":
-        return "", "", ""
-
-    clean_title = re.sub(r"(?i)(Season \d+|Episode \d+)", "", title).strip()
-    search_type = "tv" if is_tv else "movie"
-    base_search_url = (
-        f"https://api.themoviedb.org/3/search/{search_type}"
-        f"?api_key={TMDB_API_KEY}&query={requests.utils.quote(clean_title)}"
-    )
-
-    url_with_year = base_search_url
-    if year:
-        year_param = "first_air_date_year" if is_tv else "primary_release_year"
-        url_with_year += f"&{year_param}={year}"
-
-    def extract_info(result_item):
-        poster_path = result_item.get("poster_path")
-        poster_url = (
-            f"https://image.tmdb.org/t/p/w500{poster_path}" if poster_path else ""
-        )
-
-        backdrop_path = result_item.get("backdrop_path")
-        backdrop_url = (
-            f"https://image.tmdb.org/t/p/w780{backdrop_path}"
-            if backdrop_path
-            else ""
-        )
-
-        vote_avg = result_item.get("vote_average")
-        rating_str = ""
-        try:
-            if vote_avg is not None and float(vote_avg) > 0:
-                rating_str = f"{float(vote_avg):.1f}"
-        except Exception:
-            pass
-        return poster_url, backdrop_url, rating_str
-
-    sess = get_http_session()
-    try:
-        res = sess.get(url_with_year, timeout=5)
-        if res.status_code == 200:
-            data = res.json()
-            if data.get("results"):
-                return extract_info(data["results"][0])
-
-        if year:
-            res_no_year = sess.get(base_search_url, timeout=5)
-            if res_no_year.status_code == 200:
-                data_no = res_no_year.json()
-                if data_no.get("results"):
-                    return extract_info(data_no["results"][0])
-
-    except Exception:
-        pass
-
-    return "", "", ""
-
-
-def _extract_servers_from_page(
-    html_text: str, page_referer: str = "https://new2.pusatfilm21info.com/"
-) -> list[dict]:
-    decoded = _decode_script_payload(html_text)
-    raw_candidates = []
-
-    for src_text in (html_text, decoded):
-        iframe_srcs = re.findall(
-            r'<iframe[^>]+(?:src|data-src|data-lazy-src)=[\'"](https?://[^\'"]+)[\'"]',
-            src_text,
-            flags=re.IGNORECASE,
-        )
-        raw_candidates.extend(iframe_srcs)
-
-    embed_matches = re.findall(
-        rf'https?://[^\s\'"<>\\]*(?:{PLAYER_DOMAINS_PATTERN})[^\s\'"<>\\]*',
-        decoded,
-        flags=re.IGNORECASE,
-    )
-    raw_candidates.extend(embed_matches)
-
-    servers = []
-    seen_urls = set()
-
-    for cand in raw_candidates:
-        clean_url = _normalize_player_url(cand)
-        if not clean_url.startswith("http") or _is_ad_url(clean_url):
-            continue
-        if clean_url in seen_urls:
-            continue
-        seen_urls.add(clean_url)
-
-        low_url = clean_url.lower()
-        if "kotakajaib" in low_url:
-            servers.append({"name": "KotakAjaib", "url": clean_url})
-            resolved = resolve_kotakajaib(clean_url, referer=page_referer)
-            for srv in resolved:
-                if srv["url"] not in seen_urls:
-                    seen_urls.add(srv["url"])
-                    servers.append(srv)
-        elif "superplayer" in low_url or "hydrax" in low_url:
-            servers.append({"name": "Hydrax (SuperPlayer)", "url": clean_url})
-        elif "streamtape" in low_url or "streamta.pe" in low_url:
-            servers.append({"name": "Streamtape", "url": clean_url})
-        elif "vikingfile" in low_url:
-            servers.append({"name": "VikingFile", "url": clean_url})
-        elif "gdplayer" in low_url or "gdriveplayer" in low_url:
-            servers.append({"name": "GDPlayer", "url": clean_url})
-        else:
-            servers.append({"name": f"Server {len(servers) + 1}", "url": clean_url})
-
-    return _sort_servers_by_priority(servers)
-
-
-def process_single_movie(movie_url):
-    if not movie_url or not str(movie_url).startswith("http"):
+    if not t and "football league indonesia" not in g:
         return None
-    sess = get_http_session()
-    try:
-        parsed_init = urlparse(movie_url)
-        ref_init = f"{parsed_init.scheme}://{parsed_init.netloc}/"
 
-        res = sess.get(
-            movie_url,
-            headers={"Referer": ref_init},
-            timeout=12,
-            allow_redirects=True,
+    if any(pat in combined for pat in BLOCKED_URL_PATTERNS):
+        return None
+
+    if "ugtv" in combined or "gunadarma" in combined:
+        return None
+
+    # Cek BRI Super League (hindari false positive Super League negara lain di Itz Play)
+    foreign_league_markers = (
+        "malaysia", "china", "chinese", "india", "indian", "swiss",
+        "turkey", "turkish", "greece", "greek", "africa", "european",
+        "rugby", "women", "wsl",
+    )
+    if (
+        re.search(r"\bbri\s*super\s*league\b|\bbri\s*liga\s*1\b", combined)
+        or "football league indonesia" in g
+        or (
+            re.search(r"\bsuper\s*league\b", combined)
+            and not any(fm in combined for fm in foreign_league_markers)
         )
-        if res.status_code != 200:
+    ):
+        return "BRI SUPER LEAGUE"
+
+    # Abaikan channel berawalan negara asing
+    if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
+        return None
+
+    # beIN Sports (EXTRA dicek duluan sebelum 1/2/3)
+    if re.search(r"\bbein\s*sports?\s*e?xtra\b", t):
+        return "BEIN SPORTS EXTRA"
+    if not FOREIGN_BEIN_MARKERS_RE.search(t):
+        if re.search(r"\bbein\s*sports?\s*1\b(?!\d)", t):
+            return "BEIN SPORTS 1"
+        if re.search(r"\bbein\s*sports?\s*2\b(?!\d)", t):
+            return "BEIN SPORTS 2"
+        if re.search(r"\bbein\s*sports?\s*3\b(?!\d)", t):
+            return "BEIN SPORTS 3"
+
+    india_news_markers = [
+        "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
+        "india", "tamil", "kannada", "malayalam", "inews telugu", "i news telugu",
+    ]
+    if re.search(r"\bi[\s\-_]?news\+?\b", combined):
+        if any(m in combined for m in india_news_markers):
             return None
+        return "INEWS"
 
-        res.encoding = "utf-8"
-        final_movie_url = res.url or movie_url
-        parsed_final = urlparse(final_movie_url)
-        site_origin = f"{parsed_final.scheme}://{parsed_final.netloc}/"
+    foreign_gtv_markers = [
+        "korea", "korean", "worship", "church", "christian", "cgtn",
+        "tvn", "arirang", "kbs", "mbc", "sbs", "taiwan", "vietnam",
+    ]
+    if re.search(r"\b(gtv\+?|global\s*tv)\b", combined):
+        if any(m in combined for m in foreign_gtv_markers):
+            return None
+        return "GTV"
 
-        decoded_text = _decode_script_payload(res.text)
-        content_type = (
-            "series"
-            if "/tv/" in final_movie_url or "/episode/" in final_movie_url
-            else "movie"
-        )
+    if "tvri" in combined:
+        if "world" in combined:
+            return "TVRI WORLD"
+        if any(k in combined for k in ["sport", "sports", "sporthd"]):
+            return "TVRI SPORTS"
+        return "TVRI NASIONAL"
 
-        title_match = re.search(
-            r'<meta property="og:title" content="([^"]+)"', res.text
-        )
-        if title_match:
-            raw_title = title_match.group(1)
-        else:
-            h1_match = re.search(r"<h1[^>]*>(.+?)</h1>", decoded_text, re.DOTALL)
-            raw_title = (
-                re.sub(r"<[^>]+>", "", h1_match.group(1)).strip() if h1_match else ""
-            )
+    if re.search(r"\bsctv\+?\b|surya\s+citra\s+televisi", combined):
+        return "SCTV"
+    if re.search(r"\bindosiar\+?\b", combined):
+        return "INDOSIAR"
 
-        if not raw_title:
-            slug_part = urlparse(final_movie_url).path.rstrip("/").split("/")[-1]
-            slug_part = re.sub(r"-\d{4}$", "", slug_part)
-            raw_title = slug_part.replace("-", " ").title() or "Unknown Title"
+    if re.search(r"\bcnbc\s*indonesia\b", t):
+        return "CNBC INDONESIA"
+    if re.search(r"\brtv\b|rajawali\s*(?:tv|televisi)", t):
+        if not any(m in combined for m in FOREIGN_RTV_MARKERS):
+            return "RTV"
+    if re.search(r"\b(mdtv|md\s*tv)\b", t):
+        return "MDTV"
+    if re.search(r"\bmagna(?:\s*(?:channel|tv))?\b", t):
+        return "MAGNA"
+    if re.search(r"\b(beritasatu|berita\s*satu)\b", t):
+        return "BERITASATU"
+    if re.search(r"\bdaai(?:\s*tv|\s*plus)?\b", t):
+        return "DAAI TV"
+    if re.search(r"\b(nusantara\s*tv|nusantaratv)\b", t):
+        return "NUSANTARA TV"
+    if re.search(r"\bindonesiana(?:\s*tv)?\b", t):
+        return "INDONESIANA TV"
 
-        year_match = re.search(r"\((\d{4})\)", raw_title)
-        year = year_match.group(1) if year_match else ""
-        if not year:
-            slug_year = re.search(
-                r"-(\d{4})(?:/|$)", urlparse(final_movie_url).path
-            )
-            if slug_year:
-                year = slug_year.group(1)
+    if re.search(r"\bsoccer\b", combined):
+        return "SOCCER"
 
-        title = re.sub(
-            r"(?i)(Nonton\s*Film|Nonton|Sub\s*Indo|Streaming|/.*PUSATFILM21|\(\d{4}\))",
-            "",
-            raw_title,
-        ).strip()
-        title = html.unescape(title)
+    for label, _, keywords in TARGET_CHANNELS:
+        if label in CUSTOM_MATCHED_LABELS:
+            continue
+        if any(kw in t for kw in keywords):
+            return label
 
-        poster_match = re.search(
-            r'<meta property="og:image" content="([^"]+)"', res.text
-        )
-        original_poster = poster_match.group(1) if poster_match else ""
-
-        if not original_poster:
-            tmdb_img_m = re.search(
-                r'"posterUrl"\s*:\s*"(https://image\.tmdb\.org/[^"]+)"',
-                decoded_text,
-            )
-            if tmdb_img_m:
-                original_poster = tmdb_img_m.group(1)
-
-        tmdb_poster, tmdb_backdrop, tmdb_rating = fetch_tmdb_details(
-            title, year, content_type == "series"
-        )
-        final_poster = tmdb_poster if tmdb_poster else original_poster
-        final_backdrop = tmdb_backdrop if tmdb_backdrop else final_poster
-
-        rating = tmdb_rating if tmdb_rating else "0.0"
-        if rating == "0.0":
-            imdb_match = re.search(
-                r"(?:imdb|IMDb)[^\d]{0,15}(\d+\.\d+)", decoded_text
-            )
-            if imdb_match and imdb_match.group(1) != "1.5":
-                rating = imdb_match.group(1)
-
-        genre_slugs = re.findall(
-            r'href=[\'"](?:https?://[^\'"]+)?/genre/([a-zA-Z0-9-]+)/?[\'"]',
-            decoded_text,
-        )
-        genres = (
-            [g.replace("-", " ").title() for g in set(genre_slugs)]
-            if genre_slugs
-            else ["Movie"]
-        )
-
-        syn_match = re.search(
-            r'<meta (?:property="og:description"|name="description")'
-            r' content="([^"]+)"',
-            res.text,
-            re.IGNORECASE,
-        )
-        raw_synopsis = syn_match.group(1) if syn_match else ""
-        synopsis = re.sub(
-            r"(?i)Nonton\s+.*?(?:PUSATFILM21|subtitle Indonesia).*?(?:\.|$)",
-            "",
-            raw_synopsis,
-        ).strip()
-        synopsis = html.unescape(synopsis)
-
-        country, cast, duration, director = "", "", "", ""
-        seo_match = re.search(
-            r"(Film\s+[^<]+?dari\s+[^<]+?disutradarai[^<]+)",
-            decoded_text,
-            re.IGNORECASE,
-        )
-        if seo_match:
-            seo_text = seo_match.group(1)
-            c_match = re.search(r"dari\s+([A-Z][a-zA-Z\s]+?)\s+ini", seo_text)
-            if c_match:
-                country = c_match.group(1).strip()
-            dir_match = re.search(
-                r"disutradarai\s+(.+?)\s+dan\s+dibintangi", seo_text
-            )
-            if dir_match:
-                director = dir_match.group(1).strip()
-            cast_match = re.search(r"dibintangi\s+(.+?)\.", seo_text)
-            if cast_match:
-                cast = cast_match.group(1).strip()
-
-        dur_match = re.search(
-            r"Durasi\s+(\d+\s*jam\s*\d*\s*menit|\d+\s*menit)",
-            decoded_text,
-            re.IGNORECASE,
-        )
-        if not dur_match:
-            dur_match = re.search(r">\s*(\d+j\s*\d+m|\d+m)\s*<", decoded_text)
-        if dur_match:
-            duration = dur_match.group(1).strip()
-
-        servers = _extract_servers_from_page(res.text, page_referer=site_origin)
-        embed_url = servers[0]["url"] if servers else ""
-
-        if servers or embed_url:
-            status_poster = "TMDb" if tmdb_poster else "Web/Thumbnail"
-            top_srv = servers[0]["name"] if servers else "-"
-            print(
-                f"[OK] Tersimpan: {title} | Utama: {top_srv} | Total Server:"
-                f" {len(servers)} | Poster: {status_poster}"
-            )
-            return {
-                "title": title,
-                "type": content_type,
-                "year": year,
-                "rating": rating,
-                "duration": duration,
-                "country": country,
-                "director": director,
-                "cast": cast,
-                "synopsis": synopsis,
-                "genres": genres,
-                "poster": final_poster,
-                "backdrop": final_backdrop,
-                "url": final_movie_url,
-                "embed_url": embed_url,
-                "servers": servers,
-                "tmdb_checked": True,
-            }
-    except Exception:
-        pass
     return None
 
 
-def build_pagination_url(base, page):
-    if page == 1:
-        return base
-    if "?" in base:
-        path, query = base.split("?", 1)
-        return f"{path.rstrip('/')}/page/{page}/?{query}"
-    return f"{base.rstrip('/')}/page/{page}/"
+def is_regional_tvri(raw_title: str, url: str) -> bool:
+    combined = f"{raw_title} {url}".lower()
+    regional_markers = [
+        "sumbar", "aceh", "bali", "babel", "jateng", "jatim", "jabar",
+        "kaltim", "kalsel", "kalbar", "kalteng", "kaltara", "sulsel",
+        "sulut", "sultra", "sulteng", "gorontalo", "maluku", "papua",
+        "ntb", "ntt", "bengkulu", "jambi", "lampung", "riau", "kepri",
+        "banten", "yogyakarta", "jogja", "kalimantan", "sulawesi", "sumatera",
+    ]
+    return any(m in combined for m in regional_markers)
 
 
-def _extract_movie_links_from_listing(
-    html_text: str, page_url: str
-) -> list[str]:
-    decoded = _decode_script_payload(html_text)
-    parsed_page = urlparse(page_url)
-    base_origin = f"{parsed_page.scheme}://{parsed_page.netloc}"
+def parse_m3u(text: str, source_name: str):
+    candidates = []
+    title = ""
+    ua = ""
+    ref = ""
+    origin = ""
+    logo = ""
+    group = ""
+    has_drm = False
+    license_key = ""
+    seen_url_for_entry = False
 
-    found_links = []
-    for src_text in (html_text, decoded):
-        abs_links = re.findall(
-            r'https?://[^\s\'"<>\\]+pusatfilm21[^\s\'"<>\\]*/(?:movie|tv|episode)/[^\s\'"<>\\]+',
-            src_text,
-            flags=re.IGNORECASE,
-        )
-        found_links.extend(abs_links)
+    def reset_state():
+        nonlocal title, ua, ref, origin, logo, group, has_drm, license_key, seen_url_for_entry
+        title = ""
+        ua = ""
+        ref = ""
+        origin = ""
+        logo = ""
+        group = ""
+        has_drm = False
+        license_key = ""
+        seen_url_for_entry = False
 
-        rel_links = re.findall(
-            r"/(?:movie|tv|episode)/[a-zA-Z0-9._-]+/?",
-            src_text,
-        )
-        for rel in rel_links:
-            found_links.append(urljoin(base_origin + "/", rel.lstrip("/")))
+    cleaned_text = re.sub(
+        r"(?<!^)(?<!\n)(#EXTINF:|#EXTVLCOPT:|#KODIPROP:|#EXTHTTP:)",
+        r"\n\1",
+        text.lstrip("\ufeff"),
+    )
 
-    cleaned = []
-    seen_keys = set()
-    for link in found_links:
-        clean = str(link or "").strip().rstrip("\\\"',;]}")
-        if not clean.startswith("http") or "/page/" in clean or _is_ad_url(clean):
+    for line in cleaned_text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#EXTM3U"):
             continue
-        key = _canonical_movie_key(clean)
-        if key and key not in seen_keys:
-            seen_keys.add(key)
-            cleaned.append(clean)
-    return cleaned
 
-
-def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
-    """
-    Memulihkan link kotakajaib.me sebagai server UTAMA pada film-film lama
-    yang belum memilikinya di pelem.json.
-    """
-    pending_items = []
-    for item in movies_data:
-        if not item.get("url") or item.get("kotak_no_embed"):
+        if re.match(r"^#+\s*(https?|rtmp)://", s, flags=re.IGNORECASE):
             continue
-        has_kotak = "kotakajaib.me" in str(item.get("embed_url", "")).lower() or any(
-            "kotakajaib.me" in str(s.get("url", "")).lower()
-            for s in item.get("servers", [])
-        )
-        if not has_kotak:
-            pending_items.append(item)
 
-    targets = pending_items[:MAX_RESTORE_KOTAK_PER_RUN]
-    if not targets:
-        return 0
+        if re.match(r"^\$?EXTVLCOPT:", s, flags=re.IGNORECASE):
+            s = "#" + s.lstrip("$")
+        elif re.match(r"^#?KODIPROP+:", s, flags=re.IGNORECASE):
+            s = re.sub(r"^#?KODIPROP+:", "#KODIPROP:", s, flags=re.IGNORECASE)
 
-    print(
-        f"[*] Memulihkan server KotakAjaib sebagai UTAMA untuk {len(targets)}/{len(pending_items)} film..."
-    )
+        if s.startswith("#EXTINF:"):
+            if title != "" or seen_url_for_entry:
+                ua = ""
+                ref = ""
+                origin = ""
+                has_drm = False
+                license_key = ""
+                seen_url_for_entry = False
 
-    def restore_one(item):
-        sess = get_http_session()
-        m_url = item.get("url", "")
-        try:
-            parsed = urlparse(m_url)
-            ref = f"{parsed.scheme}://{parsed.netloc}/"
-            res = sess.get(
-                m_url, headers={"Referer": ref}, timeout=12, allow_redirects=True
-            )
-            if res.status_code != 200:
-                return False
-            res.encoding = "utf-8"
-            decoded = _decode_script_payload(res.text)
-            m_kotak = re.search(
-                r'https?://[^\s\'"<>\\]*kotakajaib\.me/embed/[^\s\'"<>\\]+',
-                decoded,
-                flags=re.IGNORECASE,
-            )
-            if m_kotak:
-                kotak_url = _normalize_player_url(m_kotak.group(0))
-                existing_servers = [
-                    s
-                    for s in item.get("servers", [])
-                    if "kotakajaib.me" not in str(s.get("url", "")).lower()
-                ]
-                new_servers = [{"name": "KotakAjaib", "url": kotak_url}] + existing_servers
-                item["servers"] = _sort_servers_by_priority(new_servers)
-                item["embed_url"] = item["servers"][0]["url"]
-                item.pop("kotak_checked", None)
-                return True
-            else:
-                item["kotak_no_embed"] = True
-        except Exception:
-            pass
-        return False
+            # Terima #EXTINF:-1 maupun #EXTINF:0 (dipakai BEIN SPORTS 1/2/3 di nontontv)
+            if "billed-msg=" in s or not re.match(r"^#EXTINF:(?:-1|0)\b", s):
+                reset_state()
+                continue
 
-    with ThreadPoolExecutor(max_workers=10) as executor:
-        results = list(executor.map(restore_one, targets))
+            title, attr_ref, attr_ua, attr_logo, group = parse_extinf_attrs(s)
+            if attr_ua:
+                ua = attr_ua
+            if attr_ref:
+                ref = attr_ref
+            logo = attr_logo
 
-    restored = sum(1 for r in results if r)
-    print(
-        f"[✓] Berhasil memulihkan KotakAjaib (UTAMA) pada {restored}/{len(targets)} film!"
-    )
-    return restored
+        elif s.startswith("#EXTVLCOPT:"):
+            if seen_url_for_entry:
+                reset_state()
+            opt = s.split(":", 1)[1].strip()
+            opt_l = opt.lower()
+            if opt_l.startswith("http-user-agent="):
+                ua = opt.split("=", 1)[1].strip().strip('"')
+            elif opt_l.startswith(("http-referrer=", "http-referer=", "http-referrar=")):
+                ref = opt.split("=", 1)[1].strip().strip('"')
+            elif opt_l.startswith("http-origin="):
+                origin = opt.split("=", 1)[1].strip().strip('"')
 
-
-def scrape_pusatfilm():
-    start_ts = time.time()
-    movies_data = []
-    if os.path.exists(OUTPUT_FILE):
-        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+        elif s.startswith("#EXTHTTP:"):
+            if seen_url_for_entry:
+                reset_state()
+            raw_json = s.split(":", 1)[1].strip()
             try:
-                movies_data = json.load(f)
+                hdr_obj = json.loads(raw_json)
+                if isinstance(hdr_obj, dict):
+                    for k, v in hdr_obj.items():
+                        kl = str(k).lower()
+                        val = str(v).strip()
+                        if not val:
+                            continue
+                        if kl == "user-agent":
+                            ua = val
+                        elif kl in ("referer", "referrer"):
+                            ref = val
+                        elif kl == "origin":
+                            origin = val
             except Exception:
-                movies_data = []
+                pass
 
-    if not movies_data and os.path.exists("movies.json"):
-        with open("movies.json", "r", encoding="utf-8") as f:
-            try:
-                movies_data = json.load(f)
-            except Exception:
-                movies_data = []
+        elif s.startswith("#KODIPROP:"):
+            if seen_url_for_entry:
+                reset_state()
+            kodi_val = s.split(":", 1)[1].strip()
+            if kodi_val.lower().startswith("inputstream.adaptive.license_key="):
+                license_key = kodi_val.split("=", 1)[1].strip()
+                has_drm = True
+            elif "license_type" in kodi_val.lower() or "drm" in kodi_val.lower():
+                has_drm = True
 
-    movies_data = [m for m in movies_data if m.get("url")]
+        elif s.startswith(("#", "/", "-", "=", "•", "_")):
+            if not s.startswith("#EXT"):
+                reset_state()
 
-    before_dedup = len(movies_data)
-    movies_data = _deduplicate_movies(movies_data)
-    if len(movies_data) < before_dedup:
-        print(
-            f"[✓] Membersihkan {before_dedup - len(movies_data)} entri duplikat"
-            f" lama (sisa {len(movies_data)} film unik)."
-        )
+        elif re.match(r"^(https?|httpp|httpss)://", s, flags=re.IGNORECASE):
+            if not title:
+                continue
 
-    # === PROSES & SUNTIKKAN MANUAL DARI manual_movies.json ===
-    manual_category_by_key = {}
-    if os.path.exists("manual_movies.json"):
-        try:
-            with open("manual_movies.json", "r", encoding="utf-8") as mf:
-                manual_movies = json.load(mf)
-                manual_url_by_key = {}
-                for mm in manual_movies:
-                    m_url = (mm.get("url") or mm.get("stream_url") or "").strip()
-                    if m_url.startswith("http") and not _is_ad_url(m_url):
-                        m_key = _canonical_movie_key(m_url)
-                        if m_key and m_key not in manual_category_by_key:
-                            manual_category_by_key[m_key] = mm.get(
-                                "category", "Film India Jadul"
-                            )
-                            manual_url_by_key[m_key] = m_url
+            clean_url, pipe_ua, pipe_ref, pipe_origin = split_url_and_pipe_headers(s)
+            seen_url_for_entry = True
 
-                existing_keys = {_canonical_movie_key(m.get("url")) for m in movies_data}
-                urls_to_scrape = [
-                    manual_url_by_key[k]
-                    for k in manual_category_by_key
-                    if k not in existing_keys
-                ]
+            if is_private_or_invalid_url(clean_url):
+                continue
 
-                if urls_to_scrape:
-                    print(
-                        "[*] Mengambil poster TMDb & link player untuk"
-                        f" {len(urls_to_scrape)} film dari manual_movies.json..."
-                    )
-                    with ThreadPoolExecutor(max_workers=6) as executor:
-                        manual_results = list(
-                            executor.map(process_single_movie, urls_to_scrape)
-                        )
+            entry_has_drm = has_drm
+            entry_license_key = license_key
+            if entry_license_key and any(
+                bp in entry_license_key.lower() for bp in BLOCKED_LICENSE_PATTERNS
+            ):
+                if ".mpd" in clean_url.lower():
+                    continue
+                if "live.cnnindonesia.com/" in clean_url.lower():
+                    entry_has_drm = False
+                    entry_license_key = ""
+            elif (
+                entry_has_drm
+                and "live.cnnindonesia.com/" in clean_url.lower()
+                and ".m3u8" in clean_url.lower()
+            ):
+                entry_has_drm = False
+                entry_license_key = ""
 
-                    injected_count = 0
-                    for item in manual_results:
-                        if item:
-                            m_key = _canonical_movie_key(item["url"])
-                            if m_key in existing_keys:
-                                continue
-                            cat = manual_category_by_key.get(m_key, "Film India Jadul")
-                            if cat not in item["genres"]:
-                                item["genres"].insert(0, cat)
-                            movies_data.append(item)
-                            existing_keys.add(m_key)
-                            injected_count += 1
-                    print(
-                        f"[✓] Berhasil menyuntikkan {injected_count} film lengkap dengan"
-                        " poster & server dari manual_movies.json!"
-                    )
+            final_ua = pipe_ua or ua or DEFAULT_UA
+            final_ref = pipe_ref or ref
+            final_origin = pipe_origin or origin
 
-                for m in movies_data:
-                    m_key = _canonical_movie_key(m.get("url"))
-                    if m_key in manual_category_by_key:
-                        cat = manual_category_by_key[m_key]
-                        if "genres" not in m or not isinstance(m["genres"], list):
-                            m["genres"] = [cat]
-                        elif cat not in m["genres"]:
-                            m["genres"].insert(0, cat)
-        except Exception as e:
-            print(f"[!] Gagal memproses manual_movies.json: {e}")
-
-    # === BERSIHKAN IKLAN & PASTIKAN KOTAKAJAIB DI URUTAN UTAMA ===
-    cleaned_count = 0
-    for item in movies_data:
-        if "servers" in item and isinstance(item["servers"], list):
-            orig_len = len(item["servers"])
-            cleaned_servers = []
-            for s in item["servers"]:
-                s_url = s.get("url", "")
-                if not _is_ad_url(s_url):
-                    s["url"] = _normalize_player_url(s_url)
-                    if "kotakajaib.me" in s["url"].lower():
-                        s["name"] = "KotakAjaib"
-                    cleaned_servers.append(s)
-            cleaned_servers = _sort_servers_by_priority(cleaned_servers)
-            item["servers"] = cleaned_servers
-            if len(item["servers"]) < orig_len:
-                cleaned_count += 1
-            if item["servers"]:
-                item["embed_url"] = item["servers"][0]["url"]
-            else:
-                item["embed_url"] = _normalize_player_url(item.get("embed_url", ""))
-
-    if cleaned_count > 0:
-        print(f"[✓] Berhasil menyapu server iklan dari {cleaned_count} film lama!")
-
-    # === PULIHKAN KOTAKAJAIB SEBAGAI UTAMA UNTUK FILM LAMA ===
-    _restore_kotakajaib_utama(movies_data)
-
-    # === REFRESH TMDB HANYA UNTUK ITEM YANG BELUM PERNAH DICEK ===
-    for item in movies_data:
-        current_poster = item.get("poster", "")
-        if (
-            not current_poster
-            or "pusatfilm21" in current_poster
-            or "image.tmdb.org" not in current_poster
-        ):
-            item["poster"] = ""
-
-    items_need_tmdb = [
-        item
-        for item in movies_data
-        if item.get("title")
-        and not item.get("tmdb_checked")
-        and (
-            not item.get("poster")
-            or item.get("rating") in ("", "0.0", "1.5", None)
-            or not item.get("backdrop")
-            or "image.tmdb.org" not in item.get("backdrop", "")
-        )
-    ][:MAX_RETRY_TMDB_PER_RUN]
-
-    if items_need_tmdb:
-        print(
-            f"[*] Memperbarui metadata TMDb untuk {len(items_need_tmdb)} film lama..."
-        )
-
-        def refresh_tmdb_item(item):
-            poster, backdrop, rating = fetch_tmdb_details(
-                item.get("title", ""),
-                item.get("year", ""),
-                item.get("type") == "series",
-            )
-            item["tmdb_checked"] = True
-            if rating:
-                item["rating"] = rating
-            elif item.get("rating") == "1.5":
-                item["rating"] = "0.0"
-            if poster and not item.get("poster"):
-                item["poster"] = poster
-            if backdrop:
-                item["backdrop"] = backdrop
-            elif not item.get("backdrop"):
-                item["backdrop"] = item.get("poster", "")
-
-        with ThreadPoolExecutor(max_workers=8) as executor:
-            list(executor.map(refresh_tmdb_item, items_need_tmdb))
-
-    processed_keys = {
-        _canonical_movie_key(item.get("url"))
-        for item in movies_data
-        if item.get("url")
-    }
-    latest_keys_ordered = []
-
-    print(
-        f"\n[+] Memulai Scraping Cepat Multi-Kategori (Maks {END_PAGE}"
-        " Halaman, Auto-Skip jika tidak ada film baru)..."
-    )
-
-    sess = get_http_session()
-
-    for base_url in BASE_URLS:
-        is_latest_source = "sort=latest" in base_url
-        seen_in_category = set()
-        consecutive_empty_pages = 0
-        print("\n==================================================")
-        print(f"[>] MEMASUKI KATEGORI: {base_url}")
-        print("==================================================")
-
-        for page in range(START_PAGE, END_PAGE + 1):
-            url = build_pagination_url(base_url, page)
-            print(f"[->] Memindai Halaman {page}: {url}")
-
-            try:
-                parsed_req = urlparse(url)
-                ref_hdr = f"{parsed_req.scheme}://{parsed_req.netloc}/"
-                res = sess.get(
-                    url,
-                    headers={"Referer": ref_hdr},
-                    timeout=12,
-                    allow_redirects=True,
+            label = match_channel(title, clean_url, group)
+            if label:
+                candidates.append(
+                    {
+                        "label": label,
+                        "raw_title": title or label,
+                        "source": source_name,
+                        "url": clean_url,
+                        "referer": final_ref,
+                        "origin": final_origin,
+                        "user_agent": final_ua,
+                        "logo": logo,
+                        "has_drm": entry_has_drm,
+                        "license_key": entry_license_key,
+                    }
                 )
 
-                if res.status_code == 404:
-                    print(f"[!] Halaman {page} (404). Lanjut kategori berikutnya.")
-                    break
+    return candidates
 
-                if res.status_code != 200:
-                    print(f"[!] Status {res.status_code}. Lanjut...")
-                    continue
 
-                res.encoding = "utf-8"
-                effective_url = res.url or url
+def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> bool:
+    combined = " ".join(names).lower()
+    if not combined.strip():
+        return False
 
-                valid_links = _extract_movie_links_from_listing(res.text, effective_url)
+    if slug == "tvri_world":
+        return "tvri" in combined and "world" in combined
+    if slug == "tvri_sports":
+        return "tvri" in combined and ("sport" in combined or "sports" in combined)
+    if slug == "tvri_nasional":
+        return (
+            "tvri" in combined
+            and "sport" not in combined
+            and "sports" not in combined
+            and "world" not in combined
+        )
+    if slug == "cnn_indonesia":
+        return "cnn indonesia" in combined or combined.strip() == "cnn"
+    if slug == "cnbc_indonesia":
+        return "cnbc indonesia" in combined
+    if slug == "inews":
+        return any(k in combined for k in ["inews", "i news", "i-news", "inews+"])
+    if slug == "rtv":
+        return bool(re.search(r"\brtv\b|rajawali\s*(?:tv|televisi)", combined))
+    if slug == "mdtv":
+        return bool(re.search(r"\b(mdtv|md\s*tv)\b", combined))
+    if slug == "magna":
+        return bool(re.search(r"\bmagna(?:\s*(?:channel|tv))?\b", combined))
+    if slug == "beritasatu":
+        return "beritasatu" in combined or "berita satu" in combined
+    if slug == "daai_tv":
+        return bool(re.search(r"\bdaai(?:\s*tv|\s*plus)?\b", combined))
+    if slug == "nusantara_tv":
+        return "nusantara tv" in combined or "nusantaratv" in combined
+    if slug == "indonesiana_tv":
+        return "indonesiana" in combined
+    if slug == "bein_sports_extra":
+        return bool(re.search(r"\bbein\s*sports?\s*e?xtra\b", combined))
+    if slug in ("bein_sports_1", "bein_sports_2", "bein_sports_3"):
+        num = slug.rsplit("_", 1)[1]
+        if FOREIGN_BEIN_MARKERS_RE.search(combined):
+            return False
+        return bool(re.search(rf"\bbein\s*sports?\s*{num}\b(?!\d)", combined))
+    if slug == "soccer":
+        return bool(re.search(r"\bsoccer\b", combined))
+    if slug == "bri_super_league":
+        return any(k in combined for k in ["bri super league", "super league", "liga 1"])
 
-                new_links_in_cat = [
-                    l
-                    for l in valid_links
-                    if _canonical_movie_key(l) not in seen_in_category
+    return any(kw in combined for kw in keywords)
+
+
+def fetch_iptv_org_logos() -> dict:
+    logo_map: dict[str, str] = {}
+    try:
+        ch_resp = requests.get(
+            IPTV_ORG_CHANNELS_URL, headers={"User-Agent": DEFAULT_UA}, timeout=12
+        )
+        lg_resp = requests.get(
+            IPTV_ORG_LOGOS_URL, headers={"User-Agent": DEFAULT_UA}, timeout=12
+        )
+        if ch_resp.status_code != 200 or lg_resp.status_code != 200:
+            return logo_map
+
+        channels_data = ch_resp.json()
+        logos_data = lg_resp.json()
+
+        id_channel_names: dict[str, list[str]] = {}
+        fallback_channel_names: dict[str, list[str]] = {}
+
+        for ch in channels_data:
+            cid = ch.get("id", "")
+            if not cid:
+                continue
+            names = [ch.get("name", "")] + (ch.get("alt_names") or [])
+            clean_names = [n.strip().lower() for n in names if isinstance(n, str) and n.strip()]
+            if not clean_names:
+                continue
+
+            if (ch.get("country") or "").upper() == "ID":
+                id_channel_names[cid] = clean_names
+            else:
+                fallback_channel_names[cid] = clean_names
+
+        logos_by_cid: dict[str, list[dict]] = {}
+        for lg in logos_data:
+            cid = lg.get("channel", "")
+            url = (lg.get("url") or "").strip()
+            if cid and url:
+                logos_by_cid.setdefault(cid, []).append(lg)
+
+        for _, slug, keywords in TARGET_CHANNELS:
+            matched_cids = [
+                cid for cid, names in id_channel_names.items()
+                if _channel_matches_slug(slug, keywords, names)
+            ]
+            if not matched_cids:
+                matched_cids = [
+                    cid for cid, names in fallback_channel_names.items()
+                    if _channel_matches_slug(slug, keywords, names)
                 ]
-                if page > 1 and not new_links_in_cat:
-                    print(f"[*] Halaman {page} duplikat/habis. Lanjut kategori lain.")
-                    break
-                seen_in_category.update(_canonical_movie_key(l) for l in valid_links)
 
-                if is_latest_source and page <= 2:
-                    for l in valid_links:
-                        l_key = _canonical_movie_key(l)
-                        if (
-                            l_key
-                            and l_key not in manual_category_by_key
-                            and l_key not in latest_keys_ordered
-                        ):
-                            latest_keys_ordered.append(l_key)
+            candidates: list[tuple[int, str]] = []
+            for cid in matched_cids:
+                for lg in logos_by_cid.get(cid, []):
+                    fmt = (lg.get("format") or "").lower()
+                    url = (lg.get("url") or "").strip()
+                    if not url or fmt == "svg" or url.lower().endswith(".svg"):
+                        continue
 
-                target_urls = [
-                    l
-                    for l in valid_links
-                    if _canonical_movie_key(l) not in processed_keys
-                ]
+                    tags = " ".join([str(lg.get("tags") or ""), url]).lower()
+                    score = 0
+                    if "white" in tags or "light" in tags or "bright" in tags:
+                        score -= 4
+                    if "horizontal" in tags or "landscape" in tags:
+                        score -= 1
+                    if (lg.get("width") or 0) >= 200:
+                        score -= 1
+                    candidates.append((score, url))
 
-                if not target_urls:
-                    consecutive_empty_pages += 1
-                    print(f"[*] Halaman {page} sudah ada semua di database.")
-                    if not (is_latest_source and page < 2) and consecutive_empty_pages >= 1:
-                        print("[*] Tidak ada judul baru lagi di kategori ini. Skip sisa halaman.")
-                        break
-                else:
-                    consecutive_empty_pages = 0
-                    print(f"[*] Memproses {len(target_urls)} film baru...")
+            if candidates:
+                candidates.sort(key=lambda x: x[0])
+                logo_map[slug] = candidates[0][1]
 
-                    with ThreadPoolExecutor(max_workers=6) as executor:
-                        results = list(executor.map(process_single_movie, target_urls))
+    except Exception as e:
+        print(f"[logo_api] Gagal ambil logo otomatis: {e}")
 
-                    added = 0
-                    for item in results:
-                        if item:
-                            item_key = _canonical_movie_key(item["url"])
-                            if item_key in processed_keys:
-                                continue
-                            if item_key in manual_category_by_key:
-                                cat = manual_category_by_key[item_key]
-                                if cat not in item["genres"]:
-                                    item["genres"].insert(0, cat)
-                            elif is_latest_source and page <= 2:
-                                if "Film Terbaru" not in item["genres"]:
-                                    item["genres"].insert(0, "Film Terbaru")
+    return logo_map
 
-                            movies_data.insert(0, item)
-                            processed_keys.add(item_key)
-                            added += 1
 
-                    print(f"[+] Halaman {page} selesai (+{added} film baru).")
+def is_likely_playable_response(url: str, status: int, content_type: str, sample_text: str) -> bool:
+    if status != 200:
+        return False
+    ct = (content_type or "").lower()
+    u = (url or "").lower()
+    txt = (sample_text or "").lstrip().lower()
 
-            except Exception as e:
-                print(f"[-] Error halaman {page}: {e}")
+    if not txt:
+        return False
 
-            time.sleep(random.uniform(0.6, 1.2))
+    # Deteksi MPD XML lebih dulu karena beberapa proxy (mis. nextgenz.my.id) memakai Content-Type: text/html
+    if "<mpd" in txt or "dash+xml" in ct:
+        return True
 
-    # =========================================================================
-    # PENGURUTAN TAMPILAN KATEGORI BANGKETV
-    # =========================================================================
-    movies_data = _deduplicate_movies(movies_data)
-    latest_key_set = set(latest_keys_ordered)
-    movie_by_key = {
-        _canonical_movie_key(m.get("url")): m for m in movies_data if m.get("url")
-    }
+    if "text/html" in ct or txt.startswith("<!doctype html") or txt.startswith("<html"):
+        return False
 
-    film_terbaru = []
-    seen_terbaru = set()
+    is_playlist = ("mpegurl" in ct) or ("m3u8" in ct) or (".m3u8" in u)
+    if is_playlist:
+        return (
+            "#extm3u" in txt
+            or "#ext-x-stream-inf" in txt
+            or "#ext-x-targetduration" in txt
+            or "#EXTINF" in sample_text
+            or "http" in txt
+        )
 
-    for k in latest_keys_ordered:
-        if k in movie_by_key and k not in manual_category_by_key:
-            m = movie_by_key[k]
-            genres = m.get("genres", [])
-            if "Film Terbaru" in genres:
-                genres.remove("Film Terbaru")
-            genres.insert(0, "Film Terbaru")
-            m["genres"] = genres
-            film_terbaru.append(m)
-            seen_terbaru.add(k)
-
-    film_reguler = []
-    film_india_jadul = []
-
-    for m in movies_data:
-        k = _canonical_movie_key(m.get("url"))
-        if k in seen_terbaru:
-            continue
-
-        genres = m.get("genres", [])
-        if "Film India Jadul" in genres or k in manual_category_by_key:
-            if "Film India Jadul" in genres:
-                genres.remove("Film India Jadul")
-            genres.insert(0, "Film India Jadul")
-            m["genres"] = genres
-            film_india_jadul.append(m)
-        else:
-            if "Film Terbaru" in genres and k not in latest_key_set:
-                genres.remove("Film Terbaru")
-                if not genres:
-                    genres = ["Movie"]
-                m["genres"] = genres
-            film_reguler.append(m)
-
-    movies_data = film_terbaru + film_reguler + film_india_jadul
-
-    playable_movies = [
-        m for m in movies_data if str(m.get("embed_url", "")).startswith("http")
-    ]
-    unplayable_movies = [
-        m
-        for m in movies_data
-        if not str(m.get("embed_url", "")).startswith("http")
-    ]
-    movies_data = playable_movies + unplayable_movies
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(movies_data, f, ensure_ascii=False, separators=(",", ":"))
-
-    elapsed = time.time() - start_ts
-    print(
-        f"\n[v] MISI SELESAI dalam {elapsed:.1f} detik! Total: {len(movies_data)} film "
-        f"(Siap Putar: {len(playable_movies)} | Kosong: {len(unplayable_movies)} | "
-        f"Film Terbaru: {len(film_terbaru)} | Reguler: {len(film_reguler)} | "
-        f"Film India Jadul: {len(film_india_jadul)})"
+    valid_stream_ct = (
+        "mp2t",
+        "video/",
+        "audio/",
+        "application/octet-stream",
+        "dash+xml",
     )
+    if any(k in ct for k in valid_stream_ct):
+        return True
+
+    if ".mpd" in u or ".ts" in u or ".flv" in u or ".mp4" in u:
+        return True
+
+    return "#extm3u" in txt or "#ext-x-stream-inf" in txt
+
+
+def _derive_origin(referer: str) -> str:
+    if not referer:
+        return ""
+    try:
+        parts = urlsplit(referer)
+        if parts.scheme and parts.netloc:
+            return f"{parts.scheme}://{parts.netloc}"
+    except Exception:
+        pass
+    return referer.rstrip("/")
+
+
+def check_url(item: dict):
+    headers = {"User-Agent": item["user_agent"]}
+    if item["referer"]:
+        headers["Referer"] = item["referer"]
+        headers["Origin"] = item.get("origin") or _derive_origin(item["referer"])
+    elif item.get("origin"):
+        headers["Origin"] = item["origin"]
+
+    try:
+        with requests.get(
+            item["url"], headers=headers, stream=True, timeout=CHECK_TIMEOUT
+        ) as r:
+            status = r.status_code
+            ct = r.headers.get("Content-Type", "-")
+            sample = ""
+            try:
+                chunk = next(r.iter_content(chunk_size=1024), b"")
+                sample = chunk.decode("utf-8", errors="ignore")
+            except Exception:
+                sample = ""
+            playable = is_likely_playable_response(item["url"], status, ct, sample)
+            return status, ct, playable
+    except Exception:
+        return 0, "ERR", False
+
+
+def check_urls_parallel(items: list[dict]) -> dict[tuple[str, str, str, str], tuple[int, str, bool]]:
+    unique_items: dict[tuple[str, str, str, str], dict] = {}
+    for item in items:
+        key = (
+            item["url"],
+            item.get("referer", ""),
+            item.get("user_agent", ""),
+            item.get("origin", ""),
+        )
+        if key not in unique_items:
+            unique_items[key] = item
+
+    results: dict[tuple[str, str, str, str], tuple[int, str, bool]] = {}
+    if not unique_items:
+        return results
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        future_to_key = {
+            executor.submit(check_url, item): key
+            for key, item in unique_items.items()
+        }
+        for future in as_completed(future_to_key):
+            key = future_to_key[future]
+            try:
+                results[key] = future.result()
+            except Exception:
+                results[key] = (0, "ERR", False)
+
+    return results
+
+
+def _priority_rank(slug: str, url: str) -> int:
+    """Urutan 0, 1, 2... untuk server pilihan APK; 999 untuk server aktif tambahan lainnya."""
+    patterns = PREFERRED_SERVER_PATTERNS.get(slug)
+    if not patterns:
+        return 999
+    u_low = url.lower()
+    for idx, pat in enumerate(patterns):
+        if pat.lower() in u_low:
+            return idx
+    return 999
+
+
+def _drm_rank(server: dict) -> int:
+    """0 = non-DRM, 1 = ClearKey (kid:key), 2 = Widevine / license URL."""
+    if not server.get("drm"):
+        return 0
+    lic = (server.get("license_key") or "").strip().lower()
+    if ":" in lic and not lic.startswith("http"):
+        return 1
+    return 2
+
+
+def _is_geo_blocked_allowed(url: str) -> bool:
+    u_low = url.lower()
+    return any(pat.lower() in u_low for pat in GEO_BLOCKED_ALLOW_PATTERNS)
+
+
+def main():
+    active_sources = list(SOURCES) + [
+        (name.strip(), url.strip())
+        for name, url in EXTRA_M3U_SOURCES
+        if name and url and url.strip()
+    ]
+
+    all_items = []
+    for src_name, src_url in active_sources:
+        try:
+            resp = requests.get(src_url, headers={"User-Agent": DEFAULT_UA}, timeout=12)
+            print(f"[{src_name}] HTTP {resp.status_code}")
+            if resp.status_code == 200:
+                found = parse_m3u(resp.text, src_name)
+                print(f"  -> Kandidat cocok: {len(found)}")
+                all_items.extend(found)
+        except Exception as e:
+            print(f"[{src_name}] Gagal ambil: {e}")
+
+    per_channel_raw: dict[str, list[dict]] = {}
+    items_to_check: list[dict] = []
+
+    for label, slug, _ in TARGET_CHANNELS:
+        raw_list = [x for x in all_items if x["label"] == label]
+
+        if label == "TVRI NASIONAL":
+            non_reg = [x for x in raw_list if not is_regional_tvri(x["raw_title"], x["url"])]
+            reg = [x for x in raw_list if is_regional_tvri(x["raw_title"], x["url"])]
+            raw_list = non_reg if non_reg else reg
+
+        for extra in EXTRA_BACKUP_SERVERS.get(slug, []):
+            if extra.get("url"):
+                raw_list.append(
+                    {
+                        "label": label,
+                        "raw_title": extra.get("label") or label,
+                        "source": extra.get("source") or "backup",
+                        "url": extra["url"].strip(),
+                        "referer": (extra.get("referer") or "").strip(),
+                        "origin": (extra.get("origin") or "").strip(),
+                        "user_agent": (extra.get("user_agent") or DEFAULT_UA).strip(),
+                        "logo": "",
+                        "has_drm": bool(extra.get("drm", False)),
+                        "license_key": (extra.get("license_key") or "").strip(),
+                    }
+                )
+
+        per_channel_raw[slug] = raw_list
+        items_to_check.extend(raw_list)
+
+    url_check_map = check_urls_parallel(items_to_check)
+    auto_logos = fetch_iptv_org_logos()
+    total_target = len(TARGET_CHANNELS)
+    print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/{total_target} channel")
+
+    output_channels = []
+    print(f"\n=== Rekap {total_target} Channel TV Nasional & Olahraga ===")
+
+    for label, slug, _ in TARGET_CHANNELS:
+        raw_list = per_channel_raw.get(slug, [])
+        seen_urls = set()
+        active_servers = []
+        forced_servers = []
+        m3u_logo = ""
+
+        for item in raw_list:
+            item_logo = (item.get("logo") or "").strip()
+            if item_logo and (
+                not m3u_logo
+                or (m3u_logo.startswith("http://") and item_logo.startswith("https://"))
+            ):
+                m3u_logo = item_logo
+
+            if item["url"] in seen_urls:
+                continue
+            seen_urls.add(item["url"])
+
+            check_key = (
+                item["url"],
+                item.get("referer", ""),
+                item.get("user_agent", ""),
+                item.get("origin", ""),
+            )
+            status, ct, playable = url_check_map.get(check_key, (0, "ERR", False))
+            server_obj = {
+                "label": f"{item['source']} ({status})",
+                "url": item["url"],
+                "referer": item["referer"],
+                "user_agent": item["user_agent"],
+                "drm": item["has_drm"],
+                "license_key": item.get("license_key", ""),
+                "http_status": status,
+                "content_type": ct,
+            }
+
+            if playable:
+                active_servers.append(server_obj)
+            elif slug in FORCE_INCLUDE_SLUGS or _is_geo_blocked_allowed(item["url"]):
+                forced_servers.append(server_obj)
+
+        # Urutkan: (1) Server pilihan APK paling atas, (2) Non-DRM -> ClearKey -> Widevine
+        servers_final = active_servers + forced_servers
+        servers_final.sort(
+            key=lambda s: (
+                _priority_rank(slug, s["url"]),
+                _drm_rank(s),
+            )
+        )
+
+        for idx, srv in enumerate(servers_final, start=1):
+            srv["label"] = f"Server {idx} · {srv['label']}"
+
+        api_logo = auto_logos.get(slug, "")
+        override_logo = MANUAL_LOGO_OVERRIDES.get(slug, "").strip()
+        final_logo = override_logo or api_logo or m3u_logo
+
+        ch_status = "active" if servers_final else "needs_check"
+        print(
+            f"- {label:<18} | {ch_status:<11} | "
+            f"200: {len(active_servers)} | srv: {len(servers_final)} | "
+            f"logo: {'ya' if final_logo else 'kosong'}"
+        )
+
+        output_channels.append(
+            {
+                "id": slug,
+                "name": label,
+                "logo": final_logo,
+                "status": ch_status,
+                "servers": servers_final,
+            }
+        )
+
+    out_path = os.environ.get("OUTPUT_JSON_PATH", "tv_nasional.json")
+    out_dir = os.path.dirname(out_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(output_channels, f, indent=2, ensure_ascii=False)
+
+    print(f"\nSelesai! File tersimpan ke: {out_path}")
 
 
 if __name__ == "__main__":
-    scrape_pusatfilm()
+    main()
