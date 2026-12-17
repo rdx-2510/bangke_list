@@ -52,10 +52,15 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "nextgenz.my.id/event/pidio/play.mpd?id=204",
         "astatv.karaa.web.id/api/s/",
     ],
+    "rcti": [
+        "poclive.rctiplus.id/",
+    ],
     "mnctv": [
+        "poclive.rctiplus.id/",
         "linier-mnctv.rctiplus.id/",
     ],
     "gtv": [
+        "poclive.rctiplus.id/",
         "linier-gtv.rctiplus.id/",
     ],
     "indosiar": [
@@ -72,6 +77,7 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "013tv.com:8080/F33848/cbd9779b/298550",
     ],
     "inews": [
+        "poclive.rctiplus.id/",
         "linier-inews.rctiplus.id/",
         "dsgtq5sngxkde.cloudfront.net/inews/",
     ],
@@ -132,12 +138,13 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     ],
 }
 
-# Pola URL yang terverifikasi hidup di IP Indonesia (Termux) tetapi kena geo-block di runner GitHub Actions.
+# Pola URL yang diizinkan ikut masuk meski pemeriksaan dari runner gagal (mis. token hdnts / geo-block)
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "live.cnnindonesia.com/transtv/",
     "live.cnnindonesia.com/trans7/",
     "video.detik.com/livecnn/",
     "video.detik.com/livecnbc/",
+    "poclive.rctiplus.id/",
 )
 
 # Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH / MPD_DRM_NO_KEY)
@@ -257,8 +264,8 @@ CUSTOM_MATCHED_LABELS = {
 }
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
-    # "tvone": "https://...",
-    # "inews": "https://...",
+    # Isi URL logo berwarna/gelap jika logo bawaan terlihat putih di kartu putih
+    # "indonesiana_tv": "https://...",
 }
 
 DEFAULT_UA = (
