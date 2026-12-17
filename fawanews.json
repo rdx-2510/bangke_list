@@ -1,14 +1,60 @@
 {
     "name": "Sports Data",
-    "last_update_time": "04:00:58 PM 17-12-2026",
-    "total_matches": 8,
-    "live_match": 8,
+    "last_update_time": "05:00:59 PM 17-12-2026",
+    "total_matches": 5,
+    "live_match": 5,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Excelsior 31 vs NEC Nijmegen",
+            "timestamp": 1797526858,
+            "eventInfo": {
+                "teamA": "Excelsior 31",
+                "teamB": "NEC Nijmegen",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "17/12/2026 05:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/LLLLA.m3u8",
+                    "referer": "http://www.fawanews.sc/Excelsior%2031%20vs%20NEC%20Nijmegen.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Kongsvinger vs HamKam",
+            "timestamp": 1797526858,
+            "eventInfo": {
+                "teamA": "Kongsvinger",
+                "teamB": "HamKam",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "17/12/2026 05:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/LLLL.m3u8",
+                    "referer": "http://www.fawanews.sc/Kongsvinger%20vs%20HamKam.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Al Hilal vs Abha",
-            "timestamp": 1797523255,
+            "timestamp": 1797526858,
             "eventInfo": {
                 "teamA": "Al Hilal",
                 "teamB": "Abha",
@@ -16,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "17/12/2026 04:00:55 PM"
+                "startTime": "17/12/2026 05:00:58 PM"
             },
             "streams": [
                 {
@@ -30,8 +76,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al-Shamal vs Shabab Al Ahli",
+            "timestamp": 1797526859,
+            "eventInfo": {
+                "teamA": "Al-Shamal",
+                "teamB": "Shabab Al Ahli",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "17/12/2026 05:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/bddd.m3u8",
+                    "referer": "http://www.fawanews.sc/Al-Shamal%20vs%20Shabab%20Al%20Ahli.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Al Riyadh vs Al Ittihad",
-            "timestamp": 1797523256,
+            "timestamp": 1797526859,
             "eventInfo": {
                 "teamA": "Al Riyadh",
                 "teamB": "Al Ittihad",
@@ -39,151 +108,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "17/12/2026 04:00:56 PM"
+                "startTime": "17/12/2026 05:00:59 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.59/hls/VEEEQQQQAA.m3u8",
                     "referer": "http://www.fawanews.sc/Al%20Riyadh%20vs%20Al%20Ittihad.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Qarabag vs Kapaz",
-            "timestamp": 1797523256,
-            "eventInfo": {
-                "teamA": "Qarabag",
-                "teamB": "Kapaz",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "17/12/2026 04:00:56 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/VEEEQQQQA.m3u8",
-                    "referer": "http://www.fawanews.sc/Qarabag%20vs%20Kapaz.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Mardin 1969 vs Sariyer",
-            "timestamp": 1797523256,
-            "eventInfo": {
-                "teamA": "Mardin 1969",
-                "teamB": "Sariyer",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "17/12/2026 04:00:56 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/brrra.m3u8",
-                    "referer": "http://www.fawanews.sc/Mardin%201969%20vs%20Sariyer.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Bengaluru FC vs East Bengal",
-            "timestamp": 1797523257,
-            "eventInfo": {
-                "teamA": "Bengaluru FC",
-                "teamB": "East Bengal",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "17/12/2026 04:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/VEEEQQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Bengaluru%20FC%20vs%20East%20Bengal.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Cong An Ha Noi vs Hai Phong",
-            "timestamp": 1797523257,
-            "eventInfo": {
-                "teamA": "Cong An Ha Noi",
-                "teamB": "Hai Phong",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "17/12/2026 04:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/VEEEQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Cong%20An%20Ha%20Noi%20vs%20Hai%20Phong.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Svay Rieng vs Lion City",
-            "timestamp": 1797523257,
-            "eventInfo": {
-                "teamA": "Svay Rieng",
-                "teamB": "Lion City",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "17/12/2026 04:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/VEEEQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Svay%20Rieng%20vs%20Lion%20City.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Kasem Bundit vs Police Tero",
-            "timestamp": 1797523258,
-            "eventInfo": {
-                "teamA": "Kasem Bundit",
-                "teamB": "Police Tero",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "17/12/2026 04:00:58 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/GVVVQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Kasem%20Bundit%20vs%20Police%20Tero.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
