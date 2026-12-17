@@ -1,14 +1,106 @@
 {
     "name": "Sports Data",
-    "last_update_time": "05:31:24 PM 17-12-2026",
-    "total_matches": 5,
-    "live_match": 5,
+    "last_update_time": "06:01:14 PM 17-12-2026",
+    "total_matches": 8,
+    "live_match": 8,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Wisla Plock vs Lech Poznan",
+            "timestamp": 1797530471,
+            "eventInfo": {
+                "teamA": "Wisla Plock",
+                "teamB": "Lech Poznan",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "17/12/2026 06:01:11 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/S444QQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Wisla%20Plock%20vs%20Lech%20Poznan.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Leiria vs FC Porto",
+            "timestamp": 1797530472,
+            "eventInfo": {
+                "teamA": "Leiria",
+                "teamB": "FC Porto",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "17/12/2026 06:01:12 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/EEEEAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Leiria%20vs%20FC%20Porto.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Cadiz CF vs Gijon",
+            "timestamp": 1797530472,
+            "eventInfo": {
+                "teamA": "Cadiz CF",
+                "teamB": "Gijon",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "17/12/2026 06:01:12 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/EEEEA.m3u8",
+                    "referer": "http://www.fawanews.sc/Cadiz%20CF%20vs%20Gijon.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Andorra vs Tenerife",
+            "timestamp": 1797530472,
+            "eventInfo": {
+                "teamA": "Andorra",
+                "teamB": "Tenerife",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "17/12/2026 06:01:12 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/EEEE.m3u8",
+                    "referer": "http://www.fawanews.sc/Andorra%20vs%20Tenerife.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Excelsior 31 vs NEC Nijmegen",
-            "timestamp": 1797528683,
+            "timestamp": 1797530473,
             "eventInfo": {
                 "teamA": "Excelsior 31",
                 "teamB": "NEC Nijmegen",
@@ -16,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "17/12/2026 05:31:23 PM"
+                "startTime": "17/12/2026 06:01:13 PM"
             },
             "streams": [
                 {
@@ -31,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kongsvinger vs HamKam",
-            "timestamp": 1797528684,
+            "timestamp": 1797530473,
             "eventInfo": {
                 "teamA": "Kongsvinger",
                 "teamB": "HamKam",
@@ -39,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "17/12/2026 05:31:24 PM"
+                "startTime": "17/12/2026 06:01:13 PM"
             },
             "streams": [
                 {
@@ -54,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Hilal vs Abha",
-            "timestamp": 1797528684,
+            "timestamp": 1797530473,
             "eventInfo": {
                 "teamA": "Al Hilal",
                 "teamB": "Abha",
@@ -62,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "17/12/2026 05:31:24 PM"
+                "startTime": "17/12/2026 06:01:13 PM"
             },
             "streams": [
                 {
@@ -77,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al-Shamal vs Shabab Al Ahli",
-            "timestamp": 1797528684,
+            "timestamp": 1797530474,
             "eventInfo": {
                 "teamA": "Al-Shamal",
                 "teamB": "Shabab Al Ahli",
@@ -85,36 +177,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "17/12/2026 05:31:24 PM"
+                "startTime": "17/12/2026 06:01:14 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.59/hls/bddd.m3u8",
                     "referer": "http://www.fawanews.sc/Al-Shamal%20vs%20Shabab%20Al%20Ahli.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Riyadh vs Al Ittihad",
-            "timestamp": 1797528684,
-            "eventInfo": {
-                "teamA": "Al Riyadh",
-                "teamB": "Al Ittihad",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "17/12/2026 05:31:24 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/VEEEQQQQAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Riyadh%20vs%20Al%20Ittihad.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
