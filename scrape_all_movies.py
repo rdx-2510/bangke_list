@@ -18,7 +18,7 @@ OUTPUT_FILE = "pelem.json"
 BASE_URLS = [
     "https://new2.pusatfilm21info.com/movie?sort=latest",
     "https://new2.pusatfilm21info.com/movie?sort=latest&country=indonesia",
-"https://new2.pusatfilm21info.com/country/indonesia"
+    "https://new2.pusatfilm21info.com/country/indonesia",
     "https://new2.pusatfilm21info.com/movie?sort=latest&genre=horror&country=indonesia",
     "https://new2.pusatfilm21info.com/movie",
     "https://new2.pusatfilm21info.com/series",
@@ -74,23 +74,23 @@ PLAYER_DOMAINS_PATTERN = (
 )
 
 PROVIDER_PRIORITY = [
+    "streamtape-1080",
     "streamtape-720",
     "streamtape-480",
-    "streamtape-1080",
     "hydrax",
-    "vikingfile-720",
     "vikingfile-1080",
+    "vikingfile-720",
     "vikingfile-480",
     "gdriveplayer",
 ]
 
 PROVIDER_LABELS = {
+    "streamtape-1080": "Streamtape 1080p",
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
-    "streamtape-1080": "Streamtape 1080p",
     "hydrax": "Hydrax (SuperPlayer)",
-    "vikingfile-720": "VikingFile 720p",
     "vikingfile-1080": "VikingFile 1080p",
+    "vikingfile-720": "VikingFile 720p",
     "vikingfile-480": "VikingFile 480p",
     "gdriveplayer": "GDPlayer",
 }
@@ -143,31 +143,46 @@ def _normalize_player_url(raw_url: str) -> str:
 
 def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
     """
-    Selalu menjadikan KotakAjaib (kotakajaib.me) sebagai UTAMA (urutan ke-1)
-    untuk semua film agar langsung jalan tanpa delay/stalling Streamtape di awal.
+    Menjadikan Streamtape sebagai UTAMA (urutan ke-1), lalu kotakajaib.me sebagai
+    fallback berikutnya (urutan ke-2), diikuti server cadangan lainnya.
     """
     def rank_fn(srv):
-        name = str(srv.get("name", "")).strip()
+        name = str(srv.get("name", "")).strip().lower()
         url = str(srv.get("url", "")).lower()
-        if "kotakajaib" in url or name == "KotakAjaib":
-            return 0
-        if "streamta.pe" in url or "streamtape" in url:
+        if "streamta.pe" in url or "streamtape" in url or "strtape" in url or "streamtape" in name:
+            if "1080" in name:
+                return 0
             if "720" in name:
                 return 1
             if "480" in name:
                 return 2
-            if "1080" in name:
-                return 4
             return 3
-        if "superplayer" in url or "hydrax" in url:
+        if "kotakajaib.me" in url or "kotakajaib" in url or name == "kotakajaib":
             return 10
+        if "superplayer" in url or "hydrax" in url:
+            return 20
         if "vikingfile" in url:
-            return 15
+            return 25
         if "gdriveplayer" in url or "gdplayer" in url:
             return 99
         return 50
 
     return sorted(servers, key=rank_fn)
+
+
+def _pick_primary_embed_url(servers: list[dict], fallback_embed: str = "") -> str:
+    """Memilih embed_url utama: Streamtape dulu, lalu kotakajaib.me, lalu server pertama yang ada."""
+    for srv in servers:
+        u = str(srv.get("url", "")).strip()
+        if u.startswith("http") and ("streamtape" in u.lower() or "streamta.pe" in u.lower()):
+            return u
+    for srv in servers:
+        u = str(srv.get("url", "")).strip()
+        if u.startswith("http") and "kotakajaib.me" in u.lower():
+            return u
+    if servers and str(servers[0].get("url", "")).startswith("http"):
+        return str(servers[0]["url"]).strip()
+    return _normalize_player_url(fallback_embed)
 
 
 def _decode_script_payload(raw_text: str) -> str:
@@ -194,24 +209,25 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
             dedup_map[key] = item
         else:
             existing = dedup_map[key]
-            existing_has_kotak = "kotakajaib.me" in str(
-                existing.get("embed_url", "")
-            ).lower()
-            new_has_kotak = "kotakajaib.me" in str(
-                item.get("embed_url", "")
-            ).lower()
+            existing_has_tape = "streamtape" in str(existing.get("embed_url", "")).lower() or "streamta.pe" in str(existing.get("embed_url", "")).lower()
+            new_has_tape = "streamtape" in str(item.get("embed_url", "")).lower() or "streamta.pe" in str(item.get("embed_url", "")).lower()
+            existing_has_kotak = "kotakajaib.me" in str(existing.get("embed_url", "")).lower()
+            new_has_kotak = "kotakajaib.me" in str(item.get("embed_url", "")).lower()
 
             has_india_jadul = "Film India Jadul" in existing.get(
                 "genres", []
             ) or "Film India Jadul" in item.get("genres", [])
 
             chosen = existing
-            if not existing_has_kotak and new_has_kotak:
+            if not existing_has_tape and new_has_tape:
+                chosen = item
+            elif existing_has_tape == new_has_tape and not existing_has_kotak and new_has_kotak:
                 chosen = item
             elif bool(item.get("embed_url")) and not existing.get("embed_url"):
                 chosen = item
             elif (
-                existing_has_kotak == new_has_kotak
+                existing_has_tape == new_has_tape
+                and existing_has_kotak == new_has_kotak
                 and not existing.get("poster")
                 and item.get("poster")
             ):
@@ -397,7 +413,7 @@ def _extract_servers_from_page(
                     servers.append(srv)
         elif "superplayer" in low_url or "hydrax" in low_url:
             servers.append({"name": "Hydrax (SuperPlayer)", "url": clean_url})
-        elif "streamtape" in low_url or "streamta.pe" in low_url:
+        elif "streamtape" in low_url or "streamta.pe" in low_url or "strtape" in low_url:
             servers.append({"name": "Streamtape", "url": clean_url})
         elif "vikingfile" in low_url:
             servers.append({"name": "VikingFile", "url": clean_url})
@@ -552,7 +568,7 @@ def process_single_movie(movie_url):
             duration = dur_match.group(1).strip()
 
         servers = _extract_servers_from_page(res.text, page_referer=site_origin)
-        embed_url = servers[0]["url"] if servers else ""
+        embed_url = _pick_primary_embed_url(servers)
 
         if servers or embed_url:
             status_poster = "TMDb" if tmdb_poster else "Web/Thumbnail"
@@ -603,7 +619,7 @@ def _extract_movie_links_from_listing(
     found_links = []
     for src_text in (html_text, decoded):
         abs_links = re.findall(
-            r'https?://[^\s\'"<>\\]+pusatfilm21[^\s\'"<>\\]*/(?:movie|tv|episode)/[^\s\'"<>\\]+',
+            r'https?://[^\s\'"<>\\]+/(?:movie|tv|episode)/[^\s\'"<>\\]+',
             src_text,
             flags=re.IGNORECASE,
         )
@@ -629,10 +645,10 @@ def _extract_movie_links_from_listing(
     return cleaned
 
 
-def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
+def _restore_kotakajaib_fallback(movies_data: list[dict]) -> int:
     """
-    Memulihkan link kotakajaib.me sebagai server UTAMA pada film-film lama
-    yang belum memilikinya di pelem.json.
+    Melengkapi link kotakajaib.me sebagai fallback (urutan ke-2 setelah Streamtape)
+    pada film-film lama yang belum memilikinya di pelem.json.
     """
     pending_items = []
     for item in movies_data:
@@ -650,7 +666,7 @@ def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
         return 0
 
     print(
-        f"[*] Memulihkan server KotakAjaib sebagai UTAMA untuk {len(targets)}/{len(pending_items)} film..."
+        f"[*] Melengkapi fallback KotakAjaib untuk {len(targets)}/{len(pending_items)} film..."
     )
 
     def restore_one(item):
@@ -678,9 +694,11 @@ def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
                     for s in item.get("servers", [])
                     if "kotakajaib.me" not in str(s.get("url", "")).lower()
                 ]
-                new_servers = [{"name": "KotakAjaib", "url": kotak_url}] + existing_servers
+                new_servers = existing_servers + [{"name": "KotakAjaib", "url": kotak_url}]
                 item["servers"] = _sort_servers_by_priority(new_servers)
-                item["embed_url"] = item["servers"][0]["url"]
+                item["embed_url"] = _pick_primary_embed_url(
+                    item["servers"], item.get("embed_url", "")
+                )
                 item.pop("kotak_checked", None)
                 return True
             else:
@@ -694,7 +712,7 @@ def _restore_kotakajaib_utama(movies_data: list[dict]) -> int:
 
     restored = sum(1 for r in results if r)
     print(
-        f"[✓] Berhasil memulihkan KotakAjaib (UTAMA) pada {restored}/{len(targets)} film!"
+        f"[✓] Berhasil melengkapi fallback KotakAjaib pada {restored}/{len(targets)} film!"
     )
     return restored
 
@@ -788,7 +806,7 @@ def scrape_pusatfilm():
         except Exception as e:
             print(f"[!] Gagal memproses manual_movies.json: {e}")
 
-    # === BERSIHKAN IKLAN & PASTIKAN KOTAKAJAIB DI URUTAN UTAMA ===
+    # === BERSIHKAN IKLAN & URUTKAN STREAM TAPE DULU BARU KOTAKAJAIB ===
     cleaned_count = 0
     for item in movies_data:
         if "servers" in item and isinstance(item["servers"], list):
@@ -800,21 +818,25 @@ def scrape_pusatfilm():
                     s["url"] = _normalize_player_url(s_url)
                     if "kotakajaib.me" in s["url"].lower():
                         s["name"] = "KotakAjaib"
+                    elif "streamtape" in s["url"].lower() or "streamta.pe" in s["url"].lower():
+                        if not str(s.get("name", "")).strip():
+                            s["name"] = "Streamtape"
                     cleaned_servers.append(s)
             cleaned_servers = _sort_servers_by_priority(cleaned_servers)
             item["servers"] = cleaned_servers
             if len(item["servers"]) < orig_len:
                 cleaned_count += 1
-            if item["servers"]:
-                item["embed_url"] = item["servers"][0]["url"]
-            else:
-                item["embed_url"] = _normalize_player_url(item.get("embed_url", ""))
+            item["embed_url"] = _pick_primary_embed_url(
+                item["servers"], item.get("embed_url", "")
+            )
+        else:
+            item["embed_url"] = _normalize_player_url(item.get("embed_url", ""))
 
     if cleaned_count > 0:
         print(f"[✓] Berhasil menyapu server iklan dari {cleaned_count} film lama!")
 
-    # === PULIHKAN KOTAKAJAIB SEBAGAI UTAMA UNTUK FILM LAMA ===
-    _restore_kotakajaib_utama(movies_data)
+    # === LENGKAPI FALLBACK KOTAKAJAIB UNTUK FILM LAMA ===
+    _restore_kotakajaib_fallback(movies_data)
 
     # === REFRESH TMDB HANYA UNTUK ITEM YANG BELUM PERNAH DICEK ===
     for item in movies_data:
