@@ -127,7 +127,6 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
 }
 
 # Pola URL yang terverifikasi hidup di IP Indonesia (Termux) tetapi kena geo-block di runner GitHub Actions.
-# Jangan masukkan URL yang di Termux sendiri sudah 401/mati (mis. cloudfront antv).
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "live.cnnindonesia.com/transtv/",
     "live.cnnindonesia.com/trans7/",
@@ -135,7 +134,7 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "video.detik.com/livecnbc/",
 )
 
-# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH)
+# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH / MPD_DRM_NO_KEY)
 FORCE_INCLUDE_SLUGS: set[str] = {
     "bri_super_league",
 }
@@ -852,10 +851,9 @@ def check_url(item: dict):
                 else (MAX_M3U8_BYTES if is_m3u8_hint else 2048)
             )
 
-            sample = ""
+            chunks = []
+            total_len = 0
             try:
-                chunks = []
-                total_len = 0
                 for part in r.iter_content(chunk_size=8192):
                     if not part:
                         continue
@@ -869,13 +867,13 @@ def check_url(item: dict):
                             max_bytes = MAX_M3U8_BYTES
                     if total_len >= max_bytes:
                         break
-                sample = b"".join(chunks).decode("utf-8", errors="ignore")
             except Exception:
-                sample = ""
+                pass
+            sample = b"".join(chunks).decode("utf-8", errors="ignore")
 
             playable = is_likely_playable_response(item["url"], status, ct, sample)
 
-            # Validasi kecocokan KID ClearKey terhadap default_KID di manifest MPD
+            # Validasi manifest MPD: cek KID ClearKey & buang MPD terenkripsi tanpa kunci DRM
             if playable and (is_mpd_hint or "<mpd" in sample.lower()):
                 ck_pairs = _split_clearkey_pairs(item.get("license_key", ""))
                 if ck_pairs:
@@ -883,6 +881,15 @@ def check_url(item: dict):
                     mpd_kids = _extract_mpd_kids(sample)
                     if mpd_kids and json_kids.isdisjoint(mpd_kids):
                         return status, "KID_MISMATCH", False
+                elif not item.get("has_drm") and not (item.get("license_key") or "").strip():
+                    low_mpd = sample.lower()
+                    if (
+                        "edef8ba9-79d6-4ace-a3c8-27dcd51d21ed" in low_mpd
+                        or "e2719d58-a985-b3c9-781a-b030af78d30e" in low_mpd
+                        or "default_kid" in low_mpd
+                        or 'value="cenc"' in low_mpd
+                    ):
+                        return status, "MPD_DRM_NO_KEY", False
 
             return status, ct, playable
     except Exception:
@@ -1009,7 +1016,7 @@ def main():
     print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/{total_target} channel")
 
     output_channels = []
-    kid_mismatch_logs = []
+    skip_logs = []
     print(f"\n=== Rekap {total_target} Channel TV Nasional & Olahraga ===")
 
     for label, slug, _ in TARGET_CHANNELS:
@@ -1017,7 +1024,7 @@ def main():
         seen_entries = set()
         active_servers = []
         forced_servers = []
-        kid_bad = 0
+        skipped_bad = 0
         m3u_logo = ""
 
         for item in raw_list:
@@ -1034,9 +1041,9 @@ def main():
             seen_entries.add(dedupe_key)
 
             status, ct, playable = url_check_map.get(_item_check_key(item), (0, "ERR", False))
-            if ct == "KID_MISMATCH":
-                kid_bad += 1
-                kid_mismatch_logs.append(f"[{slug}] {item['source']} -> {item['url']}")
+            if ct in ("KID_MISMATCH", "MPD_DRM_NO_KEY"):
+                skipped_bad += 1
+                skip_logs.append(f"[{ct}] [{slug}] {item['source']} -> {item['url']}")
                 continue
 
             server_obj = {
@@ -1073,11 +1080,11 @@ def main():
         final_logo = override_logo or api_logo or m3u_logo
 
         ch_status = "active" if servers_final else "needs_check"
-        kid_note = f" | kid_bad: {kid_bad}" if kid_bad else ""
+        skip_note = f" | skip_bad: {skipped_bad}" if skipped_bad else ""
         print(
             f"- {label:<18} | {ch_status:<11} | "
             f"200: {len(active_servers)} | srv: {len(servers_final)} | "
-            f"logo: {'ya' if final_logo else 'kosong'}{kid_note}"
+            f"logo: {'ya' if final_logo else 'kosong'}{skip_note}"
         )
 
         output_channels.append(
@@ -1090,9 +1097,9 @@ def main():
             }
         )
 
-    if kid_mismatch_logs:
-        print("\n=== Dilewati karena KID_MISMATCH (kunci kadaluarsa di sumber) ===")
-        for line in kid_mismatch_logs:
+    if skip_logs:
+        print("\n=== Dilewati otomatis (KID_MISMATCH / MPD_DRM_NO_KEY) ===")
+        for line in skip_logs:
             print(f"  [!] {line}")
 
     out_path = os.environ.get("OUTPUT_JSON_PATH", "tv_nasional.json")
