@@ -169,16 +169,6 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/5/4028c6856c3db2cc016cd6e647532391/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -196,7 +186,27 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
+        "label": "Server 1 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1797490725~hmac=f65e1abe533153f60a1cdc363b52382a81803af6aa12983258194eeb6da04721",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "android-R+",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e825832393/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -206,7 +216,7 @@
         "content_type": "application/octet-stream"
       },
       {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 4 · itz_play (200)",
         "url": "http://tvratu.my.id/nissa/index.mpd?id=665&type=dash",
         "referer": "",
         "user_agent": "VidioPlayer/6.41.11",
@@ -224,7 +234,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
+        "label": "Server 1 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1797490725~hmac=8fccdb624a6b7b236b545188d607a4d0a5e857cec7777221eb8c60ed4a71e941",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6ebd82f2396/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -234,7 +254,7 @@
         "content_type": "application/octet-stream"
       },
       {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 3 · itz_play (200)",
         "url": "http://tvratu.my.id/nissa/index.mpd?id=870&type=dash",
         "referer": "",
         "user_agent": "VidioPlayer/6.41.11",
@@ -252,7 +272,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
+        "label": "Server 1 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1797490726~hmac=29611720d8c3946e72b75b8a347a8517471b8bf6bdd55f872082a80cff4fbd63",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/b8b9b1d5f80f45649b4a3619291551ab/index.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -262,7 +292,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c6856c3db2cc016cd6e8eda22394/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -354,6 +384,16 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
+      },
+      {
+        "label": "Server 5 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=6441&type=dash",
+        "referer": "",
+        "user_agent": "VidioPlayer/6.41.11",
+        "drm": true,
+        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=6441&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
       }
     ]
   },
@@ -475,8 +515,19 @@
     "id": "inews",
     "name": "INEWS",
     "logo": "https://i.imgur.com/M2R3lfg.png",
-    "status": "needs_check",
-    "servers": []
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1797490726~hmac=bf62b88a244b65ece983b100c1ec007b625c5dd5d62538fbfd650afb8b402207",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
   },
   {
     "id": "soccer",
@@ -692,14 +743,14 @@
         "content_type": "text/html"
       },
       {
-        "label": "Server 21 · itz_play (404)",
+        "label": "Server 21 · itz_play (525)",
         "url": "https://tvratu.my.id/vid/index.mpd?id=19543&type=dash",
         "referer": "https://www.vidio.com/",
         "user_agent": "Dalvik/2.1.0 (Linux; U; Android 7.0; B860H V5.0 Build/SC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 TV Safari/537.36",
         "drm": true,
         "license_key": "https://vidkon.biz.id/post.php?id=22261&type=drm&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6IjIyMjYxIiwiZXhwIjoxNzkyMzEyNzc2fQ.a65RnrkPuqADxdNXNh4r_uusQxjAGquRAKDpUwdoS7c",
-        "http_status": 404,
-        "content_type": "text/html"
+        "http_status": 525,
+        "content_type": "text/html; charset=UTF-8"
       },
       {
         "label": "Server 22 · itz_play (404)",
