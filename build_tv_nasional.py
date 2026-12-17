@@ -25,6 +25,7 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
 
 # Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
+    # "antv": [],
     # "rcti": [],
     # "bri_super_league": [],
 }
@@ -45,8 +46,8 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "dsgtq5sngxkde.cloudfront.net/tvone/",
     ],
     "antv": [
-        "nextgenz.my.id/event/pidio/play.mpd?id=782",
         "dsgtq5sngxkde.cloudfront.net/antv/",
+        "nextgenz.my.id/event/pidio/play.mpd?id=782",
     ],
     "sctv": [
         "nextgenz.my.id/event/pidio/play.mpd?id=204",
@@ -125,15 +126,16 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     ],
 }
 
-# Pola URL yang tetap diloloskan meski IP runner GitHub Actions kena geo-block (status 0)
+# Pola URL yang terverifikasi hidup di IP Indonesia (Termux) tetapi kena geo-block di runner GitHub Actions.
+# Jangan masukkan URL yang di Termux sendiri sudah 401/mati (mis. cloudfront antv).
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "live.cnnindonesia.com/transtv/",
     "live.cnnindonesia.com/trans7/",
-    # Buka komentar baris bawah jika SCTV/Indosiar dari nontontv kena geo-block di runner GitHub Actions:
-    # "astatv.karaa.web.id/api/s/",
+    "video.detik.com/livecnn/",
+    "video.detik.com/livecnbc/",
 )
 
-# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal/tidak playable
+# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH)
 FORCE_INCLUDE_SLUGS: set[str] = {
     "bri_super_league",
 }
@@ -155,6 +157,12 @@ BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
     "bandeltv.xyz",
 )
 
+# Pola domain HLS non-DRM yang kadang salah diberi tag #KODIPROP di playlist publik
+FALSE_DRM_M3U8_DOMAINS: tuple[str, ...] = (
+    "live.cnnindonesia.com/",
+    "video.detik.com/",
+)
+
 # Prefix negara asing di Play.m3u8 (format: "Negara ▎Nama Channel") yang bukan TV nasional ID
 FOREIGN_COUNTRY_PREFIX_RE = re.compile(
     r"^(vietnam|india|malaysia|thailand|philippines|singapore|taiwan|china|"
@@ -174,6 +182,11 @@ FOREIGN_RTV_MARKERS = (
 FOREIGN_BEIN_MARKERS_RE = re.compile(
     r"\b(max|mena|news|nba|tennis|espanol|spanish|france|french|arabic|turk|turkey|australia|e?xtra)\b",
     re.IGNORECASE,
+)
+
+CLEARKEY_PAIR_RE = re.compile(r"^[0-9a-f]{32}:[0-9a-f]{32}$", re.IGNORECASE)
+MPD_DEFAULT_KID_RE = re.compile(
+    r'(?:^|[\s:])default_KID\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE
 )
 
 IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
@@ -255,8 +268,10 @@ DEFAULT_UA = (
     "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
 )
 
-CHECK_TIMEOUT = 4.5
+CHECK_TIMEOUT = 6.0
 MAX_WORKERS = 10
+MAX_M3U8_BYTES = 16384
+MAX_MPD_BYTES = 327680  # 320 KB agar manifest besar (mis. beIN ~105 KB) terbaca utuh untuk cek default_KID
 
 
 def extract_attr(line: str, attr_name: str) -> str:
@@ -320,6 +335,31 @@ def is_private_or_invalid_url(url: str) -> bool:
     if any(prefix in u for prefix in ("://192.168.", "://10.", "://127.", "://localhost")):
         return True
     return False
+
+
+def _split_clearkey_pairs(license_key: str) -> list[tuple[str, str]]:
+    raw = (license_key or "").strip()
+    if not raw or raw.lower().startswith(("http://", "https://")):
+        return []
+    pairs: list[tuple[str, str]] = []
+    for chunk in re.split(r"[,;\s]+", raw):
+        token = chunk.strip()
+        if not token or ":" not in token:
+            continue
+        kid_raw, key_raw = token.split(":", 1)
+        kid_hex = kid_raw.replace("-", "").strip().lower()
+        key_hex = key_raw.replace("-", "").strip().lower()
+        if CLEARKEY_PAIR_RE.match(f"{kid_hex}:{key_hex}"):
+            pairs.append((kid_hex, key_hex))
+    return pairs
+
+
+def _extract_mpd_kids(mpd_text: str) -> set[str]:
+    return {
+        m.replace("-", "").strip().lower()
+        for m in MPD_DEFAULT_KID_RE.findall(mpd_text or "")
+        if m.strip()
+    }
 
 
 def match_channel(raw_title: str, url: str, group_title: str = ""):
@@ -561,21 +601,22 @@ def parse_m3u(text: str, source_name: str):
             if is_private_or_invalid_url(clean_url):
                 continue
 
+            low_url = clean_url.lower()
             entry_has_drm = has_drm
             entry_license_key = license_key
+            is_false_drm_m3u8 = ".m3u8" in low_url and any(
+                dom in low_url for dom in FALSE_DRM_M3U8_DOMAINS
+            )
+
             if entry_license_key and any(
                 bp in entry_license_key.lower() for bp in BLOCKED_LICENSE_PATTERNS
             ):
-                if ".mpd" in clean_url.lower():
+                if ".mpd" in low_url:
                     continue
-                if "live.cnnindonesia.com/" in clean_url.lower():
+                if is_false_drm_m3u8:
                     entry_has_drm = False
                     entry_license_key = ""
-            elif (
-                entry_has_drm
-                and "live.cnnindonesia.com/" in clean_url.lower()
-                and ".m3u8" in clean_url.lower()
-            ):
+            elif entry_has_drm and is_false_drm_m3u8:
                 entry_has_drm = False
                 entry_license_key = ""
 
@@ -742,7 +783,7 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     if not txt:
         return False
 
-    # Deteksi MPD XML lebih dulu karena beberapa proxy (mis. nextgenz.my.id) memakai Content-Type: text/html
+    # Deteksi MPD XML lebih dulu karena beberapa proxy (mis. nextgenz.my.id / Transvision) memakai Content-Type lain
     if "<mpd" in txt or "dash+xml" in ct:
         return True
 
@@ -801,31 +842,73 @@ def check_url(item: dict):
         ) as r:
             status = r.status_code
             ct = r.headers.get("Content-Type", "-")
+            u_low = item["url"].lower()
+            ct_low = ct.lower()
+            is_mpd_hint = ".mpd" in u_low or "dash+xml" in ct_low
+            is_m3u8_hint = ".m3u8" in u_low or "mpegurl" in ct_low or "m3u8" in ct_low
+            max_bytes = (
+                MAX_MPD_BYTES
+                if is_mpd_hint
+                else (MAX_M3U8_BYTES if is_m3u8_hint else 2048)
+            )
+
             sample = ""
             try:
-                chunk = next(r.iter_content(chunk_size=1024), b"")
-                sample = chunk.decode("utf-8", errors="ignore")
+                chunks = []
+                total_len = 0
+                for part in r.iter_content(chunk_size=8192):
+                    if not part:
+                        continue
+                    chunks.append(part)
+                    total_len += len(part)
+                    if len(chunks) == 1 and not is_mpd_hint and not is_m3u8_hint:
+                        peek = part.decode("utf-8", errors="ignore").lstrip().lower()
+                        if "<mpd" in peek:
+                            max_bytes = MAX_MPD_BYTES
+                        elif "#extm3u" in peek:
+                            max_bytes = MAX_M3U8_BYTES
+                    if total_len >= max_bytes:
+                        break
+                sample = b"".join(chunks).decode("utf-8", errors="ignore")
             except Exception:
                 sample = ""
+
             playable = is_likely_playable_response(item["url"], status, ct, sample)
+
+            # Validasi kecocokan KID ClearKey terhadap default_KID di manifest MPD
+            if playable and (is_mpd_hint or "<mpd" in sample.lower()):
+                ck_pairs = _split_clearkey_pairs(item.get("license_key", ""))
+                if ck_pairs:
+                    json_kids = {kid for kid, _ in ck_pairs}
+                    mpd_kids = _extract_mpd_kids(sample)
+                    if mpd_kids and json_kids.isdisjoint(mpd_kids):
+                        return status, "KID_MISMATCH", False
+
             return status, ct, playable
     except Exception:
         return 0, "ERR", False
 
 
-def check_urls_parallel(items: list[dict]) -> dict[tuple[str, str, str, str], tuple[int, str, bool]]:
-    unique_items: dict[tuple[str, str, str, str], dict] = {}
+def _item_check_key(item: dict) -> tuple[str, str, str, str, str]:
+    return (
+        item["url"],
+        item.get("referer", ""),
+        item.get("user_agent", ""),
+        item.get("origin", ""),
+        (item.get("license_key") or "").strip().lower(),
+    )
+
+
+def check_urls_parallel(
+    items: list[dict],
+) -> dict[tuple[str, str, str, str, str], tuple[int, str, bool]]:
+    unique_items: dict[tuple[str, str, str, str, str], dict] = {}
     for item in items:
-        key = (
-            item["url"],
-            item.get("referer", ""),
-            item.get("user_agent", ""),
-            item.get("origin", ""),
-        )
+        key = _item_check_key(item)
         if key not in unique_items:
             unique_items[key] = item
 
-    results: dict[tuple[str, str, str, str], tuple[int, str, bool]] = {}
+    results: dict[tuple[str, str, str, str, str], tuple[int, str, bool]] = {}
     if not unique_items:
         return results
 
@@ -860,8 +943,7 @@ def _drm_rank(server: dict) -> int:
     """0 = non-DRM, 1 = ClearKey (kid:key), 2 = Widevine / license URL."""
     if not server.get("drm"):
         return 0
-    lic = (server.get("license_key") or "").strip().lower()
-    if ":" in lic and not lic.startswith("http"):
+    if _split_clearkey_pairs(server.get("license_key", "")):
         return 1
     return 2
 
@@ -927,13 +1009,15 @@ def main():
     print(f"[logo_api] Logo otomatis terpetakan: {len(auto_logos)}/{total_target} channel")
 
     output_channels = []
+    kid_mismatch_logs = []
     print(f"\n=== Rekap {total_target} Channel TV Nasional & Olahraga ===")
 
     for label, slug, _ in TARGET_CHANNELS:
         raw_list = per_channel_raw.get(slug, [])
-        seen_urls = set()
+        seen_entries = set()
         active_servers = []
         forced_servers = []
+        kid_bad = 0
         m3u_logo = ""
 
         for item in raw_list:
@@ -944,17 +1028,17 @@ def main():
             ):
                 m3u_logo = item_logo
 
-            if item["url"] in seen_urls:
+            dedupe_key = (item["url"], (item.get("license_key") or "").strip().lower())
+            if dedupe_key in seen_entries:
                 continue
-            seen_urls.add(item["url"])
+            seen_entries.add(dedupe_key)
 
-            check_key = (
-                item["url"],
-                item.get("referer", ""),
-                item.get("user_agent", ""),
-                item.get("origin", ""),
-            )
-            status, ct, playable = url_check_map.get(check_key, (0, "ERR", False))
+            status, ct, playable = url_check_map.get(_item_check_key(item), (0, "ERR", False))
+            if ct == "KID_MISMATCH":
+                kid_bad += 1
+                kid_mismatch_logs.append(f"[{slug}] {item['source']} -> {item['url']}")
+                continue
+
             server_obj = {
                 "label": f"{item['source']} ({status})",
                 "url": item["url"],
@@ -971,12 +1055,13 @@ def main():
             elif slug in FORCE_INCLUDE_SLUGS or _is_geo_blocked_allowed(item["url"]):
                 forced_servers.append(server_obj)
 
-        # Urutkan: (1) Server pilihan APK paling atas, (2) Non-DRM -> ClearKey -> Widevine
+        # Urutkan: (1) Server pilihan APK paling atas, (2) Non-DRM -> ClearKey -> Widevine, (3) 200 OK dulu
         servers_final = active_servers + forced_servers
         servers_final.sort(
             key=lambda s: (
                 _priority_rank(slug, s["url"]),
                 _drm_rank(s),
+                0 if s["http_status"] == 200 else 1,
             )
         )
 
@@ -988,10 +1073,11 @@ def main():
         final_logo = override_logo or api_logo or m3u_logo
 
         ch_status = "active" if servers_final else "needs_check"
+        kid_note = f" | kid_bad: {kid_bad}" if kid_bad else ""
         print(
             f"- {label:<18} | {ch_status:<11} | "
             f"200: {len(active_servers)} | srv: {len(servers_final)} | "
-            f"logo: {'ya' if final_logo else 'kosong'}"
+            f"logo: {'ya' if final_logo else 'kosong'}{kid_note}"
         )
 
         output_channels.append(
@@ -1003,6 +1089,11 @@ def main():
                 "servers": servers_final,
             }
         )
+
+    if kid_mismatch_logs:
+        print("\n=== Dilewati karena KID_MISMATCH (kunci kadaluarsa di sumber) ===")
+        for line in kid_mismatch_logs:
+            print(f"  [!] {line}")
 
     out_path = os.environ.get("OUTPUT_JSON_PATH", "tv_nasional.json")
     out_dir = os.path.dirname(out_path)
