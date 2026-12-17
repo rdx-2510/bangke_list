@@ -27,7 +27,6 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
     # "antv": [],
     # "rcti": [],
-    # "bri_super_league": [],
 }
 
 # Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
@@ -100,6 +99,10 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "edge.medcom.id/live-edge/",
         "dens.tv/h/h24/",
     ],
+    "metro_tv": [
+        "edge.medcom.id/live-edge/",
+        "dens.tv/",
+    ],
     "beritasatu": [
         "dens.tv/h/h314/",
     ],
@@ -124,6 +127,9 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "bein_sports_extra": [
         "amagi.tv/playlist.m3u8",
     ],
+    "spotv": [
+        "spotv",
+    ],
 }
 
 # Pola URL yang terverifikasi hidup di IP Indonesia (Termux) tetapi kena geo-block di runner GitHub Actions.
@@ -135,9 +141,7 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
 )
 
 # Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH / MPD_DRM_NO_KEY)
-FORCE_INCLUDE_SLUGS: set[str] = {
-    "bri_super_league",
-}
+FORCE_INCLUDE_SLUGS: set[str] = set()
 
 BLOCKED_URL_PATTERNS = [
     "renotv.my.id",
@@ -216,6 +220,7 @@ TARGET_CHANNELS = [
     ("RTV", "rtv", ["rtv", "rajawali televisi"]),
     ("MDTV", "mdtv", ["mdtv", "md tv"]),
     ("MAGNA", "magna", ["magna", "magna channel", "magna tv"]),
+    ("METRO TV", "metro_tv", ["metro tv", "metrotv"]),
     ("BERITASATU", "beritasatu", ["beritasatu", "berita satu"]),
     ("DAAI TV", "daai_tv", ["daai tv", "daai"]),
     ("NUSANTARA TV", "nusantara_tv", ["nusantara tv", "nusantaratv"]),
@@ -224,12 +229,7 @@ TARGET_CHANNELS = [
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
     ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
-    ("SOCCER", "soccer", ["soccer", "soccer hd"]),
-    (
-        "BRI SUPER LEAGUE",
-        "bri_super_league",
-        ["bri super league", "super league", "bri liga 1"],
-    ),
+    ("SPOTV", "spotv", ["spotv", "spo tv"]),
 ]
 
 CUSTOM_MATCHED_LABELS = {
@@ -244,6 +244,7 @@ CUSTOM_MATCHED_LABELS = {
     "RTV",
     "MDTV",
     "MAGNA",
+    "METRO TV",
     "BERITASATU",
     "DAAI TV",
     "NUSANTARA TV",
@@ -252,14 +253,12 @@ CUSTOM_MATCHED_LABELS = {
     "BEIN SPORTS 2",
     "BEIN SPORTS 3",
     "BEIN SPORTS EXTRA",
-    "SOCCER",
-    "BRI SUPER LEAGUE",
+    "SPOTV",
 }
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
     # "tvone": "https://...",
     # "inews": "https://...",
-    "bri_super_league": "https://assets.football-logos.cc/logos/indonesia/512x512/indonesian-super-league.c6f22008.png",
 }
 
 DEFAULT_UA = (
@@ -367,7 +366,7 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     g = group_title.strip().lower()
     combined = f"{t} {u}"
 
-    if not t and "football league indonesia" not in g:
+    if not t and not g:
         return None
 
     if any(pat in combined for pat in BLOCKED_URL_PATTERNS):
@@ -375,22 +374,6 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
 
     if "ugtv" in combined or "gunadarma" in combined:
         return None
-
-    # Cek BRI Super League (hindari false positive Super League negara lain di Itz Play)
-    foreign_league_markers = (
-        "malaysia", "china", "chinese", "india", "indian", "swiss",
-        "turkey", "turkish", "greece", "greek", "africa", "european",
-        "rugby", "women", "wsl",
-    )
-    if (
-        re.search(r"\bbri\s*super\s*league\b|\bbri\s*liga\s*1\b", combined)
-        or "football league indonesia" in g
-        or (
-            re.search(r"\bsuper\s*league\b", combined)
-            and not any(fm in combined for fm in foreign_league_markers)
-        )
-    ):
-        return "BRI SUPER LEAGUE"
 
     # Abaikan channel berawalan negara asing
     if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
@@ -406,6 +389,9 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
             return "BEIN SPORTS 2"
         if re.search(r"\bbein\s*sports?\s*3\b(?!\d)", t):
             return "BEIN SPORTS 3"
+
+    if re.search(r"\bspo[\s\-_]?tv\b", combined):
+        return "SPOTV"
 
     india_news_markers = [
         "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
@@ -446,6 +432,8 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         return "MDTV"
     if re.search(r"\bmagna(?:\s*(?:channel|tv))?\b", t):
         return "MAGNA"
+    if re.search(r"\b(metro\s*tv|metrotv)\b", combined):
+        return "METRO TV"
     if re.search(r"\b(beritasatu|berita\s*satu)\b", t):
         return "BERITASATU"
     if re.search(r"\bdaai(?:\s*tv|\s*plus)?\b", t):
@@ -454,9 +442,6 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         return "NUSANTARA TV"
     if re.search(r"\bindonesiana(?:\s*tv)?\b", t):
         return "INDONESIANA TV"
-
-    if re.search(r"\bsoccer\b", combined):
-        return "SOCCER"
 
     for label, _, keywords in TARGET_CHANNELS:
         if label in CUSTOM_MATCHED_LABELS:
@@ -671,6 +656,8 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return bool(re.search(r"\b(mdtv|md\s*tv)\b", combined))
     if slug == "magna":
         return bool(re.search(r"\bmagna(?:\s*(?:channel|tv))?\b", combined))
+    if slug == "metro_tv":
+        return bool(re.search(r"\b(metro\s*tv|metrotv)\b", combined))
     if slug == "beritasatu":
         return "beritasatu" in combined or "berita satu" in combined
     if slug == "daai_tv":
@@ -686,10 +673,8 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         if FOREIGN_BEIN_MARKERS_RE.search(combined):
             return False
         return bool(re.search(rf"\bbein\s*sports?\s*{num}\b(?!\d)", combined))
-    if slug == "soccer":
-        return bool(re.search(r"\bsoccer\b", combined))
-    if slug == "bri_super_league":
-        return any(k in combined for k in ["bri super league", "super league", "liga 1"])
+    if slug == "spotv":
+        return bool(re.search(r"\bspo[\s\-_]?tv\b", combined))
 
     return any(kw in combined for kw in keywords)
 
