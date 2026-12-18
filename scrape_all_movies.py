@@ -17,18 +17,32 @@ BACKUP_FILE = "pelem.json.bak"
 SITE_HOME = "https://klikxxi.app/"
 BASE_URLS = [
     "https://klikxxi.app/",
-    "https://klikxxi.app/country/indonesia/",
-    "https://klikxxi.app/genre/action/",
-    "https://klikxxi.app/genre/horror/",
-    "https://klikxxi.app/genre/comedy/",
-    "https://klikxxi.app/tv/",
+    "https://klikxxi.app/category/action/",
+    "https://klikxxi.app/category/horror/",
+    "https://klikxxi.app/category/comedy/",
+    "https://klikxxi.app/category/drama/",
+    "https://klikxxi.app/category/thriller/",
+    "https://klikxxi.app/category/adventure/",
+    "https://klikxxi.app/category/crime/",
+    "https://klikxxi.app/category/mystery/",
+    "https://klikxxi.app/category/fantasy/",
+    "https://klikxxi.app/category/science-fiction/",
+    "https://klikxxi.app/category/family/",
+    "https://klikxxi.app/category/cartoon/",
+    "https://klikxxi.app/category/war/",
+    "https://klikxxi.app/category/asia/",
+    "https://klikxxi.app/category/korea/",
+    "https://klikxxi.app/category/europa/",
+    "https://klikxxi.app/country/india/",
+    "https://klikxxi.app/quality/hd/",
 ]
 
 START_PAGE = 1
 END_PAGE = 5
-MAX_NEW_MOVIES_PER_RUN = 150
+MAX_NEW_MOVIES_PER_RUN = 200
 MAX_RETRY_TMDB_PER_RUN = 50
-MAX_WORKERS = 4
+MAX_WORKERS = 6
+MAX_EMPTY_PAGES_STOP = 3
 
 # Ubah ke True kalau hanya mau menyisakan server StreamAsia saja
 ONLY_STREAMASIA = False
@@ -73,8 +87,12 @@ AD_DOMAINS = (
     "floytdimmit",
 )
 
+# Hanya StreamAsia (#1) & Hexload (#2) yang lolos; Voe, HGCloud, dan Luplaylu dibuang
 BLOCKED_PLAYER_HOSTS = (
     "luplaylu.com",
+    "voe.sx",
+    "allisonargueworker.com",
+    "hgcloud.to",
     "emas188win.online",
     "vikingfile",
     "kotakajaib",
@@ -87,12 +105,11 @@ BLOCKED_PLAYER_HOSTS = (
 PLAYER_RANK_MAP = (
     ("streamasia.live", 0, "StreamAsia"),
     ("hexload.com", 1, "Hexload"),
-    ("voe.sx", 2, "Voe"),
-    ("hgcloud.to", 3, "HGCloud"),
 )
 
 NON_MOVIE_PATH_PARTS = (
     "/page/",
+    "/tv/",
     "/category/",
     "/genre/",
     "/tag/",
@@ -136,6 +153,13 @@ IGNORED_GENRES = {
 }
 
 _thread_local = threading.local()
+_stats_lock = threading.Lock()
+_skip_stats = {"no_pid": 0, "no_server": 0, "http_err": 0, "exc": 0}
+
+
+def _inc_stat(key: str):
+    with _stats_lock:
+        _skip_stats[key] = _skip_stats.get(key, 0) + 1
 
 
 def get_http_session() -> requests.Session:
@@ -247,6 +271,8 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
         name = str(s.get("name") or "").strip() or default_label
         if rank == 0:
             name = "StreamAsia"
+        elif rank == 1:
+            name = "Hexload"
         filtered.append((rank, {"name": name, "url": u}))
 
     filtered.sort(key=lambda pair: pair[0])
@@ -369,9 +395,9 @@ def _extract_post_block(html_text: str) -> str:
     end_markers = []
     for pat in (
         r'id=["\']secondary["\']',
-        r'<aside\b',
+        r"<aside\b",
         r'class=["\'][^"\']*\b(?:gmr-related|related-posts|comments-area)\b',
-        r'<footer\b',
+        r"<footer\b",
     ):
         em = re.search(pat, sub[200:], flags=re.IGNORECASE)
         if em:
@@ -405,8 +431,8 @@ def _extract_site_rating(html_text: str, post_block: str, ld_objs: list[dict]) -
 
     for pat in (
         r'itemprop=["\']ratingValue["\'][^>]*content=["\'](\d+(?:\.\d+)?)["\']',
-        r'gmr-rating-item[^>]*>.*?(\d+\.\d+)',
-        r'(?:imdb|IMDb)[^\d]{0,15}(\d+(?:\.\d+)?)',
+        r"gmr-rating-item[^>]*>.*?(\d+\.\d+)",
+        r"(?:imdb|IMDb)[^\d]{0,15}(\d+(?:\.\d+)?)",
     ):
         for m in re.findall(pat, post_block, flags=re.IGNORECASE | re.DOTALL):
             candidates.append(m)
@@ -467,7 +493,7 @@ def _clean_title_and_year(
                 year = dm.group(1)
                 break
     if not year:
-        ym_tag = re.search(r'/year/((?:19|20)\d{2})/?', html_text, re.I)
+        ym_tag = re.search(r"/year/((?:19|20)\d{2})/?", html_text, re.I)
         if ym_tag:
             year = ym_tag.group(1)
 
@@ -620,7 +646,7 @@ def fetch_tmdb_details(
             q_text,
             year,
             is_tv=(s_type == "tv"),
-            require_year_match=(strict_y or not use_year and bool(year) and strict_y),
+            require_year_match=(strict_y or (not use_year and bool(year) and strict_y)),
         )
 
     primary_type = "tv" if is_tv else "movie"
@@ -662,7 +688,9 @@ def fetch_tmdb_details(
     return poster_url, backdrop_url, rating_str, overview, True
 
 
-def _extract_servers_klikxxi(html_text: str, movie_url: str, site_origin: str) -> list[dict]:
+def _extract_servers_klikxxi(
+    html_text: str, movie_url: str, site_origin: str
+) -> tuple[list[dict], bool]:
     pid_m = re.search(
         r'id=["\']muvipro_player_content_id["\'][^>]*data-id=["\'](\d+)["\']',
         html_text,
@@ -675,9 +703,9 @@ def _extract_servers_klikxxi(html_text: str, movie_url: str, site_origin: str) -
             flags=re.IGNORECASE,
         )
     if not pid_m:
-        pid_m = re.search(r'\bpostid-(\d+)\b', html_text, flags=re.IGNORECASE)
+        pid_m = re.search(r"\bpostid-(\d+)\b", html_text, flags=re.IGNORECASE)
     if not pid_m:
-        return []
+        return [], False
 
     post_id = pid_m.group(1)
 
@@ -704,6 +732,7 @@ def _extract_servers_klikxxi(html_text: str, movie_url: str, site_origin: str) -
     sess = get_http_session()
     servers = []
     seen_urls = set()
+    found_ranks = set()
 
     for tab in tabs[:8]:
         try:
@@ -731,14 +760,21 @@ def _extract_servers_klikxxi(html_text: str, movie_url: str, site_origin: str) -
                     meta = _get_player_meta(clean_url)
                     if meta is None:
                         continue
-                    _, label = meta
+                    rank, label = meta
+                    found_ranks.add(rank)
                     seen_urls.add(clean_url)
                     servers.append({"name": label, "url": clean_url})
         except Exception:
             pass
-        time.sleep(0.08)
 
-    return _sort_servers_by_priority(servers)
+        # Berhenti lebih cepat kalau StreamAsia (0) dan Hexload (1) sudah lengkap
+        if (ONLY_STREAMASIA and 0 in found_ranks) or (
+            not ONLY_STREAMASIA and 0 in found_ranks and 1 in found_ranks
+        ):
+            break
+        time.sleep(0.05)
+
+    return _sort_servers_by_priority(servers), True
 
 
 def _extract_poster(html_text: str, post_block: str, site_origin: str) -> str:
@@ -789,6 +825,7 @@ def process_single_movie(movie_url: str) -> dict | None:
             allow_redirects=True,
         )
         if res.status_code != 200:
+            _inc_stat("http_err")
             return None
 
         res.encoding = "utf-8"
@@ -796,16 +833,22 @@ def process_single_movie(movie_url: str) -> dict | None:
         parsed_final = urlparse(final_movie_url)
         site_origin = f"{parsed_final.scheme}://{parsed_final.netloc}"
 
-        if "klikxxi" not in parsed_final.netloc.lower():
+        if "klikxxi" not in parsed_final.netloc.lower() or "/tv/" in parsed_final.path.lower():
+            _inc_stat("no_pid")
             return None
 
         html_text = res.text
         post_block = _extract_post_block(html_text)
         ld_objs = _extract_json_ld_objects(html_text)
 
-        servers = _extract_servers_klikxxi(html_text, final_movie_url, site_origin)
+        servers, has_pid = _extract_servers_klikxxi(html_text, final_movie_url, site_origin)
+        if not has_pid:
+            _inc_stat("no_pid")
+            return None
+
         embed_url = _pick_primary_embed_url(servers)
         if not servers and not embed_url:
+            _inc_stat("no_server")
             return None
 
         # Prioritaskan <h1> agar tidak terkena <title> generik klikxxi.app
@@ -1008,6 +1051,7 @@ def process_single_movie(movie_url: str) -> dict | None:
             "tmdb_checked": tmdb_done,
         }
     except Exception as e:
+        _inc_stat("exc")
         print(f"[-] Gagal parse {movie_url}: {e}")
         return None
 
@@ -1086,7 +1130,9 @@ def _load_json_list(path: str) -> list[dict]:
 def scrape_klikxxi():
     start_ts = time.time()
     print(f"[i] TMDB_API_KEY: {'AKTIF' if _is_valid_tmdb_key() else 'KOSONG / TIDAK VALID'}")
-    print(f"[i] Mode: {'Hanya StreamAsia' if ONLY_STREAMASIA else 'StreamAsia + cadangan bersih (tanpa Luplaylu)'}")
+    print(
+        f"[i] Mode: {'Hanya StreamAsia' if ONLY_STREAMASIA else 'StreamAsia + Hexload saja (Voe/HGCloud/Luplaylu dibuang)'}"
+    )
 
     movies_data = _load_json_list(OUTPUT_FILE)
     seed_source = OUTPUT_FILE if movies_data else ""
@@ -1164,7 +1210,7 @@ def scrape_klikxxi():
         except Exception as e:
             print(f"[!] Gagal memproses manual_movies.json: {e}")
 
-    # Rapikan & urutkan ulang server pada seed lama yang dimuat
+    # Rapikan & bersihkan server lama (Voe/HGCloud otomatis terhapus dari pelem.json)
     cleaned_count = 0
     for item in movies_data:
         raw_servers = item.get("servers") if isinstance(item.get("servers"), list) else []
@@ -1175,7 +1221,7 @@ def scrape_klikxxi():
         if len(sorted_servers) != orig_len:
             cleaned_count += 1
     if cleaned_count:
-        print(f"[v] Merapikan server pada {cleaned_count} item seed.")
+        print(f"[v] Membersihkan server Voe/HGCloud pada {cleaned_count} film seed.")
 
     # Sinkron ulang rating & poster TMDB untuk item seed yang belum lengkap
     if _is_valid_tmdb_key():
@@ -1231,10 +1277,12 @@ def scrape_klikxxi():
             break
 
         is_latest_source = base_url.rstrip("/") == SITE_HOME.rstrip("/")
+        # Homepage /page/2/ mengembalikan isi sama persis dengan p1, cukup p=1
+        max_p = 1 if is_latest_source else END_PAGE
         seen_in_category = set()
         consecutive_empty_pages = 0
 
-        for page in range(START_PAGE, END_PAGE + 1):
+        for page in range(START_PAGE, max_p + 1):
             if new_added_total >= MAX_NEW_MOVIES_PER_RUN:
                 break
 
@@ -1266,7 +1314,7 @@ def scrape_klikxxi():
                     break
                 seen_in_category.update(_canonical_movie_key(l) for l in valid_links)
 
-                if is_latest_source and page <= 2:
+                if is_latest_source and page == 1:
                     for l in valid_links:
                         l_key = _canonical_movie_key(l)
                         if (
@@ -1284,7 +1332,7 @@ def scrape_klikxxi():
 
                 if not target_urls:
                     consecutive_empty_pages += 1
-                    if not (is_latest_source and page < 2) and consecutive_empty_pages >= 1:
+                    if not is_latest_source and consecutive_empty_pages >= MAX_EMPTY_PAGES_STOP:
                         break
                 else:
                     consecutive_empty_pages = 0
@@ -1301,11 +1349,7 @@ def scrape_klikxxi():
                             cat = manual_category_by_key[item_key]
                             if cat not in item["genres"]:
                                 item["genres"].insert(0, cat)
-                        elif (
-                            is_latest_source
-                            and page <= 2
-                            and "Film Terbaru" not in item["genres"]
-                        ):
+                        elif is_latest_source and page == 1 and "Film Terbaru" not in item["genres"]:
                             item["genres"].insert(0, "Film Terbaru")
                         movies_data.insert(0, item)
                         processed_keys.add(item_key)
@@ -1313,7 +1357,7 @@ def scrape_klikxxi():
             except Exception as e:
                 print(f"[-] Error halaman {page} ({url}): {e}")
 
-            time.sleep(random.uniform(0.5, 1.0))
+            time.sleep(random.uniform(0.4, 0.8))
 
     movies_data = _deduplicate_movies(movies_data)
     if not movies_data:
@@ -1375,6 +1419,11 @@ def scrape_klikxxi():
         json.dump(movies_data, f, ensure_ascii=False, separators=(",", ":"))
 
     elapsed = time.time() - start_ts
+    print(
+        f"[i] Skip -> tanpa post_id: {_skip_stats['no_pid']} | "
+        f"tanpa server valid: {_skip_stats['no_server']} | "
+        f"HTTP!=200: {_skip_stats['http_err']} | err: {_skip_stats['exc']}"
+    )
     print(
         f"\n[v] Selesai {elapsed:.1f}s | Baru: {new_added_total} | "
         f"Total: {len(movies_data)} | Siap Putar: {len(playable_movies)} "
