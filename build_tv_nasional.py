@@ -269,7 +269,7 @@ CUSTOM_MATCHED_LABELS = {
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
     # Isi URL logo berwarna/gelap jika logo bawaan terlihat putih di kartu putih
-    "beritasatu": "https://commons.wikimedia.org/wiki/File:BeritaSatu_(Flat).svg",
+    # "beritasatu": "https://commons.wikimedia.org/wiki/File:BeritaSatu_(Flat).svg",
 }
 
 DEFAULT_UA = (
