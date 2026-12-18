@@ -12,6 +12,7 @@ from requests.adapters import HTTPAdapter
 
 TMDB_API_KEY = os.getenv("TMDB_API_KEY")
 OUTPUT_FILE = "pelem.json"
+BACKUP_FILE = "pelem.json.bak"
 
 BASE_URLS = [
     "https://new2.pusatfilm21info.com/movie?sort=latest",
@@ -611,22 +612,34 @@ def _extract_movie_links_from_listing(html_text: str, page_url: str) -> list[str
     return cleaned
 
 
+def _load_json_list(path: str) -> list[dict]:
+    if not path or not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
 def scrape_pusatfilm():
     start_ts = time.time()
-    movies_data = []
-    if os.path.exists(OUTPUT_FILE):
-        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-            try:
-                movies_data = json.load(f)
-            except Exception:
-                movies_data = []
+    movies_data = _load_json_list(OUTPUT_FILE)
+    seed_source = OUTPUT_FILE if movies_data else ""
 
-    if not movies_data and os.path.exists("movies.json"):
-        with open("movies.json", "r", encoding="utf-8") as f:
-            try:
-                movies_data = json.load(f)
-            except Exception:
-                movies_data = []
+    if not movies_data:
+        movies_data = _load_json_list(BACKUP_FILE)
+        if movies_data:
+            seed_source = BACKUP_FILE
+
+    if not movies_data:
+        movies_data = _load_json_list("movies.json")
+        if movies_data:
+            seed_source = "movies.json"
+
+    if seed_source:
+        print(f"[i] Seed dimuat dari {seed_source} ({len(movies_data)} item)")
 
     movies_data = [m for m in movies_data if m.get("url")]
 
@@ -751,13 +764,15 @@ def scrape_pusatfilm():
                 parsed_req = urlparse(url)
                 ref_hdr = f"{parsed_req.scheme}://{parsed_req.netloc}/"
                 res = sess.get(url, headers={"Referer": ref_hdr}, timeout=12, allow_redirects=True)
+                valid_links = _extract_movie_links_from_listing(res.text, res.url or url) if res.status_code == 200 else []
+                print(f"[dbg] p={page} status={res.status_code} len={len(res.text)} links={len(valid_links)} url={res.url}")
+
                 if res.status_code == 404:
                     break
                 if res.status_code != 200:
                     continue
 
                 res.encoding = "utf-8"
-                valid_links = _extract_movie_links_from_listing(res.text, res.url or url)
                 new_links_in_cat = [l for l in valid_links if _canonical_movie_key(l) not in seen_in_category]
                 if page > 1 and not new_links_in_cat:
                     break
