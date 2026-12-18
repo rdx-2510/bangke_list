@@ -206,7 +206,17 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 2 · nontontv (200)",
+        "url": "https://rplus.inisemar.my.id/rcti.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "android-R+",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e825832393/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -216,7 +226,7 @@
         "content_type": "application/octet-stream"
       },
       {
-        "label": "Server 3 · itz_play (200)",
+        "label": "Server 4 · itz_play (200)",
         "url": "http://tvratu.my.id/nissa/index.mpd?id=665&type=dash",
         "referer": "",
         "user_agent": "VidioPlayer/6.41.11",
@@ -395,6 +405,16 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+        "referer": "",
+        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 4 · itz_play (200)",
         "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -404,7 +424,7 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 4 · itz_play (200)",
+        "label": "Server 5 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/2/4028c68570f25e2e01716841059b3e25/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -414,7 +434,7 @@
         "content_type": "application/octet-stream"
       },
       {
-        "label": "Server 5 · itz_play (200)",
+        "label": "Server 6 · itz_play (200)",
         "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=6441&type=dash",
         "referer": "",
         "user_agent": "VidioPlayer/6.41.11",
