@@ -73,8 +73,10 @@ PLAYER_DOMAINS_PATTERN = (
     r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|vikingfile|hydrax|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
 )
 
+# Urutan provider kotakajaib.me: Hydrax dulu, lalu Streamtape, lalu lainnya
 PROVIDER_PRIORITY = [
     "hydrax",
+    "superplayer",
     "streamtape-1080",
     "streamtape-720",
     "streamtape-480",
@@ -89,6 +91,7 @@ PROVIDER_LABELS = {
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
     "hydrax": "Hydrax (SuperPlayer)",
+    "superplayer": "Hydrax (SuperPlayer)",
     "vikingfile-1080": "VikingFile 1080p",
     "vikingfile-720": "VikingFile 720p",
     "vikingfile-480": "VikingFile 480p",
@@ -142,29 +145,35 @@ def _normalize_player_url(raw_url: str) -> str:
 
 
 def _is_hydrax_server(name: str, url: str) -> bool:
-    return "hydrax" in name or "superplayer" in url or "hydrax" in url
+    n = str(name or "").lower()
+    u = str(url or "").lower()
+    return "hydrax" in n or "superplayer" in n or "hydrax" in u or "superplayer" in u
 
 
 def _is_streamtape_server(name: str, url: str) -> bool:
+    n = str(name or "").lower()
+    u = str(url or "").lower()
     return (
-        "streamta.pe" in url
-        or "streamtape" in url
-        or "strtape" in url
-        or "streamtape" in name
+        "streamta.pe" in u
+        or "streamtape" in u
+        or "strtape" in u
+        or "streamtape" in n
     )
 
 
 def _is_kotakajaib_server(name: str, url: str) -> bool:
-    return "kotakajaib.me" in url or "kotakajaib" in url or name == "kotakajaib"
+    n = str(name or "").strip().lower()
+    u = str(url or "").lower()
+    return "kotakajaib.me" in u or "kotakajaib" in u or n == "kotakajaib"
 
 
 def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
     """
     Urutan prioritas server:
-    1. HYDRAX
-    2. STREAMTAPE
+    1. HYDRAX (termasuk yang di-resolve dari kotakajaib.me)
+    2. STREAMTAPE (1080p -> 720p -> 480p -> lainnya)
     3. KOTAKAJAIB.ME
-    4. Server lainnya
+    4. Server cadangan lainnya
     """
     def rank_fn(srv):
         name = str(srv.get("name", "")).strip().lower()
@@ -198,18 +207,18 @@ def _pick_primary_embed_url(servers: list[dict], fallback_embed: str = "") -> st
     """Memilih embed_url utama: Hydrax -> Streamtape -> kotakajaib.me -> server pertama."""
     for srv in servers:
         u = str(srv.get("url", "")).strip()
-        n = str(srv.get("name", "")).strip().lower()
-        if u.startswith("http") and _is_hydrax_server(n, u.lower()):
+        n = str(srv.get("name", "")).strip()
+        if u.startswith("http") and _is_hydrax_server(n, u):
             return u
     for srv in servers:
         u = str(srv.get("url", "")).strip()
-        n = str(srv.get("name", "")).strip().lower()
-        if u.startswith("http") and _is_streamtape_server(n, u.lower()):
+        n = str(srv.get("name", "")).strip()
+        if u.startswith("http") and _is_streamtape_server(n, u):
             return u
     for srv in servers:
         u = str(srv.get("url", "")).strip()
-        n = str(srv.get("name", "")).strip().lower()
-        if u.startswith("http") and _is_kotakajaib_server(n, u.lower()):
+        n = str(srv.get("name", "")).strip()
+        if u.startswith("http") and _is_kotakajaib_server(n, u):
             return u
     if servers and str(servers[0].get("url", "")).startswith("http"):
         return str(servers[0]["url"]).strip()
@@ -690,7 +699,7 @@ def _extract_movie_links_from_listing(
 
 def _restore_kotakajaib_fallback(movies_data: list[dict]) -> int:
     """
-    Melengkapi link kotakajaib.me sebagai fallback (urutan ke-3 setelah Hydrax & Streamtape)
+    Melengkapi link kotakajaib.me (dan provider di dalamnya seperti Hydrax/Streamtape)
     pada film-film lama yang belum memilikinya di pelem.json.
     """
     pending_items = []
@@ -737,7 +746,8 @@ def _restore_kotakajaib_fallback(movies_data: list[dict]) -> int:
                     for s in item.get("servers", [])
                     if "kotakajaib.me" not in str(s.get("url", "")).lower()
                 ]
-                new_servers = existing_servers + [{"name": "KotakAjaib", "url": kotak_url}]
+                resolved_kotak = resolve_kotakajaib(kotak_url, referer=ref)
+                new_servers = existing_servers + [{"name": "KotakAjaib", "url": kotak_url}] + resolved_kotak
                 item["servers"] = _sort_servers_by_priority(new_servers)
                 item["embed_url"] = _pick_primary_embed_url(
                     item["servers"], item.get("embed_url", "")
