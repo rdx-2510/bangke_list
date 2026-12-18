@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "09:00:59 AM 18-12-2026",
-    "total_matches": 1,
-    "live_match": 1,
+    "last_update_time": "10:00:59 AM 18-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Sydney FC vs Perth Glory",
-            "timestamp": 1797584459,
+            "timestamp": 1797588058,
             "eventInfo": {
                 "teamA": "Sydney FC",
                 "teamB": "Perth Glory",
@@ -16,13 +16,59 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "18/12/2026 09:00:59 AM"
+                "startTime": "18/12/2026 10:00:58 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.44/hls/GCCCA.m3u8",
                     "referer": "http://www.fawanews.sc/Sydney%20FC%20vs%20Perth%20Glory.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Persik Kediri vs Java United",
+            "timestamp": 1797588058,
+            "eventInfo": {
+                "teamA": "Persik Kediri",
+                "teamB": "Java United",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "18/12/2026 10:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/GCCCAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Persik%20Kediri%20vs%20Java%20United.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "PSS Sleman vs Persijap Jepara",
+            "timestamp": 1797588059,
+            "eventInfo": {
+                "teamA": "PSS Sleman",
+                "teamB": "Persijap Jepara",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "18/12/2026 10:00:59 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/GCCCAA.m3u8",
+                    "referer": "http://www.fawanews.sc/PSS%20Sleman%20vs%20Persijap%20Jepara.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
