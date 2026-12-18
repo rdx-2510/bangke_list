@@ -67,21 +67,21 @@ AD_DOMAINS = [
     "shrinkearn",
 ]
 
-PLAYER_DOMAINS_PATTERN = (
-    r"streamtape|streamta\.pe|strtape|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
-)
+PLAYER_DOMAINS_PATTERN = r"streamtape|streamta\.pe|strtape|gdplayer|gdriveplayer"
 
 PROVIDER_PRIORITY = [
-    "streamtape-1080",
     "streamtape-720",
     "streamtape-480",
+    "streamtape-360",
+    "streamtape-1080",
     "gdriveplayer",
 ]
 
 PROVIDER_LABELS = {
-    "streamtape-1080": "Streamtape 1080p",
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
+    "streamtape-360": "Streamtape 360p",
+    "streamtape-1080": "Streamtape 1080p",
     "gdriveplayer": "GDPlayer",
 }
 
@@ -116,63 +116,28 @@ def _is_ad_url(url: str) -> bool:
     return any(ad in low for ad in AD_DOMAINS)
 
 
-def _is_vikingfile(srv: dict) -> bool:
-    name = str(srv.get("name", "")).lower()
-    url = str(srv.get("url", "")).lower()
-    return "vikingfile" in url or "vikingfile" in name
+def _is_streamtape_url(url: str) -> bool:
+    low = str(url or "").strip().lower()
+    return "streamta.pe" in low or "streamtape" in low or "strtape" in low
 
 
-def _is_gdplayer(srv: dict) -> bool:
-    name = str(srv.get("name", "")).lower()
-    url = str(srv.get("url", "")).lower()
-    return "gdriveplayer" in url or "gdplayer" in url or name.startswith("gd")
+def _is_gdplayer_url(url: str) -> bool:
+    low = str(url or "").strip().lower()
+    return "gdriveplayer" in low or "gdplayer" in low
 
 
-def _is_streamtape(srv: dict) -> bool:
-    name = str(srv.get("name", "")).lower()
-    url = str(srv.get("url", "")).lower()
-    return (
-        "streamta.pe" in url
-        or "streamtape" in url
-        or "strtape" in url
-        or "streamtape" in name
-    )
-
-
-def _is_hydrax_or_kotak(srv: dict) -> bool:
-    name = str(srv.get("name", "")).lower()
-    url = str(srv.get("url", "")).lower()
-    return (
-        "hydrax" in name
-        or "kotakajaib" in name
-        or "superplayer" in name
-        or "kotakajaib" in url
-        or "superplayer" in url
-        or "hydrax" in url
-        or bool(srv.get("from_kotakajaib"))
-    )
-
-
-def _is_valid_embed_url(url: str) -> bool:
+def _is_allowed_player_url(url: str) -> bool:
     raw = str(url or "").strip()
     if not raw.startswith("http") or _is_ad_url(raw):
         return False
-    low = raw.lower()
-    if "vikingfile" in low or "pusatfilm21" in low:
-        return False
-
     parsed = urlparse(raw)
     path = (parsed.path or "").strip("/").lower()
     query = (parsed.query or "").lower()
-
-    if "streamta.pe" in low or "streamtape" in low or "strtape" in low:
+    if _is_streamtape_url(raw):
         return "/e/" in path or "/v/" in path
-    if "gdriveplayer" in low or "gdplayer" in low:
+    if _is_gdplayer_url(raw):
         return "embed" in path or "v=" in query or "id=" in query
-    if "kotakajaib" in low or "superplayer" in low or "hydrax" in low:
-        return "/embed/" in path or "v=" in query
-
-    return bool(path)
+    return False
 
 
 def _normalize_player_url(raw_url: str) -> str:
@@ -189,36 +154,34 @@ def _normalize_player_url(raw_url: str) -> str:
 
 
 def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
-    filtered = [
-        s for s in servers
-        if not _is_vikingfile(s) and _is_valid_embed_url(s.get("url", ""))
-    ]
+    filtered = []
+    for s in servers:
+        u = _normalize_player_url(s.get("url", ""))
+        if not _is_allowed_player_url(u):
+            continue
+        item = dict(s)
+        item["url"] = u
+        filtered.append(item)
 
     def rank_fn(srv):
         name = str(srv.get("name", "")).strip().lower()
         url = str(srv.get("url", "")).lower()
 
-        if _is_streamtape(srv):
-            if "1080" in name:
-                return 0
+        if _is_streamtape_url(url) or "streamtape" in name:
             if "720" in name:
-                return 1
+                return 0
             if "480" in name:
-                return 2
+                return 1
             if "360" in name:
+                return 2
+            if "1080" in name:
                 return 3
             return 4
 
-        if _is_gdplayer(srv):
+        if _is_gdplayer_url(url) or name.startswith("gd"):
             return 10
 
-        if _is_hydrax_or_kotak(srv):
-            return 90
-
-        if "pusatfilm21.pw" in url:
-            return 99
-
-        return 50
+        return 99
 
     return sorted(filtered, key=rank_fn)
 
@@ -227,10 +190,10 @@ def _pick_primary_embed_url(servers: list[dict], fallback_embed: str = "") -> st
     safe_servers = _sort_servers_by_priority(servers)
     for srv in safe_servers:
         u = str(srv.get("url", "")).strip()
-        if _is_valid_embed_url(u):
+        if _is_allowed_player_url(u):
             return u
     fb = _normalize_player_url(fallback_embed)
-    return fb if _is_valid_embed_url(fb) else ""
+    return fb if _is_allowed_player_url(fb) else ""
 
 
 def _decode_script_payload(raw_text: str) -> str:
@@ -246,12 +209,10 @@ def _decode_script_payload(raw_text: str) -> str:
 
 def _server_priority_rank(item: dict) -> int:
     servers = _sort_servers_by_priority(item.get("servers") or [])
-    if any(_is_streamtape(s) for s in servers):
+    if any(_is_streamtape_url(s.get("url", "")) for s in servers):
         return 0
-    if any(_is_gdplayer(s) for s in servers):
+    if any(_is_gdplayer_url(s.get("url", "")) for s in servers):
         return 1
-    if servers:
-        return 2
     return 9
 
 
@@ -277,7 +238,11 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
             chosen = existing
             if new_rank < existing_rank:
                 chosen = item
-            elif new_rank == existing_rank and _is_valid_embed_url(item.get("embed_url", "")) and not _is_valid_embed_url(existing.get("embed_url", "")):
+            elif (
+                new_rank == existing_rank
+                and _is_allowed_player_url(item.get("embed_url", ""))
+                and not _is_allowed_player_url(existing.get("embed_url", ""))
+            ):
                 chosen = item
             elif (
                 new_rank == existing_rank
@@ -346,12 +311,11 @@ def resolve_kotakajaib(
                 if api_res.status_code == 200:
                     payload = api_res.json()
                     real_url = _normalize_player_url(payload.get("u", ""))
-                    if _is_valid_embed_url(real_url) and real_url not in seen_urls:
+                    if _is_allowed_player_url(real_url) and real_url not in seen_urls:
                         seen_urls.add(real_url)
                         resolved_servers.append({
                             "name": PROVIDER_LABELS.get(p, p.replace("-", " ").title()),
                             "url": real_url,
-                            "from_kotakajaib": True,
                         })
             except Exception:
                 continue
@@ -437,17 +401,14 @@ def _extract_servers_from_page(
 
     for cand in raw_candidates:
         clean_url = _normalize_player_url(cand)
-        if not _is_valid_embed_url(clean_url) or clean_url in seen_urls:
+        if not _is_allowed_player_url(clean_url) or clean_url in seen_urls:
             continue
         seen_urls.add(clean_url)
 
-        low_url = clean_url.lower()
-        if "streamtape" in low_url or "streamta.pe" in low_url or "strtape" in low_url:
+        if _is_streamtape_url(clean_url):
             servers.append({"name": "Streamtape", "url": clean_url})
-        elif "gdplayer" in low_url or "gdriveplayer" in low_url:
+        elif _is_gdplayer_url(clean_url):
             servers.append({"name": "GDPlayer", "url": clean_url})
-        else:
-            servers.append({"name": f"Server {len(servers) + 1}", "url": clean_url})
 
     return _sort_servers_by_priority(servers)
 
@@ -725,18 +686,7 @@ def scrape_pusatfilm():
     for item in movies_data:
         raw_servers = item.get("servers") if isinstance(item.get("servers"), list) else []
         orig_len = len(raw_servers)
-        cleaned_servers = []
-        for s in raw_servers:
-            s_url = _normalize_player_url(s.get("url", ""))
-            if _is_valid_embed_url(s_url) and not _is_vikingfile(s):
-                s = dict(s)
-                s["url"] = s_url
-                low_s = s_url.lower()
-                if "streamtape" in low_s or "streamta.pe" in low_s:
-                    if not str(s.get("name", "")).strip():
-                        s["name"] = "Streamtape"
-                cleaned_servers.append(s)
-        sorted_servers = _sort_servers_by_priority(cleaned_servers)
+        sorted_servers = _sort_servers_by_priority(raw_servers)
         item["servers"] = sorted_servers
         if len(sorted_servers) != orig_len:
             cleaned_count += 1
@@ -888,8 +838,8 @@ def scrape_pusatfilm():
             film_reguler.append(m)
 
     movies_data = film_terbaru + film_reguler + film_india_jadul
-    playable_movies = [m for m in movies_data if _is_valid_embed_url(m.get("embed_url", ""))]
-    unplayable_movies = [m for m in movies_data if not _is_valid_embed_url(m.get("embed_url", ""))]
+    playable_movies = [m for m in movies_data if _is_allowed_player_url(m.get("embed_url", ""))]
+    unplayable_movies = [m for m in movies_data if not _is_allowed_player_url(m.get("embed_url", ""))]
     movies_data = playable_movies + unplayable_movies
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
