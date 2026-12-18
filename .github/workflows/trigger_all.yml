@@ -64,7 +64,7 @@ jobs:
             echo "⏭️ [Fork football-iptv] Dilewati (bukan jam jelang kick-off)"
           fi
 
-          # 4. MOVIES PUSATFILM21 (Jadwal asli: 1x sehari jam 07:00 WIB)
+          # 4. MOVIES KLIKXXI (Jadwal asli: 1x sehari jam 07:00 WIB)
           if [[ "$FORCE" == "true" ]] || ([[ "$JAM" == "07" ]] && [[ $((10#$MENIT)) -lt 15 ]]); then
             trigger_wf "Movies (update_movies.yml)" "rdx-2510/bangke_list" "update_movies.yml" "main"
           else
