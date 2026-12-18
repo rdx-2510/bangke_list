@@ -28,7 +28,7 @@ BASE_URLS = [
 
 START_PAGE = 1
 END_PAGE = 5
-MAX_RESTORE_KOTAK_PER_RUN = 150
+MAX_RESTORE_KOTAK_PER_RUN = 0
 MAX_RETRY_TMDB_PER_RUN = 25
 
 HEADERS = {
@@ -68,7 +68,7 @@ AD_DOMAINS = [
 ]
 
 PLAYER_DOMAINS_PATTERN = (
-    r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
+    r"streamtape|streamta\.pe|strtape|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
 )
 
 PROVIDER_PRIORITY = [
@@ -76,8 +76,6 @@ PROVIDER_PRIORITY = [
     "streamtape-720",
     "streamtape-480",
     "gdriveplayer",
-    "hydrax",
-    "superplayer",
 ]
 
 PROVIDER_LABELS = {
@@ -85,8 +83,6 @@ PROVIDER_LABELS = {
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
     "gdriveplayer": "GDPlayer",
-    "hydrax": "Hydrax (KotakAjaib)",
-    "superplayer": "Hydrax (KotakAjaib)",
 }
 
 _thread_local = threading.local()
@@ -129,7 +125,54 @@ def _is_vikingfile(srv: dict) -> bool:
 def _is_gdplayer(srv: dict) -> bool:
     name = str(srv.get("name", "")).lower()
     url = str(srv.get("url", "")).lower()
-    return "gdriveplayer" in url or "gdplayer" in url or "gd" in name
+    return "gdriveplayer" in url or "gdplayer" in url or name.startswith("gd")
+
+
+def _is_streamtape(srv: dict) -> bool:
+    name = str(srv.get("name", "")).lower()
+    url = str(srv.get("url", "")).lower()
+    return (
+        "streamta.pe" in url
+        or "streamtape" in url
+        or "strtape" in url
+        or "streamtape" in name
+    )
+
+
+def _is_hydrax_or_kotak(srv: dict) -> bool:
+    name = str(srv.get("name", "")).lower()
+    url = str(srv.get("url", "")).lower()
+    return (
+        "hydrax" in name
+        or "kotakajaib" in name
+        or "superplayer" in name
+        or "kotakajaib" in url
+        or "superplayer" in url
+        or "hydrax" in url
+        or bool(srv.get("from_kotakajaib"))
+    )
+
+
+def _is_valid_embed_url(url: str) -> bool:
+    raw = str(url or "").strip()
+    if not raw.startswith("http") or _is_ad_url(raw):
+        return False
+    low = raw.lower()
+    if "vikingfile" in low or "pusatfilm21" in low:
+        return False
+
+    parsed = urlparse(raw)
+    path = (parsed.path or "").strip("/").lower()
+    query = (parsed.query or "").lower()
+
+    if "streamta.pe" in low or "streamtape" in low or "strtape" in low:
+        return "/e/" in path or "/v/" in path
+    if "gdriveplayer" in low or "gdplayer" in low:
+        return "embed" in path or "v=" in query or "id=" in query
+    if "kotakajaib" in low or "superplayer" in low or "hydrax" in low:
+        return "/embed/" in path or "v=" in query
+
+    return bool(path)
 
 
 def _normalize_player_url(raw_url: str) -> str:
@@ -145,41 +188,11 @@ def _normalize_player_url(raw_url: str) -> str:
     return clean
 
 
-def _is_kotak_hydrax(srv: dict) -> bool:
-    name = str(srv.get("name", "")).lower()
-    url = str(srv.get("url", "")).lower()
-    from_kotak = bool(srv.get("from_kotakajaib")) or ("kotakajaib" in name)
-    is_hyd = "hydrax" in name or "hydrax" in url or ("superplayer" in url and from_kotak)
-    return from_kotak and is_hyd
-
-
-def _is_streamtape(srv: dict) -> bool:
-    name = str(srv.get("name", "")).lower()
-    url = str(srv.get("url", "")).lower()
-    return (
-        "streamta.pe" in url
-        or "streamtape" in url
-        or "strtape" in url
-        or "streamtape" in name
-    )
-
-
-def _is_kotakajaib(srv: dict) -> bool:
-    name = str(srv.get("name", "")).strip().lower()
-    url = str(srv.get("url", "")).lower()
-    return "kotakajaib.me" in url or "kotakajaib" in url or name == "kotakajaib"
-
-
 def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
-    """
-    Urutan prioritas:
-    1. Streamtape (1080p -> 720p -> 480p -> lainnya)
-    2. GDPlayer / GD
-    3. Server cadangan lain (kecuali KotakAjaib/Hydrax & domain timeout)
-    4. Hydrax / KotakAjaib (fallback)
-    (VikingFile disembunyikan)
-    """
-    filtered = [s for s in servers if not _is_vikingfile(s)]
+    filtered = [
+        s for s in servers
+        if not _is_vikingfile(s) and _is_valid_embed_url(s.get("url", ""))
+    ]
 
     def rank_fn(srv):
         name = str(srv.get("name", "")).strip().lower()
@@ -192,45 +205,32 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
                 return 1
             if "480" in name:
                 return 2
-            return 3
+            if "360" in name:
+                return 3
+            return 4
 
         if _is_gdplayer(srv):
             return 10
 
-        if _is_kotak_hydrax(srv):
-            return 80
-
-        if _is_kotakajaib(srv):
-            return 85
+        if _is_hydrax_or_kotak(srv):
+            return 90
 
         if "pusatfilm21.pw" in url:
-            return 98
+            return 99
 
-        return 40
+        return 50
 
     return sorted(filtered, key=rank_fn)
 
 
 def _pick_primary_embed_url(servers: list[dict], fallback_embed: str = "") -> str:
-    safe_servers = [s for s in servers if not _is_vikingfile(s)]
+    safe_servers = _sort_servers_by_priority(servers)
     for srv in safe_servers:
         u = str(srv.get("url", "")).strip()
-        if u.startswith("http") and _is_streamtape(srv):
-            return u
-    for srv in safe_servers:
-        u = str(srv.get("url", "")).strip()
-        if u.startswith("http") and _is_gdplayer(srv):
-            return u
-    for srv in safe_servers:
-        u = str(srv.get("url", "")).strip()
-        if u.startswith("http") and not _is_kotakajaib(srv) and "pusatfilm21.pw" not in u.lower():
-            return u
-    for srv in safe_servers:
-        u = str(srv.get("url", "")).strip()
-        if u.startswith("http"):
+        if _is_valid_embed_url(u):
             return u
     fb = _normalize_player_url(fallback_embed)
-    return "" if "vikingfile" in fb.lower() else fb
+    return fb if _is_valid_embed_url(fb) else ""
 
 
 def _decode_script_payload(raw_text: str) -> str:
@@ -245,16 +245,14 @@ def _decode_script_payload(raw_text: str) -> str:
 
 
 def _server_priority_rank(item: dict) -> int:
-    servers = [s for s in (item.get("servers") or []) if not _is_vikingfile(s)]
+    servers = _sort_servers_by_priority(item.get("servers") or [])
     if any(_is_streamtape(s) for s in servers):
         return 0
     if any(_is_gdplayer(s) for s in servers):
         return 1
-    if any(_is_kotak_hydrax(s) for s in servers):
+    if servers:
         return 2
-    if any(_is_kotakajaib(s) for s in servers):
-        return 3
-    return 4
+    return 9
 
 
 def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
@@ -279,7 +277,7 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
             chosen = existing
             if new_rank < existing_rank:
                 chosen = item
-            elif new_rank == existing_rank and bool(item.get("embed_url")) and not existing.get("embed_url"):
+            elif new_rank == existing_rank and _is_valid_embed_url(item.get("embed_url", "")) and not _is_valid_embed_url(existing.get("embed_url", "")):
                 chosen = item
             elif (
                 new_rank == existing_rank
@@ -303,6 +301,8 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
 def resolve_kotakajaib(
     kotak_url: str, referer: str = "https://new2.pusatfilm21info.com/"
 ) -> list[dict]:
+    if MAX_RESTORE_KOTAK_PER_RUN <= 0:
+        return []
     clean_kotak_url = _decode_script_payload(kotak_url).strip()
     if not clean_kotak_url.startswith("http"):
         return []
@@ -324,16 +324,12 @@ def resolve_kotakajaib(
         token = token_m.group(1)
         raw_providers = [
             p for p in dict.fromkeys(re.findall(r'data-p="([^"]+)"', page_html))
-            if "vikingfile" not in p.lower()
+            if p in PROVIDER_PRIORITY
         ]
         if not raw_providers:
             return []
 
         ordered_providers = [p for p in PROVIDER_PRIORITY if p in raw_providers]
-        for p in raw_providers:
-            if p not in ordered_providers:
-                ordered_providers.append(p)
-
         ajax_headers = {
             "Referer": clean_kotak_url,
             "X-Requested-With": "XMLHttpRequest",
@@ -344,28 +340,19 @@ def resolve_kotakajaib(
         seen_urls = set()
 
         for p in ordered_providers:
-            api_url = (
-                f"https://kotakajaib.me/embed/{share}/source/{p}?t={quote(token)}"
-            )
+            api_url = f"https://kotakajaib.me/embed/{share}/source/{p}?t={quote(token)}"
             try:
                 api_res = sess.get(api_url, headers=ajax_headers, timeout=8)
                 if api_res.status_code == 200:
                     payload = api_res.json()
                     real_url = _normalize_player_url(payload.get("u", ""))
-                    if (
-                        real_url.startswith("http")
-                        and not _is_ad_url(real_url)
-                        and "vikingfile" not in real_url.lower()
-                        and real_url not in seen_urls
-                    ):
+                    if _is_valid_embed_url(real_url) and real_url not in seen_urls:
                         seen_urls.add(real_url)
-                        label = PROVIDER_LABELS.get(p, p.replace("-", " ").title())
-                        item_srv = {
-                            "name": label,
+                        resolved_servers.append({
+                            "name": PROVIDER_LABELS.get(p, p.replace("-", " ").title()),
                             "url": real_url,
                             "from_kotakajaib": True,
-                        }
-                        resolved_servers.append(item_srv)
+                        })
             except Exception:
                 continue
 
@@ -392,17 +379,9 @@ def fetch_tmdb_details(title, year="", is_tv=False):
 
     def extract_info(result_item):
         poster_path = result_item.get("poster_path")
-        poster_url = (
-            f"https://image.tmdb.org/t/p/w500{poster_path}" if poster_path else ""
-        )
-
+        poster_url = f"https://image.tmdb.org/t/p/w500{poster_path}" if poster_path else ""
         backdrop_path = result_item.get("backdrop_path")
-        backdrop_url = (
-            f"https://image.tmdb.org/t/p/w780{backdrop_path}"
-            if backdrop_path
-            else ""
-        )
-
+        backdrop_url = f"https://image.tmdb.org/t/p/w780{backdrop_path}" if backdrop_path else ""
         vote_avg = result_item.get("vote_average")
         rating_str = ""
         try:
@@ -426,7 +405,6 @@ def fetch_tmdb_details(title, year="", is_tv=False):
                 data_no = res_no_year.json()
                 if data_no.get("results"):
                     return extract_info(data_no["results"][0])
-
     except Exception:
         pass
 
@@ -459,25 +437,12 @@ def _extract_servers_from_page(
 
     for cand in raw_candidates:
         clean_url = _normalize_player_url(cand)
-        if not clean_url.startswith("http") or _is_ad_url(clean_url):
+        if not _is_valid_embed_url(clean_url) or clean_url in seen_urls:
             continue
-        if "vikingfile" in clean_url.lower():
-            continue
-        if clean_url in seen_urls:
-            continue
-        seen_urls.add(clean_urls_item := clean_url)
+        seen_urls.add(clean_url)
 
         low_url = clean_url.lower()
-        if "kotakajaib" in low_url:
-            servers.append({"name": "KotakAjaib", "url": clean_url})
-            resolved = resolve_kotakajaib(clean_url, referer=page_referer)
-            for srv in resolved:
-                if srv["url"] not in seen_urls and not _is_vikingfile(srv):
-                    seen_urls.add(srv["url"])
-                    servers.append(srv)
-        elif "superplayer" in low_url or "hydrax" in low_url:
-            servers.append({"name": "SuperPlayer", "url": clean_url})
-        elif "streamtape" in low_url or "streamta.pe" in low_url or "strtape" in low_url:
+        if "streamtape" in low_url or "streamta.pe" in low_url or "strtape" in low_url:
             servers.append({"name": "Streamtape", "url": clean_url})
         elif "gdplayer" in low_url or "gdriveplayer" in low_url:
             servers.append({"name": "GDPlayer", "url": clean_url})
@@ -516,16 +481,12 @@ def process_single_movie(movie_url):
             else "movie"
         )
 
-        title_match = re.search(
-            r'<meta property="og:title" content="([^"]+)"', res.text
-        )
+        title_match = re.search(r'<meta property="og:title" content="([^"]+)"', res.text)
         if title_match:
             raw_title = title_match.group(1)
         else:
             h1_match = re.search(r"<h1[^>]*>(.+?)</h1>", decoded_text, re.DOTALL)
-            raw_title = (
-                re.sub(r"<[^>]+>", "", h1_match.group(1)).strip() if h1_match else ""
-            )
+            raw_title = re.sub(r"<[^>]+>", "", h1_match.group(1)).strip() if h1_match else ""
 
         if not raw_title:
             slug_part = urlparse(final_movie_url).path.rstrip("/").split("/")[-1]
@@ -535,9 +496,7 @@ def process_single_movie(movie_url):
         year_match = re.search(r"\((\d{4})\)", raw_title)
         year = year_match.group(1) if year_match else ""
         if not year:
-            slug_year = re.search(
-                r"-(\d{4})(?:/|$)", urlparse(final_movie_url).path
-            )
+            slug_year = re.search(r"-(\d{4})(?:/|$)", urlparse(final_movie_url).path)
             if slug_year:
                 year = slug_year.group(1)
 
@@ -548,9 +507,7 @@ def process_single_movie(movie_url):
         ).strip()
         title = html.unescape(title)
 
-        poster_match = re.search(
-            r'<meta property="og:image" content="([^"]+)"', res.text
-        )
+        poster_match = re.search(r'<meta property="og:image" content="([^"]+)"', res.text)
         original_poster = poster_match.group(1) if poster_match else ""
 
         if not original_poster:
@@ -569,9 +526,7 @@ def process_single_movie(movie_url):
 
         rating = tmdb_rating if tmdb_rating else "0.0"
         if rating == "0.0":
-            imdb_match = re.search(
-                r"(?:imdb|IMDb)[^\d]{0,15}(\d+\.\d+)", decoded_text
-            )
+            imdb_match = re.search(r"(?:imdb|IMDb)[^\d]{0,15}(\d+\.\d+)", decoded_text)
             if imdb_match and imdb_match.group(1) != "1.5":
                 rating = imdb_match.group(1)
 
@@ -579,15 +534,10 @@ def process_single_movie(movie_url):
             r'href=[\'"](?:https?://[^\'"]+)?/genre/([a-zA-Z0-9-]+)/?[\'"]',
             decoded_text,
         )
-        genres = (
-            [g.replace("-", " ").title() for g in set(genre_slugs)]
-            if genre_slugs
-            else ["Movie"]
-        )
+        genres = [g.replace("-", " ").title() for g in set(genre_slugs)] if genre_slugs else ["Movie"]
 
         syn_match = re.search(
-            r'<meta (?:property="og:description"|name="description")'
-            r' content="([^"]+)"',
+            r'<meta (?:property="og:description"|name="description") content="([^"]+)"',
             res.text,
             re.IGNORECASE,
         )
@@ -610,9 +560,7 @@ def process_single_movie(movie_url):
             c_match = re.search(r"dari\s+([A-Z][a-zA-Z\s]+?)\s+ini", seo_text)
             if c_match:
                 country = c_match.group(1).strip()
-            dir_match = re.search(
-                r"disutradarai\s+(.+?)\s+dan\s+dibintangi", seo_text
-            )
+            dir_match = re.search(r"disutradarai\s+(.+?)\s+dan\s+dibintangi", seo_text)
             if dir_match:
                 director = dir_match.group(1).strip()
             cast_match = re.search(r"dibintangi\s+(.+?)\.", seo_text)
@@ -671,9 +619,7 @@ def build_pagination_url(base, page):
     return f"{base.rstrip('/')}/page/{page}/"
 
 
-def _extract_movie_links_from_listing(
-    html_text: str, page_url: str
-) -> list[str]:
+def _extract_movie_links_from_listing(html_text: str, page_url: str) -> list[str]:
     decoded = _decode_script_payload(html_text)
     parsed_page = urlparse(page_url)
     base_origin = f"{parsed_page.scheme}://{parsed_page.netloc}"
@@ -687,10 +633,7 @@ def _extract_movie_links_from_listing(
         )
         found_links.extend(abs_links)
 
-        rel_links = re.findall(
-            r"/(?:movie|tv|episode)/[a-zA-Z0-9._-]+/?",
-            src_text,
-        )
+        rel_links = re.findall(r"/(?:movie|tv|episode)/[a-zA-Z0-9._-]+/?", src_text)
         for rel in rel_links:
             found_links.append(urljoin(base_origin + "/", rel.lstrip("/")))
 
@@ -705,76 +648,6 @@ def _extract_movie_links_from_listing(
             seen_keys.add(key)
             cleaned.append(clean)
     return cleaned
-
-
-def _restore_kotakajaib_fallback(movies_data: list[dict]) -> int:
-    pending_items = []
-    for item in movies_data:
-        if not item.get("url") or item.get("kotak_no_embed"):
-            continue
-        has_kotak = "kotakajaib.me" in str(item.get("embed_url", "")).lower() or any(
-            "kotakajaib.me" in str(s.get("url", "")).lower() or bool(s.get("from_kotakajaib"))
-            for s in item.get("servers", [])
-        )
-        if not has_kotak:
-            pending_items.append(item)
-
-    targets = pending_items[:MAX_RESTORE_KOTAK_PER_RUN]
-    if not targets:
-        return 0
-
-    print(
-        f"[*] Melengkapi fallback KotakAjaib untuk {len(targets)}/{len(pending_items)} film..."
-    )
-
-    def restore_one(item):
-        sess = get_http_session()
-        m_url = item.get("url", "")
-        try:
-            parsed = urlparse(m_url)
-            ref = f"{parsed.scheme}://{parsed.netloc}/"
-            res = sess.get(
-                m_url, headers={"Referer": ref}, timeout=12, allow_redirects=True
-            )
-            if res.status_code != 200:
-                return False
-            res.encoding = "utf-8"
-            decoded = _decode_script_payload(res.text)
-            m_kotak = re.search(
-                r'https?://[^\s\'"<>\\]*kotakajaib\.me/embed/[^\s\'"<>\\]+',
-                decoded,
-                flags=re.IGNORECASE,
-            )
-            if m_kotak:
-                kotak_url = _normalize_player_url(m_kotak.group(0))
-                existing_servers = [
-                    s
-                    for s in item.get("servers", [])
-                    if "kotakajaib.me" not in str(s.get("url", "")).lower()
-                    and not _is_vikingfile(s)
-                ]
-                resolved_kotak = resolve_kotakajaib(kotak_url, referer=ref)
-                new_servers = existing_servers + [{"name": "KotakAjaib", "url": kotak_url}] + resolved_kotak
-                item["servers"] = _sort_servers_by_priority(new_servers)
-                item["embed_url"] = _pick_primary_embed_url(
-                    item["servers"], item.get("embed_url", "")
-                )
-                item.pop("kotak_checked", None)
-                return True
-            else:
-                item["kotak_no_embed"] = True
-        except Exception:
-            pass
-        return False
-
-    with ThreadPoolExecutor(max_workers=10) as executor:
-        results = list(executor.map(restore_one, targets))
-
-    restored = sum(1 for r in results if r)
-    print(
-        f"[✓] Berhasil melengkapi fallback KotakAjaib pada {restored}/{len(targets)} film!"
-    )
-    return restored
 
 
 def scrape_pusatfilm():
@@ -799,10 +672,7 @@ def scrape_pusatfilm():
     before_dedup = len(movies_data)
     movies_data = _deduplicate_movies(movies_data)
     if len(movies_data) < before_dedup:
-        print(
-            f"[✓] Membersihkan {before_dedup - len(movies_data)} entri duplikat"
-            f" lama (sisa {len(movies_data)} film unik)."
-        )
+        print(f"[✓] Membersihkan {before_dedup - len(movies_data)} entri duplikat lama.")
 
     manual_category_by_key = {}
     if os.path.exists("manual_movies.json"):
@@ -815,9 +685,7 @@ def scrape_pusatfilm():
                     if m_url.startswith("http") and not _is_ad_url(m_url):
                         m_key = _canonical_movie_key(m_url)
                         if m_key and m_key not in manual_category_by_key:
-                            manual_category_by_key[m_key] = mm.get(
-                                "category", "Film India Jadul"
-                            )
+                            manual_category_by_key[m_key] = mm.get("category", "Film India Jadul")
                             manual_url_by_key[m_key] = m_url
 
                 existing_keys = {_canonical_movie_key(m.get("url")) for m in movies_data}
@@ -828,16 +696,9 @@ def scrape_pusatfilm():
                 ]
 
                 if urls_to_scrape:
-                    print(
-                        "[*] Mengambil poster TMDb & link player untuk"
-                        f" {len(urls_to_scrape)} film dari manual_movies.json..."
-                    )
                     with ThreadPoolExecutor(max_workers=6) as executor:
-                        manual_results = list(
-                            executor.map(process_single_movie, urls_to_scrape)
-                        )
+                        manual_results = list(executor.map(process_single_movie, urls_to_scrape))
 
-                    injected_count = 0
                     for item in manual_results:
                         if item:
                             m_key = _canonical_movie_key(item["url"])
@@ -848,11 +709,6 @@ def scrape_pusatfilm():
                                 item["genres"].insert(0, cat)
                             movies_data.append(item)
                             existing_keys.add(m_key)
-                            injected_count += 1
-                    print(
-                        f"[✓] Berhasil menyuntikkan {injected_count} film lengkap dengan"
-                        " poster & server dari manual_movies.json!"
-                    )
 
                 for m in movies_data:
                     m_key = _canonical_movie_key(m.get("url"))
@@ -867,43 +723,31 @@ def scrape_pusatfilm():
 
     cleaned_count = 0
     for item in movies_data:
-        if "servers" in item and isinstance(item["servers"], list):
-            orig_len = len(item["servers"])
-            cleaned_servers = []
-            for s in item["servers"]:
-                s_url = s.get("url", "")
-                if not _is_ad_url(s_url) and not _is_vikingfile(s):
-                    s["url"] = _normalize_player_url(s_url)
-                    low_s = s["url"].lower()
-                    if "kotakajaib.me" in low_s:
-                        s["name"] = "KotakAjaib"
-                    elif "streamtape" in low_s or "streamta.pe" in low_s:
-                        if not str(s.get("name", "")).strip():
-                            s["name"] = "Streamtape"
-                    cleaned_servers.append(s)
-            cleaned_servers = _sort_servers_by_priority(cleaned_servers)
-            item["servers"] = cleaned_servers
-            if len(item["servers"]) < orig_len:
-                cleaned_count += 1
-            item["embed_url"] = _pick_primary_embed_url(
-                item["servers"], item.get("embed_url", "")
-            )
-        else:
-            fb = _normalize_player_url(item.get("embed_url", ""))
-            item["embed_url"] = "" if "vikingfile" in fb.lower() else fb
+        raw_servers = item.get("servers") if isinstance(item.get("servers"), list) else []
+        orig_len = len(raw_servers)
+        cleaned_servers = []
+        for s in raw_servers:
+            s_url = _normalize_player_url(s.get("url", ""))
+            if _is_valid_embed_url(s_url) and not _is_vikingfile(s):
+                s = dict(s)
+                s["url"] = s_url
+                low_s = s_url.lower()
+                if "streamtape" in low_s or "streamta.pe" in low_s:
+                    if not str(s.get("name", "")).strip():
+                        s["name"] = "Streamtape"
+                cleaned_servers.append(s)
+        sorted_servers = _sort_servers_by_priority(cleaned_servers)
+        item["servers"] = sorted_servers
+        if len(sorted_servers) != orig_len:
+            cleaned_count += 1
+        item["embed_url"] = _pick_primary_embed_url(sorted_servers, item.get("embed_url", ""))
 
     if cleaned_count > 0:
-        print(f"[✓] Berhasil menyapu server iklan/VikingFile dari {cleaned_count} film lama!")
-
-    _restore_kotakajaib_fallback(movies_data)
+        print(f"[✓] Membersihkan/mengurutkan ulang server pada {cleaned_count} film lama.")
 
     for item in movies_data:
         current_poster = item.get("poster", "")
-        if (
-            not current_poster
-            or "pusatfilm21" in current_poster
-            or "image.tmdb.org" not in current_poster
-        ):
+        if not current_poster or "pusatfilm21" in current_poster or "image.tmdb.org" not in current_poster:
             item["poster"] = ""
 
     items_need_tmdb = [
@@ -920,10 +764,6 @@ def scrape_pusatfilm():
     ][:MAX_RETRY_TMDB_PER_RUN]
 
     if items_need_tmdb:
-        print(
-            f"[*] Memperbarui metadata TMDb untuk {len(items_need_tmdb)} film lama..."
-        )
-
         def refresh_tmdb_item(item):
             poster, backdrop, rating = fetch_tmdb_details(
                 item.get("title", ""),
@@ -945,17 +785,8 @@ def scrape_pusatfilm():
         with ThreadPoolExecutor(max_workers=8) as executor:
             list(executor.map(refresh_tmdb_item, items_need_tmdb))
 
-    processed_keys = {
-        _canonical_movie_key(item.get("url"))
-        for item in movies_data
-        if item.get("url")
-    }
+    processed_keys = {_canonical_movie_key(item.get("url")) for item in movies_data if item.get("url")}
     latest_keys_ordered = []
-
-    print(
-        f"\n[+] Memulai Scraping Cepat Multi-Kategori (Maks {END_PAGE}"
-        " Halaman, Auto-Skip jika tidak ada film baru)..."
-    )
 
     sess = get_http_session()
 
@@ -963,77 +794,40 @@ def scrape_pusatfilm():
         is_latest_source = "sort=latest" in base_url
         seen_in_category = set()
         consecutive_empty_pages = 0
-        print("\n==================================================")
-        print(f"[>] MEMASUKI KATEGORI: {base_url}")
-        print("==================================================")
 
         for page in range(START_PAGE, END_PAGE + 1):
             url = build_pagination_url(base_url, page)
-            print(f"[->] Memindai Halaman {page}: {url}")
-
             try:
                 parsed_req = urlparse(url)
                 ref_hdr = f"{parsed_req.scheme}://{parsed_req.netloc}/"
-                res = sess.get(
-                    url,
-                    headers={"Referer": ref_hdr},
-                    timeout=12,
-                    allow_redirects=True,
-                )
-
+                res = sess.get(url, headers={"Referer": ref_hdr}, timeout=12, allow_redirects=True)
                 if res.status_code == 404:
-                    print(f"[!] Halaman {page} (404). Lanjut kategori berikutnya.")
                     break
-
                 if res.status_code != 200:
-                    print(f"[!] Status {res.status_code}. Lanjut...")
                     continue
 
                 res.encoding = "utf-8"
-                effective_url = res.url or url
-
-                valid_links = _extract_movie_links_from_listing(res.text, effective_url)
-
-                new_links_in_cat = [
-                    l
-                    for l in valid_links
-                    if _canonical_movie_key(l) not in seen_in_category
-                ]
+                valid_links = _extract_movie_links_from_listing(res.text, res.url or url)
+                new_links_in_cat = [l for l in valid_links if _canonical_movie_key(l) not in seen_in_category]
                 if page > 1 and not new_links_in_cat:
-                    print(f"[*] Halaman {page} duplikat/habis. Lanjut kategori lain.")
                     break
                 seen_in_category.update(_canonical_movie_key(l) for l in valid_links)
 
                 if is_latest_source and page <= 2:
                     for l in valid_links:
                         l_key = _canonical_movie_key(l)
-                        if (
-                            l_key
-                            and l_key not in manual_category_by_key
-                            and l_key not in latest_keys_ordered
-                        ):
+                        if l_key and l_key not in manual_category_by_key and l_key not in latest_keys_ordered:
                             latest_keys_ordered.append(l_key)
 
-                target_urls = [
-                    l
-                    for l in valid_links
-                    if _canonical_movie_key(l) not in processed_keys
-                ]
-
+                target_urls = [l for l in valid_links if _canonical_movie_key(l) not in processed_keys]
                 if not target_urls:
                     consecutive_empty_pages += 1
-                    print(f"[*] Halaman {page} sudah ada semua di database.")
                     if not (is_latest_source and page < 2) and consecutive_empty_pages >= 1:
-                        print("[*] Tidak ada judul baru lagi di kategori ini. Skip sisa halaman.")
                         break
                 else:
                     consecutive_empty_pages = 0
-                    print(f"[*] Memproses {len(target_urls)} film baru...")
-
                     with ThreadPoolExecutor(max_workers=6) as executor:
                         results = list(executor.map(process_single_movie, target_urls))
-
-                    added = 0
                     for item in results:
                         if item:
                             item_key = _canonical_movie_key(item["url"])
@@ -1043,30 +837,24 @@ def scrape_pusatfilm():
                                 cat = manual_category_by_key[item_key]
                                 if cat not in item["genres"]:
                                     item["genres"].insert(0, cat)
-                            elif is_latest_source and page <= 2:
-                                if "Film Terbaru" not in item["genres"]:
-                                    item["genres"].insert(0, "Film Terbaru")
-
+                            elif is_latest_source and page <= 2 and "Film Terbaru" not in item["genres"]:
+                                item["genres"].insert(0, "Film Terbaru")
                             movies_data.insert(0, item)
                             processed_keys.add(item_key)
-                            added += 1
-
-                    print(f"[+] Halaman {page} selesai (+{added} film baru).")
-
             except Exception as e:
                 print(f"[-] Error halaman {page}: {e}")
-
             time.sleep(random.uniform(0.6, 1.2))
 
     movies_data = _deduplicate_movies(movies_data)
+    if not movies_data:
+        print("[!] Hasil kosong, pelem.json tidak ditimpa.")
+        return
+
     latest_key_set = set(latest_keys_ordered)
-    movie_by_key = {
-        _canonical_movie_key(m.get("url")): m for m in movies_data if m.get("url")
-    }
+    movie_by_key = {_canonical_movie_key(m.get("url")): m for m in movies_data if m.get("url")}
 
     film_terbaru = []
     seen_terbaru = set()
-
     for k in latest_keys_ordered:
         if k in movie_by_key and k not in manual_category_by_key:
             m = movie_by_key[k]
@@ -1080,12 +868,10 @@ def scrape_pusatfilm():
 
     film_reguler = []
     film_india_jadul = []
-
     for m in movies_data:
         k = _canonical_movie_key(m.get("url"))
         if k in seen_terbaru:
             continue
-
         genres = m.get("genres", [])
         if "Film India Jadul" in genres or k in manual_category_by_key:
             if "Film India Jadul" in genres:
@@ -1102,15 +888,8 @@ def scrape_pusatfilm():
             film_reguler.append(m)
 
     movies_data = film_terbaru + film_reguler + film_india_jadul
-
-    playable_movies = [
-        m for m in movies_data if str(m.get("embed_url", "")).startswith("http")
-    ]
-    unplayable_movies = [
-        m
-        for m in movies_data
-        if not str(m.get("embed_url", "")).startswith("http")
-    ]
+    playable_movies = [m for m in movies_data if _is_valid_embed_url(m.get("embed_url", ""))]
+    unplayable_movies = [m for m in movies_data if not _is_valid_embed_url(m.get("embed_url", ""))]
     movies_data = playable_movies + unplayable_movies
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
@@ -1118,10 +897,8 @@ def scrape_pusatfilm():
 
     elapsed = time.time() - start_ts
     print(
-        f"\n[v] MISI SELESAI dalam {elapsed:.1f} detik! Total: {len(movies_data)} film "
-        f"(Siap Putar: {len(playable_movies)} | Kosong: {len(unplayable_movies)} | "
-        f"Film Terbaru: {len(film_terbaru)} | Reguler: {len(film_reguler)} | "
-        f"Film India Jadul: {len(film_india_jadul)})"
+        f"\n[v] Selesai {elapsed:.1f}s | Total: {len(movies_data)} | "
+        f"Siap Putar: {len(playable_movies)} | Kosong: {len(unplayable_movies)}"
     )
 
 
