@@ -68,31 +68,25 @@ AD_DOMAINS = [
 ]
 
 PLAYER_DOMAINS_PATTERN = (
-    r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|vikingfile|hydrax|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
+    r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
 )
 
 PROVIDER_PRIORITY = [
-    "hydrax",
-    "superplayer",
     "streamtape-1080",
     "streamtape-720",
     "streamtape-480",
-    "vikingfile-1080",
-    "vikingfile-720",
-    "vikingfile-480",
     "gdriveplayer",
+    "hydrax",
+    "superplayer",
 ]
 
 PROVIDER_LABELS = {
     "streamtape-1080": "Streamtape 1080p",
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
+    "gdriveplayer": "GDPlayer",
     "hydrax": "Hydrax (KotakAjaib)",
     "superplayer": "Hydrax (KotakAjaib)",
-    "vikingfile-1080": "VikingFile 1080p",
-    "vikingfile-720": "VikingFile 720p",
-    "vikingfile-480": "VikingFile 480p",
-    "gdriveplayer": "GDPlayer",
 }
 
 _thread_local = threading.local()
@@ -124,6 +118,18 @@ def _is_ad_url(url: str) -> bool:
     if not low.startswith("http"):
         return True
     return any(ad in low for ad in AD_DOMAINS)
+
+
+def _is_vikingfile(srv: dict) -> bool:
+    name = str(srv.get("name", "")).lower()
+    url = str(srv.get("url", "")).lower()
+    return "vikingfile" in url or "vikingfile" in name
+
+
+def _is_gdplayer(srv: dict) -> bool:
+    name = str(srv.get("name", "")).lower()
+    url = str(srv.get("url", "")).lower()
+    return "gdriveplayer" in url or "gdplayer" in url or "gd" in name
 
 
 def _normalize_player_url(raw_url: str) -> str:
@@ -167,55 +173,64 @@ def _is_kotakajaib(srv: dict) -> bool:
 def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
     """
     Urutan prioritas:
-    1. Hydrax yang ada di dalam kotakajaib.me
-    2. Streamtape (1080p -> 720p -> 480p -> lainnya)
-    3. KotakAjaib.me lainnya
-    4. Server cadangan lainnya
+    1. Streamtape (1080p -> 720p -> 480p -> lainnya)
+    2. GDPlayer / GD
+    3. Server cadangan lain (kecuali KotakAjaib/Hydrax & domain timeout)
+    4. Hydrax / KotakAjaib (fallback)
+    (VikingFile disembunyikan)
     """
+    filtered = [s for s in servers if not _is_vikingfile(s)]
+
     def rank_fn(srv):
         name = str(srv.get("name", "")).strip().lower()
         url = str(srv.get("url", "")).lower()
 
-        if _is_kotak_hydrax(srv):
-            return 0
-
         if _is_streamtape(srv):
             if "1080" in name:
-                return 10
+                return 0
             if "720" in name:
-                return 11
+                return 1
             if "480" in name:
-                return 12
-            return 13
+                return 2
+            return 3
+
+        if _is_gdplayer(srv):
+            return 10
+
+        if _is_kotak_hydrax(srv):
+            return 80
 
         if _is_kotakajaib(srv):
-            return 20
+            return 85
 
-        if "vikingfile" in url:
-            return 30
-        if "gdriveplayer" in url or "gdplayer" in url:
-            return 99
-        return 50
+        if "pusatfilm21.pw" in url:
+            return 98
 
-    return sorted(servers, key=rank_fn)
+        return 40
+
+    return sorted(filtered, key=rank_fn)
 
 
 def _pick_primary_embed_url(servers: list[dict], fallback_embed: str = "") -> str:
-    for srv in servers:
-        u = str(srv.get("url", "")).strip()
-        if u.startswith("http") and _is_kotak_hydrax(srv):
-            return u
-    for srv in servers:
+    safe_servers = [s for s in servers if not _is_vikingfile(s)]
+    for srv in safe_servers:
         u = str(srv.get("url", "")).strip()
         if u.startswith("http") and _is_streamtape(srv):
             return u
-    for srv in servers:
+    for srv in safe_servers:
         u = str(srv.get("url", "")).strip()
-        if u.startswith("http") and _is_kotakajaib(srv):
+        if u.startswith("http") and _is_gdplayer(srv):
             return u
-    if servers and str(servers[0].get("url", "")).startswith("http"):
-        return str(servers[0]["url"]).strip()
-    return _normalize_player_url(fallback_embed)
+    for srv in safe_servers:
+        u = str(srv.get("url", "")).strip()
+        if u.startswith("http") and not _is_kotakajaib(srv) and "pusatfilm21.pw" not in u.lower():
+            return u
+    for srv in safe_servers:
+        u = str(srv.get("url", "")).strip()
+        if u.startswith("http"):
+            return u
+    fb = _normalize_player_url(fallback_embed)
+    return "" if "vikingfile" in fb.lower() else fb
 
 
 def _decode_script_payload(raw_text: str) -> str:
@@ -230,14 +245,16 @@ def _decode_script_payload(raw_text: str) -> str:
 
 
 def _server_priority_rank(item: dict) -> int:
-    servers = item.get("servers") or []
-    if any(_is_kotak_hydrax(s) for s in servers):
-        return 0
+    servers = [s for s in (item.get("servers") or []) if not _is_vikingfile(s)]
     if any(_is_streamtape(s) for s in servers):
+        return 0
+    if any(_is_gdplayer(s) for s in servers):
         return 1
-    if any(_is_kotakajaib(s) for s in servers):
+    if any(_is_kotak_hydrax(s) for s in servers):
         return 2
-    return 3
+    if any(_is_kotakajaib(s) for s in servers):
+        return 3
+    return 4
 
 
 def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
@@ -305,9 +322,10 @@ def resolve_kotakajaib(
 
         share = share_m.group(1)
         token = token_m.group(1)
-        raw_providers = list(
-            dict.fromkeys(re.findall(r'data-p="([^"]+)"', page_html))
-        )
+        raw_providers = [
+            p for p in dict.fromkeys(re.findall(r'data-p="([^"]+)"', page_html))
+            if "vikingfile" not in p.lower()
+        ]
         if not raw_providers:
             return []
 
@@ -337,6 +355,7 @@ def resolve_kotakajaib(
                     if (
                         real_url.startswith("http")
                         and not _is_ad_url(real_url)
+                        and "vikingfile" not in real_url.lower()
                         and real_url not in seen_urls
                     ):
                         seen_urls.add(real_url)
@@ -442,24 +461,24 @@ def _extract_servers_from_page(
         clean_url = _normalize_player_url(cand)
         if not clean_url.startswith("http") or _is_ad_url(clean_url):
             continue
+        if "vikingfile" in clean_url.lower():
+            continue
         if clean_url in seen_urls:
             continue
-        seen_urls.add(clean_url)
+        seen_urls.add(clean_urls_item := clean_url)
 
         low_url = clean_url.lower()
         if "kotakajaib" in low_url:
             servers.append({"name": "KotakAjaib", "url": clean_url})
             resolved = resolve_kotakajaib(clean_url, referer=page_referer)
             for srv in resolved:
-                if srv["url"] not in seen_urls:
+                if srv["url"] not in seen_urls and not _is_vikingfile(srv):
                     seen_urls.add(srv["url"])
                     servers.append(srv)
         elif "superplayer" in low_url or "hydrax" in low_url:
             servers.append({"name": "SuperPlayer", "url": clean_url})
         elif "streamtape" in low_url or "streamta.pe" in low_url or "strtape" in low_url:
             servers.append({"name": "Streamtape", "url": clean_url})
-        elif "vikingfile" in low_url:
-            servers.append({"name": "VikingFile", "url": clean_url})
         elif "gdplayer" in low_url or "gdriveplayer" in low_url:
             servers.append({"name": "GDPlayer", "url": clean_url})
         else:
@@ -732,6 +751,7 @@ def _restore_kotakajaib_fallback(movies_data: list[dict]) -> int:
                     s
                     for s in item.get("servers", [])
                     if "kotakajaib.me" not in str(s.get("url", "")).lower()
+                    and not _is_vikingfile(s)
                 ]
                 resolved_kotak = resolve_kotakajaib(kotak_url, referer=ref)
                 new_servers = existing_servers + [{"name": "KotakAjaib", "url": kotak_url}] + resolved_kotak
@@ -852,7 +872,7 @@ def scrape_pusatfilm():
             cleaned_servers = []
             for s in item["servers"]:
                 s_url = s.get("url", "")
-                if not _is_ad_url(s_url):
+                if not _is_ad_url(s_url) and not _is_vikingfile(s):
                     s["url"] = _normalize_player_url(s_url)
                     low_s = s["url"].lower()
                     if "kotakajaib.me" in low_s:
@@ -869,10 +889,11 @@ def scrape_pusatfilm():
                 item["servers"], item.get("embed_url", "")
             )
         else:
-            item["embed_url"] = _normalize_player_url(item.get("embed_url", ""))
+            fb = _normalize_player_url(item.get("embed_url", ""))
+            item["embed_url"] = "" if "vikingfile" in fb.lower() else fb
 
     if cleaned_count > 0:
-        print(f"[✓] Berhasil menyapu server iklan dari {cleaned_count} film lama!")
+        print(f"[✓] Berhasil menyapu server iklan/VikingFile dari {cleaned_count} film lama!")
 
     _restore_kotakajaib_fallback(movies_data)
 
