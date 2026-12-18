@@ -10,11 +10,9 @@ from urllib.parse import quote, urljoin, urlparse
 import requests
 from requests.adapters import HTTPAdapter
 
-# === KONFIGURASI TMDB UNTUK POSTER, BACKDROP & RATING ASLI ===
 TMDB_API_KEY = os.getenv("TMDB_API_KEY")
 OUTPUT_FILE = "pelem.json"
 
-# DAFTAR URL TARGET
 BASE_URLS = [
     "https://new2.pusatfilm21info.com/movie?sort=latest",
     "https://new2.pusatfilm21info.com/movie?sort=latest&country=indonesia",
@@ -73,7 +71,6 @@ PLAYER_DOMAINS_PATTERN = (
     r"kotakajaib|superplayer|streamtape|streamta\.pe|strtape|vikingfile|hydrax|gdplayer|gdriveplayer|dood|voe|filemoon|mixdrop"
 )
 
-# Urutan provider kotakajaib.me: Hydrax dulu, lalu Streamtape, lalu lainnya
 PROVIDER_PRIORITY = [
     "hydrax",
     "superplayer",
@@ -90,8 +87,8 @@ PROVIDER_LABELS = {
     "streamtape-1080": "Streamtape 1080p",
     "streamtape-720": "Streamtape 720p",
     "streamtape-480": "Streamtape 480p",
-    "hydrax": "Hydrax (SuperPlayer)",
-    "superplayer": "Hydrax (SuperPlayer)",
+    "hydrax": "Hydrax (KotakAjaib)",
+    "superplayer": "Hydrax (KotakAjaib)",
     "vikingfile-1080": "VikingFile 1080p",
     "vikingfile-720": "VikingFile 720p",
     "vikingfile-480": "VikingFile 480p",
@@ -102,7 +99,6 @@ _thread_local = threading.local()
 
 
 def get_http_session() -> requests.Session:
-    """Menggunakan Session per-thread dengan connection pooling (Keep-Alive)."""
     sess = getattr(_thread_local, "session", None)
     if sess is None:
         sess = requests.Session()
@@ -115,7 +111,6 @@ def get_http_session() -> requests.Session:
 
 
 def _canonical_movie_key(url: str) -> str:
-    """Menghasilkan kunci unik berbasis path slug (/movie/judul-tahun) agar kebal rotasi domain."""
     raw = str(url or "").strip()
     if not raw:
         return ""
@@ -144,45 +139,47 @@ def _normalize_player_url(raw_url: str) -> str:
     return clean
 
 
-def _is_hydrax_server(name: str, url: str) -> bool:
-    n = str(name or "").lower()
-    u = str(url or "").lower()
-    return "hydrax" in n or "superplayer" in n or "hydrax" in u or "superplayer" in u
+def _is_kotak_hydrax(srv: dict) -> bool:
+    name = str(srv.get("name", "")).lower()
+    url = str(srv.get("url", "")).lower()
+    from_kotak = bool(srv.get("from_kotakajaib")) or ("kotakajaib" in name)
+    is_hyd = "hydrax" in name or "hydrax" in url or ("superplayer" in url and from_kotak)
+    return from_kotak and is_hyd
 
 
-def _is_streamtape_server(name: str, url: str) -> bool:
-    n = str(name or "").lower()
-    u = str(url or "").lower()
+def _is_streamtape(srv: dict) -> bool:
+    name = str(srv.get("name", "")).lower()
+    url = str(srv.get("url", "")).lower()
     return (
-        "streamta.pe" in u
-        or "streamtape" in u
-        or "strtape" in u
-        or "streamtape" in n
+        "streamta.pe" in url
+        or "streamtape" in url
+        or "strtape" in url
+        or "streamtape" in name
     )
 
 
-def _is_kotakajaib_server(name: str, url: str) -> bool:
-    n = str(name or "").strip().lower()
-    u = str(url or "").lower()
-    return "kotakajaib.me" in u or "kotakajaib" in u or n == "kotakajaib"
+def _is_kotakajaib(srv: dict) -> bool:
+    name = str(srv.get("name", "")).strip().lower()
+    url = str(srv.get("url", "")).lower()
+    return "kotakajaib.me" in url or "kotakajaib" in url or name == "kotakajaib"
 
 
 def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
     """
-    Urutan prioritas server:
-    1. HYDRAX (termasuk yang di-resolve dari kotakajaib.me)
-    2. STREAMTAPE (1080p -> 720p -> 480p -> lainnya)
-    3. KOTAKAJAIB.ME
+    Urutan prioritas:
+    1. Hydrax yang ada di dalam kotakajaib.me
+    2. Streamtape (1080p -> 720p -> 480p -> lainnya)
+    3. KotakAjaib.me lainnya
     4. Server cadangan lainnya
     """
     def rank_fn(srv):
         name = str(srv.get("name", "")).strip().lower()
         url = str(srv.get("url", "")).lower()
 
-        if _is_hydrax_server(name, url):
+        if _is_kotak_hydrax(srv):
             return 0
 
-        if _is_streamtape_server(name, url):
+        if _is_streamtape(srv):
             if "1080" in name:
                 return 10
             if "720" in name:
@@ -191,7 +188,7 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
                 return 12
             return 13
 
-        if _is_kotakajaib_server(name, url):
+        if _is_kotakajaib(srv):
             return 20
 
         if "vikingfile" in url:
@@ -204,21 +201,17 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
 
 
 def _pick_primary_embed_url(servers: list[dict], fallback_embed: str = "") -> str:
-    """Memilih embed_url utama: Hydrax -> Streamtape -> kotakajaib.me -> server pertama."""
     for srv in servers:
         u = str(srv.get("url", "")).strip()
-        n = str(srv.get("name", "")).strip()
-        if u.startswith("http") and _is_hydrax_server(n, u):
+        if u.startswith("http") and _is_kotak_hydrax(srv):
             return u
     for srv in servers:
         u = str(srv.get("url", "")).strip()
-        n = str(srv.get("name", "")).strip()
-        if u.startswith("http") and _is_streamtape_server(n, u):
+        if u.startswith("http") and _is_streamtape(srv):
             return u
     for srv in servers:
         u = str(srv.get("url", "")).strip()
-        n = str(srv.get("name", "")).strip()
-        if u.startswith("http") and _is_kotakajaib_server(n, u):
+        if u.startswith("http") and _is_kotakajaib(srv):
             return u
     if servers and str(servers[0].get("url", "")).startswith("http"):
         return str(servers[0]["url"]).strip()
@@ -237,24 +230,17 @@ def _decode_script_payload(raw_text: str) -> str:
 
 
 def _server_priority_rank(item: dict) -> int:
-    embed = str(item.get("embed_url", "")).lower()
     servers = item.get("servers") or []
-    all_blobs = [embed] + [
-        f"{str(s.get('name', '')).lower()} {str(s.get('url', '')).lower()}"
-        for s in servers
-    ]
-    joined = " ".join(all_blobs)
-    if "hydrax" in joined or "superplayer" in joined:
+    if any(_is_kotak_hydrax(s) for s in servers):
         return 0
-    if "streamtape" in joined or "streamta.pe" in joined or "strtape" in joined:
+    if any(_is_streamtape(s) for s in servers):
         return 1
-    if "kotakajaib.me" in joined or "kotakajaib" in joined:
+    if any(_is_kotakajaib(s) for s in servers):
         return 2
     return 3
 
 
 def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
-    """Menghapus duplikat film berdasarkan canonical path URL sambil mempertahankan versi terbaik."""
     dedup_map = {}
     for item in movies_data:
         url = item.get("url", "")
@@ -355,7 +341,12 @@ def resolve_kotakajaib(
                     ):
                         seen_urls.add(real_url)
                         label = PROVIDER_LABELS.get(p, p.replace("-", " ").title())
-                        resolved_servers.append({"name": label, "url": real_url})
+                        item_srv = {
+                            "name": label,
+                            "url": real_url,
+                            "from_kotakajaib": True,
+                        }
+                        resolved_servers.append(item_srv)
             except Exception:
                 continue
 
@@ -464,7 +455,7 @@ def _extract_servers_from_page(
                     seen_urls.add(srv["url"])
                     servers.append(srv)
         elif "superplayer" in low_url or "hydrax" in low_url:
-            servers.append({"name": "Hydrax (SuperPlayer)", "url": clean_url})
+            servers.append({"name": "SuperPlayer", "url": clean_url})
         elif "streamtape" in low_url or "streamta.pe" in low_url or "strtape" in low_url:
             servers.append({"name": "Streamtape", "url": clean_url})
         elif "vikingfile" in low_url:
@@ -698,16 +689,12 @@ def _extract_movie_links_from_listing(
 
 
 def _restore_kotakajaib_fallback(movies_data: list[dict]) -> int:
-    """
-    Melengkapi link kotakajaib.me (dan provider di dalamnya seperti Hydrax/Streamtape)
-    pada film-film lama yang belum memilikinya di pelem.json.
-    """
     pending_items = []
     for item in movies_data:
         if not item.get("url") or item.get("kotak_no_embed"):
             continue
         has_kotak = "kotakajaib.me" in str(item.get("embed_url", "")).lower() or any(
-            "kotakajaib.me" in str(s.get("url", "")).lower()
+            "kotakajaib.me" in str(s.get("url", "")).lower() or bool(s.get("from_kotakajaib"))
             for s in item.get("servers", [])
         )
         if not has_kotak:
@@ -797,7 +784,6 @@ def scrape_pusatfilm():
             f" lama (sisa {len(movies_data)} film unik)."
         )
 
-    # === PROSES & SUNTIKKAN MANUAL DARI manual_movies.json ===
     manual_category_by_key = {}
     if os.path.exists("manual_movies.json"):
         try:
@@ -859,7 +845,6 @@ def scrape_pusatfilm():
         except Exception as e:
             print(f"[!] Gagal memproses manual_movies.json: {e}")
 
-    # === BERSIHKAN IKLAN & URUTKAN HYDRAX -> STREAMTAPE -> KOTAKAJAIB ===
     cleaned_count = 0
     for item in movies_data:
         if "servers" in item and isinstance(item["servers"], list):
@@ -872,9 +857,6 @@ def scrape_pusatfilm():
                     low_s = s["url"].lower()
                     if "kotakajaib.me" in low_s:
                         s["name"] = "KotakAjaib"
-                    elif "hydrax" in low_s or "superplayer" in low_s:
-                        if not str(s.get("name", "")).strip():
-                            s["name"] = "Hydrax (SuperPlayer)"
                     elif "streamtape" in low_s or "streamta.pe" in low_s:
                         if not str(s.get("name", "")).strip():
                             s["name"] = "Streamtape"
@@ -892,10 +874,8 @@ def scrape_pusatfilm():
     if cleaned_count > 0:
         print(f"[✓] Berhasil menyapu server iklan dari {cleaned_count} film lama!")
 
-    # === LENGKAPI FALLBACK KOTAKAJAIB UNTUK FILM LAMA ===
     _restore_kotakajaib_fallback(movies_data)
 
-    # === REFRESH TMDB HANYA UNTUK ITEM YANG BELUM PERNAH DICEK ===
     for item in movies_data:
         current_poster = item.get("poster", "")
         if (
@@ -1057,9 +1037,6 @@ def scrape_pusatfilm():
 
             time.sleep(random.uniform(0.6, 1.2))
 
-    # =========================================================================
-    # PENGURUTAN TAMPILAN KATEGORI BANGKETV
-    # =========================================================================
     movies_data = _deduplicate_movies(movies_data)
     latest_key_set = set(latest_keys_ordered)
     movie_by_key = {
