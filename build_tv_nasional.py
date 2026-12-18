@@ -269,7 +269,7 @@ CUSTOM_MATCHED_LABELS = {
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
     # Isi URL logo berwarna/gelap jika logo bawaan terlihat putih di kartu putih
-    # "indonesiana_tv": "https://...",
+    "beritasatu": "https://commons.wikimedia.org/wiki/File:BeritaSatu_(Flat).svg",
 }
 
 DEFAULT_UA = (
