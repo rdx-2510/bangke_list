@@ -48,6 +48,11 @@ MAX_RETRY_TMDB_PER_RUN = 50
 MAX_WORKERS = 6
 MAX_EMPTY_PAGES_STOP = 3
 
+# Circuit breaker Voe saat kena blokir 403 DDoS-Guard di runner GitHub Actions
+VOE_403_BREAKER_THRESHOLD = 5
+VOE_MIN_HTML_BYTES = 5000
+LULUVENIDO_MIN_HTML_BYTES = 20000
+
 # Ubah ke True kalau hanya mau menyisakan server StreamAsia saja
 ONLY_STREAMASIA = False
 # False = pelem.json murni klikxxi.app (data lama pusatfilm21 tetap aman di pelem.json.bak)
@@ -92,7 +97,7 @@ AD_DOMAINS = (
     "infoxnet.org",
 )
 
-# StreamAsia (#1), Hexload terverifikasi hidup (#2), Voe mirror terverifikasi (#3)
+# StreamAsia (#1), Hexload (#2), Voe mirror (#3), LuluVideo (#4)
 BLOCKED_PLAYER_HOSTS = (
     "luplaylu.com",
     "hgcloud.to",
@@ -110,6 +115,7 @@ PLAYER_RANK_MAP = (
     ("hexload.com", 1, "Hexload"),
     ("voe.sx", 2, "Voe"),
     ("allisonargueworker.com", 2, "Voe"),
+    ("luluvido.com", 3, "LuluVideo"),
 )
 
 NON_MOVIE_PATH_PARTS = (
@@ -164,6 +170,7 @@ _skip_stats = {
     "no_server": 0,
     "dead_hexload": 0,
     "dead_voe": 0,
+    "dead_luluvido": 0,
     "http_err": 0,
     "exc": 0,
 }
@@ -171,6 +178,44 @@ _repair_err_reasons = Counter()
 _repair_err_samples = []
 _repair_removed_samples = []
 _dead_cache: dict[str, int] = {}
+
+_voe_breaker_lock = threading.Lock()
+_voe_403_streak = 0
+_voe_breaker_tripped = False
+_voe_breaker_logged = False
+
+
+def _reset_voe_breaker():
+    global _voe_403_streak, _voe_breaker_tripped, _voe_breaker_logged
+    with _voe_breaker_lock:
+        _voe_403_streak = 0
+        _voe_breaker_tripped = False
+        _voe_breaker_logged = False
+
+
+def _is_voe_breaker_tripped() -> bool:
+    with _voe_breaker_lock:
+        return _voe_breaker_tripped
+
+
+def _record_voe_outcome(status_code: int | None, url: str) -> bool:
+    """Catat hasil Voe. Return True jika breaker baru saja trip."""
+    global _voe_403_streak, _voe_breaker_tripped, _voe_breaker_logged
+    with _voe_breaker_lock:
+        if status_code == 403:
+            _voe_403_streak += 1
+            if _voe_403_streak >= VOE_403_BREAKER_THRESHOLD and not _voe_breaker_tripped:
+                _voe_breaker_tripped = True
+                _voe_breaker_logged = True
+                print(
+                    f"[breaker] Voe 403 berturut-turut ({_voe_403_streak}x) -> "
+                    f"skip cek Voe untuk sisa run ini ({url})",
+                    flush=True,
+                )
+                return True
+        elif status_code == 200:
+            _voe_403_streak = 0
+    return False
 
 
 def _inc_stat(key: str):
@@ -328,9 +373,11 @@ def _get_player_meta(url: str, name_hint: str = "") -> tuple[int, str] | None:
     for domain, rank, label in PLAYER_RANK_MAP:
         if _host_matches(host, domain):
             return rank, label
-    # Mendukung rotasi domain mirror Voe di seed pelem.json tanpa harus hardcode domain baru
-    if str(name_hint or "").strip().lower() == "voe":
+    hint_low = str(name_hint or "").strip().lower()
+    if hint_low == "voe":
         return 2, "Voe"
+    if hint_low == "luluvido":
+        return 3, "LuluVideo"
     return None
 
 
@@ -367,6 +414,8 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
             name = "Hexload"
         elif rank == 2:
             name = "Voe"
+        elif rank == 3:
+            name = "LuluVideo"
         else:
             name = raw_name or default_label
         filtered.append((rank, {"name": name, "url": u}))
@@ -399,8 +448,10 @@ def _server_priority_rank(item: dict) -> int:
         return 1
     if any(s.get("name") == "Voe" for s in servers):
         return 2
-    if servers:
+    if any(s.get("name") == "LuluVideo" for s in servers):
         return 3
+    if servers:
+        return 4
     return 9
 
 
@@ -442,12 +493,52 @@ def _check_hexload_alive(url: str) -> bool | None:
         return None
 
 
+def _check_luluvido_alive(url: str) -> bool | None:
+    """Validasi LuluVideo: buang halaman kosong/stub (mis. len=945) & 404."""
+    sess = get_http_session()
+    try:
+        status, _, txt = _read_limited(
+            sess,
+            url,
+            headers={"Referer": SITE_HOME},
+            max_bytes=131_072,
+            timeout=(6, 10),
+        )
+        if status in (404, 410):
+            return False
+        if status != 200:
+            _log_err(f"lulu_http_{status}", url)
+            return None
+        low = (txt or "").lower()
+        if len(txt or "") < LULUVENIDO_MIN_HTML_BYTES:
+            return False
+        if any(
+            k in low
+            for k in (
+                "file was deleted",
+                "video was deleted",
+                "404 - not found",
+                "just a moment",
+                "ddos-guard",
+            )
+        ):
+            return False
+        return any(k in low for k in ("jwplayer", "plyr", ".mp4", ".m3u8", "<video", "hls"))
+    except Exception as e:
+        _log_err(f"lulu_{type(e).__name__}", f"{url} -> {str(e)[:120]}")
+        return None
+
+
 def _resolve_voe_mirror(raw_url: str) -> str | None:
-    """Resolve redirect JS voe.sx ke URL mirror. Return URL hidup, '' jika pasti mati, None jika error jaringan."""
+    """Resolve redirect JS voe.sx ke URL mirror. Return URL hidup, '' jika pasti mati, None jika error/breaker."""
+    if _is_voe_breaker_tripped():
+        _log_err("voe_breaker_skip", raw_url)
+        return None
+
     sess = get_http_session()
 
     def _validate_mirror_html(text: str) -> bool:
-        if len(text) < 5000:
+        if len(text) < VOE_MIN_HTML_BYTES:
             return False
         low = text.lower()
         title_m = re.search(r"<title[^>]*>(.*?)</title>", text, flags=re.IGNORECASE | re.DOTALL)
@@ -486,11 +577,14 @@ def _resolve_voe_mirror(raw_url: str) -> str | None:
             timeout=(6, 10),
         )
         if status in (404, 410):
+            _record_voe_outcome(200, raw_url)
             return ""
         if status != 200:
             _log_err(f"voe_http_{status}", raw_url)
+            _record_voe_outcome(status, raw_url)
             return None
 
+        _record_voe_outcome(200, raw_url)
         redirects = re.findall(
             r"(?:window\.)?location\.(?:href\s*=\s*|(?:replace|assign)\s*\(\s*)['\"](https?://[^'\"]+)['\"]",
             body,
@@ -508,10 +602,13 @@ def _resolve_voe_mirror(raw_url: str) -> str | None:
                 timeout=(6, 10),
             )
             if mstatus in (404, 410):
+                _record_voe_outcome(200, mirror_url)
                 return ""
             if mstatus != 200:
                 _log_err(f"voe_mir_http_{mstatus}", mirror_url)
+                _record_voe_outcome(mstatus, mirror_url)
                 return None
+            _record_voe_outcome(200, mirror_url)
             final_mirror = _normalize_player_url(mfinal or mirror_url)
             if _is_ad_url(final_mirror):
                 return ""
@@ -1010,7 +1107,7 @@ def _extract_servers_klikxxi(
                             if trace is not None:
                                 trace.append(f"{tab}:hex(ERR)")
                             continue
-                    elif rank == 2:  # Voe: resolve redirect ke mirror hidup
+                    elif rank == 2:  # Voe: resolve redirect ke mirror hidup (dengan breaker 403)
                         resolved = _resolve_voe_mirror(clean_url)
                         if resolved == "":
                             _inc_stat("dead_voe")
@@ -1020,9 +1117,21 @@ def _extract_servers_klikxxi(
                         if resolved is None:
                             had_net_err = True
                             if trace is not None:
-                                trace.append(f"{tab}:voe(ERR)")
+                                trace.append(f"{tab}:voe(SKIP/ERR)")
                             continue
                         final_url = resolved
+                    elif rank == 3:  # LuluVideo: wajib lolos validasi ukuran & player
+                        alive = _check_luluvido_alive(clean_url)
+                        if alive is False:
+                            _inc_stat("dead_luluvido")
+                            if trace is not None:
+                                trace.append(f"{tab}:lulu(DEAD)")
+                            continue
+                        if alive is None:
+                            had_net_err = True
+                            if trace is not None:
+                                trace.append(f"{tab}:lulu(ERR)")
+                            continue
 
                     if final_url in seen_urls:
                         continue
@@ -1038,9 +1147,11 @@ def _extract_servers_klikxxi(
             _log_err(f"ajax_{type(e).__name__}", f"{movie_url} [{tab}] -> {str(e)[:120]}")
             had_net_err = True
 
-        # Early stop: cukup StreamAsia + minimal 1 cadangan hidup (Hexload atau Voe)
+        # Early stop: cukup StreamAsia + minimal 1 cadangan hidup (Hexload, Voe, atau LuluVideo)
         if (ONLY_STREAMASIA and 0 in found_ranks) or (
-            not ONLY_STREAMASIA and 0 in found_ranks and (1 in found_ranks or 2 in found_ranks)
+            not ONLY_STREAMASIA
+            and 0 in found_ranks
+            and (1 in found_ranks or 2 in found_ranks or 3 in found_ranks)
         ):
             break
         time.sleep(0.05)
@@ -1336,7 +1447,7 @@ def process_single_movie(movie_url: str) -> dict | None:
 
 
 def _repair_seed_item(item: dict) -> str:
-    """Cek ulang server film seed: buang Hexload mati & ganti/tambah Voe mirror."""
+    """Cek ulang server film seed: buang Hexload mati & ganti/tambah Voe/LuluVideo."""
     movie_url = item.get("url", "")
     if not _is_klikxxi_url(movie_url):
         return "skip"
@@ -1477,12 +1588,13 @@ def _load_json_list(path: str) -> list[dict]:
 
 def scrape_klikxxi():
     start_ts = time.time()
+    _reset_voe_breaker()
     _dead_cache.clear()
     _dead_cache.update(_load_dead_cache())
 
     print(f"[i] TMDB_API_KEY: {'AKTIF' if _is_valid_tmdb_key() else 'KOSONG / TIDAK VALID'}", flush=True)
     print(
-        f"[i] Mode: {'Hanya StreamAsia' if ONLY_STREAMASIA else 'StreamAsia + Hexload (cek hidup) + Voe (auto-mirror)'}",
+        f"[i] Mode: {'Hanya StreamAsia' if ONLY_STREAMASIA else 'StreamAsia + Hexload + Voe (breaker 403) + LuluVideo'}",
         flush=True,
     )
     print(
@@ -1567,7 +1679,7 @@ def scrape_klikxxi():
         except Exception as e:
             print(f"[!] Gagal memproses manual_movies.json: {e}", flush=True)
 
-    # Rapikan urutan server seed lama (Voe mirror dipertahankan)
+    # Rapikan urutan server seed lama (Voe mirror & LuluVideo dipertahankan)
     for item in movies_data:
         raw_servers = item.get("servers") if isinstance(item.get("servers"), list) else []
         sorted_servers = _sort_servers_by_priority(raw_servers)
@@ -1864,6 +1976,7 @@ def scrape_klikxxi():
     streamasia_count = sum(1 for m in playable_movies if _top_name(m) == "StreamAsia")
     hexload_count = sum(1 for m in playable_movies if _top_name(m) == "Hexload")
     voe_count = sum(1 for m in playable_movies if _top_name(m) == "Voe")
+    lulu_count = sum(1 for m in playable_movies if _top_name(m) == "LuluVideo")
     tmdb_rated_count = sum(
         1 for m in movies_data if m.get("rating") not in ("", "0.0", "1.5", None)
     )
@@ -1879,13 +1992,15 @@ def scrape_klikxxi():
         f"tanpa server valid: {_skip_stats['no_server']} | "
         f"Hexload mati: {_skip_stats['dead_hexload']} | "
         f"Voe mati: {_skip_stats['dead_voe']} | "
+        f"LuluVideo mati: {_skip_stats['dead_luluvido']} | "
         f"HTTP!=200: {_skip_stats['http_err']} | err: {_skip_stats['exc']}",
         flush=True,
     )
     print(
         f"\n[v] Selesai {elapsed:.1f}s | Baru: {new_added_total} | "
         f"Total: {len(movies_data)} | Siap Putar: {len(playable_movies)} "
-        f"(StreamAsia: {streamasia_count}, Hexload: {hexload_count}, Voe: {voe_count}) | "
+        f"(StreamAsia: {streamasia_count}, Hexload: {hexload_count}, "
+        f"Voe: {voe_count}, LuluVideo: {lulu_count}) | "
         f"Kosong: {len(unplayable_movies)} | Punya Rating: {tmdb_rated_count} | "
         f"Cache mati: {len(_dead_cache)} URL",
         flush=True,
