@@ -40,6 +40,7 @@ BASE_URLS = [
 START_PAGE = 1
 END_PAGE = 5
 MAX_NEW_MOVIES_PER_RUN = 200
+MAX_REPAIR_SEED_PER_RUN = 200
 MAX_RETRY_TMDB_PER_RUN = 50
 MAX_WORKERS = 6
 MAX_EMPTY_PAGES_STOP = 3
@@ -85,13 +86,12 @@ AD_DOMAINS = (
     "shrinkearn",
     "emas188win",
     "floytdimmit",
+    "infoxnet.org",
 )
 
-# Hanya StreamAsia (#1) & Hexload (#2) yang lolos; Voe, HGCloud, dan Luplaylu dibuang
+# StreamAsia (#1), Hexload terverifikasi hidup (#2), Voe mirror terverifikasi (#3)
 BLOCKED_PLAYER_HOSTS = (
     "luplaylu.com",
-    "voe.sx",
-    "allisonargueworker.com",
     "hgcloud.to",
     "emas188win.online",
     "vikingfile",
@@ -105,6 +105,8 @@ BLOCKED_PLAYER_HOSTS = (
 PLAYER_RANK_MAP = (
     ("streamasia.live", 0, "StreamAsia"),
     ("hexload.com", 1, "Hexload"),
+    ("voe.sx", 2, "Voe"),
+    ("allisonargueworker.com", 2, "Voe"),
 )
 
 NON_MOVIE_PATH_PARTS = (
@@ -154,7 +156,14 @@ IGNORED_GENRES = {
 
 _thread_local = threading.local()
 _stats_lock = threading.Lock()
-_skip_stats = {"no_pid": 0, "no_server": 0, "http_err": 0, "exc": 0}
+_skip_stats = {
+    "no_pid": 0,
+    "no_server": 0,
+    "dead_hexload": 0,
+    "dead_voe": 0,
+    "http_err": 0,
+    "exc": 0,
+}
 
 
 def _inc_stat(key: str):
@@ -221,7 +230,7 @@ def _normalize_player_url(raw_url: str) -> str:
     return clean
 
 
-def _get_player_meta(url: str) -> tuple[int, str] | None:
+def _get_player_meta(url: str, name_hint: str = "") -> tuple[int, str] | None:
     clean = _normalize_player_url(url)
     if not clean.startswith("http") or _is_ad_url(clean):
         return None
@@ -239,11 +248,14 @@ def _get_player_meta(url: str) -> tuple[int, str] | None:
     for domain, rank, label in PLAYER_RANK_MAP:
         if _host_matches(host, domain):
             return rank, label
+    # Mendukung rotasi domain mirror Voe di seed pelem.json tanpa harus hardcode domain baru
+    if str(name_hint or "").strip().lower() == "voe":
+        return 2, "Voe"
     return None
 
 
-def _is_allowed_player_url(url: str) -> bool:
-    return _get_player_meta(url) is not None
+def _is_allowed_player_url(url: str, name_hint: str = "") -> bool:
+    return _get_player_meta(url, name_hint) is not None
 
 
 def _is_streamasia_url(url: str) -> bool:
@@ -260,19 +272,23 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
         u = _normalize_player_url(s.get("url", ""))
         if not u or u in seen_urls:
             continue
-        meta = _get_player_meta(u)
+        raw_name = str(s.get("name") or "").strip()
+        meta = _get_player_meta(u, raw_name)
         if meta is None:
             if KEEP_LEGACY_PUSATFILM and ("streamta.pe" in u.lower() or "streamtape" in u.lower()):
                 seen_urls.add(u)
-                filtered.append((20, {"name": s.get("name") or "Streamtape", "url": u}))
+                filtered.append((20, {"name": raw_name or "Streamtape", "url": u}))
             continue
         rank, default_label = meta
         seen_urls.add(u)
-        name = str(s.get("name") or "").strip() or default_label
         if rank == 0:
             name = "StreamAsia"
         elif rank == 1:
             name = "Hexload"
+        elif rank == 2:
+            name = "Voe"
+        else:
+            name = raw_name or default_label
         filtered.append((rank, {"name": name, "url": u}))
 
     filtered.sort(key=lambda pair: pair[0])
@@ -289,13 +305,122 @@ def _pick_primary_embed_url(servers: list[dict], fallback_embed: str = "") -> st
     return ""
 
 
+def _is_item_playable(item: dict) -> bool:
+    if _sort_servers_by_priority(item.get("servers") or []):
+        return True
+    return _is_allowed_player_url(item.get("embed_url", ""))
+
+
 def _server_priority_rank(item: dict) -> int:
     servers = _sort_servers_by_priority(item.get("servers") or [])
     if any(_is_streamasia_url(s.get("url", "")) for s in servers):
         return 0
-    if servers:
+    if any(s.get("name") == "Hexload" for s in servers):
         return 1
+    if any(s.get("name") == "Voe" for s in servers):
+        return 2
+    if servers:
+        return 3
     return 9
+
+
+def _check_hexload_alive(url: str) -> bool | None:
+    """Return True jika hidup, False jika pasti mati/deleted, None jika error jaringan."""
+    sess = get_http_session()
+    try:
+        res = sess.get(url, headers={"Referer": SITE_HOME}, timeout=8, allow_redirects=True)
+        if res.status_code in (404, 410):
+            return False
+        if res.status_code != 200:
+            return None
+        txt = (res.text or "").strip()
+        low = txt.lower()
+        if len(txt) < 80:
+            return False
+        if len(txt) < 200 and any(k in low for k in ("deleted", "not found", "removed", "error")):
+            return False
+        if len(txt) < 20000 and any(
+            k in low
+            for k in (
+                "file was deleted",
+                "video was deleted",
+                "file has been deleted",
+                "no such file",
+            )
+        ):
+            return False
+        return True
+    except Exception:
+        return None
+
+
+def _resolve_voe_mirror(raw_url: str) -> str | None:
+    """Resolve redirect JS voe.sx ke URL mirror. Return URL hidup, '' jika pasti mati, None jika error jaringan."""
+    sess = get_http_session()
+
+    def _validate_mirror_html(text: str) -> bool:
+        if len(text) < 5000:
+            return False
+        low = text.lower()
+        title_m = re.search(r"<title[^>]*>(.*?)</title>", text, flags=re.IGNORECASE | re.DOTALL)
+        title_low = title_m.group(1).lower() if title_m else ""
+        if any(
+            k in title_low
+            for k in ("404", "not found", "deleted", "just a moment", "attention required", "redirecting")
+        ):
+            return False
+        if any(
+            k in low
+            for k in (
+                "file was deleted",
+                "video was deleted",
+                "this video has been deleted",
+                "this video does not exist",
+                "cf-chl",
+            )
+        ):
+            return False
+        return any(k in low for k in ("jwplayer", "plyr", ".m3u8", ".mp4", "<video", "hls"))
+
+    try:
+        res = sess.get(raw_url, headers={"Referer": SITE_HOME}, timeout=10, allow_redirects=True)
+        if res.status_code in (404, 410):
+            return ""
+        if res.status_code != 200:
+            return None
+        res.encoding = "utf-8"
+        body = res.text or ""
+
+        redirects = re.findall(
+            r"window\.location\.href\s*=\s*['\"](https?://[^'\"]+)['\"]",
+            body,
+            flags=re.IGNORECASE,
+        )
+        if redirects:
+            mirror_url = _normalize_player_url(redirects[0])
+            if not mirror_url or _is_ad_url(mirror_url):
+                return ""
+            mres = sess.get(
+                mirror_url,
+                headers={"Referer": "https://voe.sx/"},
+                timeout=10,
+                allow_redirects=True,
+            )
+            if mres.status_code in (404, 410):
+                return ""
+            if mres.status_code != 200:
+                return None
+            mres.encoding = "utf-8"
+            final_mirror = _normalize_player_url(mres.url or mirror_url)
+            if _is_ad_url(final_mirror):
+                return ""
+            return final_mirror if _validate_mirror_html(mres.text or "") else ""
+
+        if _validate_mirror_html(body):
+            return _normalize_player_url(res.url or raw_url)
+        return ""
+    except Exception:
+        return None
 
 
 def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
@@ -323,8 +448,8 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
             chosen = item
         elif (
             new_rank == existing_rank
-            and _is_allowed_player_url(item.get("embed_url", ""))
-            and not _is_allowed_player_url(existing.get("embed_url", ""))
+            and _is_item_playable(item)
+            and not _is_item_playable(existing)
         ):
             chosen = item
         elif (
@@ -690,7 +815,7 @@ def fetch_tmdb_details(
 
 def _extract_servers_klikxxi(
     html_text: str, movie_url: str, site_origin: str
-) -> tuple[list[dict], bool]:
+) -> tuple[list[dict], bool, bool]:
     pid_m = re.search(
         r'id=["\']muvipro_player_content_id["\'][^>]*data-id=["\'](\d+)["\']',
         html_text,
@@ -705,7 +830,7 @@ def _extract_servers_klikxxi(
     if not pid_m:
         pid_m = re.search(r"\bpostid-(\d+)\b", html_text, flags=re.IGNORECASE)
     if not pid_m:
-        return [], False
+        return [], False, False
 
     post_id = pid_m.group(1)
 
@@ -731,8 +856,10 @@ def _extract_servers_klikxxi(
 
     sess = get_http_session()
     servers = []
+    seen_raw = set()
     seen_urls = set()
     found_ranks = set()
+    had_net_err = False
 
     for tab in tabs[:8]:
         try:
@@ -755,26 +882,50 @@ def _extract_servers_klikxxi(
                 )
                 for raw_src in iframes:
                     clean_url = _normalize_player_url(raw_src)
-                    if not clean_url or clean_url in seen_urls:
+                    if not clean_url or clean_url in seen_raw:
                         continue
+                    seen_raw.add(clean_url)
                     meta = _get_player_meta(clean_url)
                     if meta is None:
                         continue
                     rank, label = meta
-                    found_ranks.add(rank)
-                    seen_urls.add(clean_url)
-                    servers.append({"name": label, "url": clean_url})
-        except Exception:
-            pass
+                    final_url = clean_url
 
-        # Berhenti lebih cepat kalau StreamAsia (0) dan Hexload (1) sudah lengkap
+                    if rank == 1:  # Hexload: wajib cek hidup (buang File was deleted)
+                        alive = _check_hexload_alive(clean_url)
+                        if alive is False:
+                            _inc_stat("dead_hexload")
+                            continue
+                        if alive is None:
+                            had_net_err = True
+                            continue
+                    elif rank == 2:  # Voe: resolve redirect ke mirror hidup
+                        resolved = _resolve_voe_mirror(clean_url)
+                        if resolved == "":
+                            _inc_stat("dead_voe")
+                            continue
+                        if resolved is None:
+                            had_net_err = True
+                            continue
+                        final_url = resolved
+
+                    if final_url in seen_urls:
+                        continue
+                    found_ranks.add(rank)
+                    seen_urls.add(final_url)
+                    servers.append({"name": label, "url": final_url})
+            elif res.status_code != 200:
+                had_net_err = True
+        except Exception:
+            had_net_err = True
+
         if (ONLY_STREAMASIA and 0 in found_ranks) or (
-            not ONLY_STREAMASIA and 0 in found_ranks and 1 in found_ranks
+            not ONLY_STREAMASIA and 0 in found_ranks and 1 in found_ranks and 2 in found_ranks
         ):
             break
         time.sleep(0.05)
 
-    return _sort_servers_by_priority(servers), True
+    return _sort_servers_by_priority(servers), True, had_net_err
 
 
 def _extract_poster(html_text: str, post_block: str, site_origin: str) -> str:
@@ -841,7 +992,7 @@ def process_single_movie(movie_url: str) -> dict | None:
         post_block = _extract_post_block(html_text)
         ld_objs = _extract_json_ld_objects(html_text)
 
-        servers, has_pid = _extract_servers_klikxxi(html_text, final_movie_url, site_origin)
+        servers, has_pid, _ = _extract_servers_klikxxi(html_text, final_movie_url, site_origin)
         if not has_pid:
             _inc_stat("no_pid")
             return None
@@ -898,7 +1049,6 @@ def process_single_movie(movie_url: str) -> dict | None:
             rating = "0.0"
             rating_src = "-"
 
-        # Genres dari JSON-LD atau link di blok detail film saja (bukan menu navigasi)
         genres = []
         for obj in ld_objs:
             g_val = obj.get("genre")
@@ -1049,11 +1199,64 @@ def process_single_movie(movie_url: str) -> dict | None:
             "embed_url": embed_url,
             "servers": servers,
             "tmdb_checked": tmdb_done,
+            "server_checked": True,
         }
     except Exception as e:
         _inc_stat("exc")
         print(f"[-] Gagal parse {movie_url}: {e}")
         return None
+
+
+def _repair_seed_item(item: dict) -> str:
+    """Cek ulang server film seed: buang Hexload mati & tarik Voe mirror. Return status singkat."""
+    movie_url = item.get("url", "")
+    if not _is_klikxxi_url(movie_url):
+        return "skip"
+    sess = get_http_session()
+    try:
+        parsed_init = urlparse(movie_url)
+        ref_init = f"{parsed_init.scheme}://{parsed_init.netloc}/"
+        res = sess.get(movie_url, headers={"Referer": ref_init}, timeout=12, allow_redirects=True)
+        if res.status_code in (404, 410):
+            item["servers"] = []
+            item["embed_url"] = ""
+            item["server_checked"] = True
+            return "removed"
+        if res.status_code != 200:
+            return "net_err"
+        res.encoding = "utf-8"
+        final_url = res.url or movie_url
+        parsed_final = urlparse(final_url)
+        site_origin = f"{parsed_final.scheme}://{parsed_final.netloc}"
+
+        new_servers, has_pid, had_net_err = _extract_servers_klikxxi(res.text, final_url, site_origin)
+        if not has_pid:
+            return "net_err"
+
+        had_streamasia = any(_is_streamasia_url(s.get("url", "")) for s in item.get("servers") or [])
+        had_voe = any(s.get("name") == "Voe" for s in item.get("servers") or [])
+        now_voe = any(s.get("name") == "Voe" for s in new_servers)
+        now_hex = any(s.get("name") == "Hexload" for s in new_servers)
+
+        if new_servers:
+            item["servers"] = new_servers
+            item["embed_url"] = _pick_primary_embed_url(new_servers)
+            item["server_checked"] = not had_net_err
+            if not had_streamasia and not now_hex and now_voe:
+                return "saved_voe"
+            if not had_voe and now_voe:
+                return "added_voe"
+            return "ok"
+
+        if had_net_err:
+            return "net_err"
+
+        item["servers"] = []
+        item["embed_url"] = ""
+        item["server_checked"] = True
+        return "removed"
+    except Exception:
+        return "net_err"
 
 
 def build_pagination_url(base: str, page: int) -> str:
@@ -1071,7 +1274,6 @@ def _extract_movie_links_from_listing(html_text: str, page_url: str) -> list[str
     base_host = parsed_page.netloc.lower().removeprefix("www.")
 
     candidates = []
-    # Pola utama kartu film Muvipro
     for m in re.findall(
         r'<h2[^>]*class=["\'][^"\']*entry-title[^"\']*["\'][^>]*>.*?<a[^>]+href=["\']([^"\']+)["\']',
         html_text,
@@ -1079,7 +1281,6 @@ def _extract_movie_links_from_listing(html_text: str, page_url: str) -> list[str
     ):
         candidates.append(m)
 
-    # Pola cadangan slug film berakhiran tahun (mis. warak-2026/, the-drift-ice-skater-2026-2/)
     for m in re.findall(
         r'href=["\'](https?://[^"\']*[a-z0-9-]+-(?:19|20)\d{2}(?:-\d{1,2})?/)["\']',
         html_text,
@@ -1131,7 +1332,7 @@ def scrape_klikxxi():
     start_ts = time.time()
     print(f"[i] TMDB_API_KEY: {'AKTIF' if _is_valid_tmdb_key() else 'KOSONG / TIDAK VALID'}")
     print(
-        f"[i] Mode: {'Hanya StreamAsia' if ONLY_STREAMASIA else 'StreamAsia + Hexload saja (Voe/HGCloud/Luplaylu dibuang)'}"
+        f"[i] Mode: {'Hanya StreamAsia' if ONLY_STREAMASIA else 'StreamAsia + Hexload (cek hidup) + Voe (auto-mirror)'}"
     )
 
     movies_data = _load_json_list(OUTPUT_FILE)
@@ -1210,18 +1411,54 @@ def scrape_klikxxi():
         except Exception as e:
             print(f"[!] Gagal memproses manual_movies.json: {e}")
 
-    # Rapikan & bersihkan server lama (Voe/HGCloud otomatis terhapus dari pelem.json)
-    cleaned_count = 0
+    # Rapikan urutan server seed lama (Voe mirror dipertahankan)
     for item in movies_data:
         raw_servers = item.get("servers") if isinstance(item.get("servers"), list) else []
-        orig_len = len(raw_servers)
         sorted_servers = _sort_servers_by_priority(raw_servers)
         item["servers"] = sorted_servers
         item["embed_url"] = _pick_primary_embed_url(sorted_servers, item.get("embed_url", ""))
-        if len(sorted_servers) != orig_len:
-            cleaned_count += 1
-    if cleaned_count:
-        print(f"[v] Membersihkan server Voe/HGCloud pada {cleaned_count} film seed.")
+
+    # Repair seed lama: prioritas film non-StreamAsia (Hexload-only) dulu
+    dead_keys_this_run = set()
+    if MAX_REPAIR_SEED_PER_RUN > 0 and movies_data:
+        no_sa = [
+            m
+            for m in movies_data
+            if _is_klikxxi_url(m.get("url", ""))
+            and not m.get("server_checked")
+            and not any(_is_streamasia_url(s.get("url", "")) for s in m.get("servers") or [])
+        ]
+        with_sa = [
+            m
+            for m in movies_data
+            if _is_klikxxi_url(m.get("url", ""))
+            and not m.get("server_checked")
+            and any(_is_streamasia_url(s.get("url", "")) for s in m.get("servers") or [])
+        ]
+        items_to_repair = (no_sa + with_sa)[:MAX_REPAIR_SEED_PER_RUN]
+        if items_to_repair:
+            print(
+                f"[i] Repair server seed: {len(items_to_repair)} film "
+                f"(non-StreamAsia antre: {len(no_sa)}, dengan StreamAsia antre: {len(with_sa)})..."
+            )
+            with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+                r_statuses = list(executor.map(_repair_seed_item, items_to_repair))
+            saved_voe = r_statuses.count("saved_voe")
+            added_voe = r_statuses.count("added_voe")
+            removed_dead = r_statuses.count("removed")
+            net_errs = r_statuses.count("net_err")
+            print(
+                f"[v] Repair selesai -> selamat dgn Voe: {saved_voe} | tambah backup Voe: {added_voe} | "
+                f"hapus mati: {removed_dead} | retry nanti (net err): {net_errs}"
+            )
+            alive_seed = []
+            for m in movies_data:
+                if m.get("server_checked") and not _is_item_playable(m):
+                    dead_keys_this_run.add(_canonical_movie_key(m.get("url", "")))
+                else:
+                    alive_seed.append(m)
+            if alive_seed:
+                movies_data = alive_seed
 
     # Sinkron ulang rating & poster TMDB untuk item seed yang belum lengkap
     if _is_valid_tmdb_key():
@@ -1265,7 +1502,9 @@ def scrape_klikxxi():
             with ThreadPoolExecutor(max_workers=6) as executor:
                 list(executor.map(refresh_tmdb_item, items_need_tmdb))
 
-    processed_keys = {_canonical_movie_key(item.get("url")) for item in movies_data if item.get("url")}
+    processed_keys = {
+        _canonical_movie_key(item.get("url")) for item in movies_data if item.get("url")
+    } | dead_keys_this_run
     latest_keys_ordered = []
     new_added_total = 0
 
@@ -1277,7 +1516,6 @@ def scrape_klikxxi():
             break
 
         is_latest_source = base_url.rstrip("/") == SITE_HOME.rstrip("/")
-        # Homepage /page/2/ mengembalikan isi sama persis dengan p1, cukup p=1
         max_p = 1 if is_latest_source else END_PAGE
         seen_in_category = set()
         consecutive_empty_pages = 0
@@ -1404,13 +1642,17 @@ def scrape_klikxxi():
             film_reguler.append(m)
 
     movies_data = film_terbaru + film_reguler + film_india_jadul
-    playable_movies = [m for m in movies_data if _is_allowed_player_url(m.get("embed_url", ""))]
-    unplayable_movies = [m for m in movies_data if not _is_allowed_player_url(m.get("embed_url", ""))]
+    playable_movies = [m for m in movies_data if _is_item_playable(m)]
+    unplayable_movies = [m for m in movies_data if not _is_item_playable(m)]
     movies_data = playable_movies + unplayable_movies
 
-    streamasia_count = sum(
-        1 for m in playable_movies if _is_streamasia_url(m.get("embed_url", ""))
-    )
+    def _top_name(m: dict) -> str:
+        srvs = m.get("servers") or []
+        return srvs[0].get("name", "") if srvs else ""
+
+    streamasia_count = sum(1 for m in playable_movies if _top_name(m) == "StreamAsia")
+    hexload_count = sum(1 for m in playable_movies if _top_name(m) == "Hexload")
+    voe_count = sum(1 for m in playable_movies if _top_name(m) == "Voe")
     tmdb_rated_count = sum(
         1 for m in movies_data if m.get("rating") not in ("", "0.0", "1.5", None)
     )
@@ -1422,13 +1664,15 @@ def scrape_klikxxi():
     print(
         f"[i] Skip -> tanpa post_id: {_skip_stats['no_pid']} | "
         f"tanpa server valid: {_skip_stats['no_server']} | "
+        f"Hexload mati: {_skip_stats['dead_hexload']} | "
+        f"Voe mati: {_skip_stats['dead_voe']} | "
         f"HTTP!=200: {_skip_stats['http_err']} | err: {_skip_stats['exc']}"
     )
     print(
         f"\n[v] Selesai {elapsed:.1f}s | Baru: {new_added_total} | "
         f"Total: {len(movies_data)} | Siap Putar: {len(playable_movies)} "
-        f"(StreamAsia Utama: {streamasia_count}) | Kosong: {len(unplayable_movies)} | "
-        f"Punya Rating: {tmdb_rated_count}"
+        f"(StreamAsia: {streamasia_count}, Hexload: {hexload_count}, Voe: {voe_count}) | "
+        f"Kosong: {len(unplayable_movies)} | Punya Rating: {tmdb_rated_count}"
     )
 
 
