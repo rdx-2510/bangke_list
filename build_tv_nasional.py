@@ -130,12 +130,27 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "bein_sports_extra": [
         "amagi.tv/playlist.m3u8",
     ],
-    # Prioritaskan SPO TV ID / rajaweb_prem sebelum fallback itz_play
     "spotv": [
+        "hometv.biz.id/play/",
+        "spo tv fhd",
+        "spo tv hd",
         "spo tv id",
-        "spotv id",
-        "spotv indonesia",
         "spotv",
+    ],
+    "premier_league": [
+        "hometv.biz.id/play/",
+    ],
+    "laliga": [
+        "hometv.biz.id/play/",
+    ],
+    "serie_a": [
+        "hometv.biz.id/play/",
+    ],
+    "bundesliga": [
+        "hometv.biz.id/play/",
+    ],
+    "ucl": [
+        "hometv.biz.id/play/",
     ],
 }
 
@@ -145,6 +160,7 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "video.detik.com/livecnn/",
     "video.detik.com/livecnbc/",
     "poclive.rctiplus.id/",
+    "hometv.biz.id/play/",
 )
 
 FORCE_INCLUDE_SLUGS: set[str] = set()
@@ -232,13 +248,13 @@ TARGET_CHANNELS = [
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
     ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
-    ("SPOTV", "spotv", ["spo tv id", "spotv id", "spotv", "spo tv"]),
-    # Backup kanal khusus liga & kompetisi sepak bola dari playlist (mis. rajaweb_prem)
-    ("PREMIER LEAGUE", "premier_league", ["premier league", "epl", "liga inggris"]),
-    ("LALIGA", "laliga", ["laliga", "la liga", "liga spanyol"]),
-    ("SERIE A", "serie_a", ["serie a", "liga italia"]),
-    ("BUNDESLIGA", "bundesliga", ["bundesliga", "liga jerman"]),
-    ("UCL", "ucl", ["champions league", "uefa champions", "ucl"]),
+    ("SPOTV", "spotv", ["spo tv fhd", "spo tv hd", "spo tv id", "spotv", "spo tv"]),
+    # Backup kanal khusus liga & kompetisi sepak bola dari playlist rajaweb_prem
+    ("PREMIER LEAGUE", "premier_league", ["hub premier", "premier sports", "premier league", "epl"]),
+    ("LALIGA", "laliga", ["laliga", "la liga"]),
+    ("SERIE A", "serie_a", ["sky sport calcio", "live serie a", "serie a"]),
+    ("BUNDESLIGA", "bundesliga", ["bundesliga"]),
+    ("UCL", "ucl", ["ucl live", "tnt 1", "tnt 2", "tnt 3", "tnt 4", "champions league", "ucl"]),
 ]
 
 CUSTOM_MATCHED_LABELS = {
@@ -376,11 +392,16 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     u = url.lower()
     g = group_title.strip().lower()
     combined = f"{t} {u}"
+    full_text = f"{t} {g} {u}"
 
     if not t and not g:
         return None
 
-    if any(pat in combined for pat in BLOCKED_URL_PATTERNS):
+    if any(pat in full_text for pat in BLOCKED_URL_PATTERNS):
+        return None
+
+    # Abaikan jadwal pertandingan / match-only agar tidak memenuhi kanal backup liga
+    if "akan datang" in g or re.search(r"\bvs\b", t) or "(match only)" in t:
         return None
 
     if "ugtv" in combined or "gunadarma" in combined:
@@ -399,19 +420,19 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         if re.search(r"\bbein\s*sports?\s*3\b(?!\d)", t):
             return "BEIN SPORTS 3"
 
-    if re.search(r"\bspo[\s\-_]?tv(?:\s*id|\s*indonesia)?\b|\bspo\s*tv\s*id\b", combined):
+    if re.search(r"\bspo[\s\-_]?tv(?:\s*(?:fhd|hd|id|indonesia))?\b", combined):
         return "SPOTV"
 
     # Backup kanal khusus liga & kompetisi sepak bola
-    if re.search(r"\b(premier\s*league|epl|liga\s*inggris)\b", combined):
+    if re.search(r"\b(hub\s*premier|premier\s*sports|premier\s*league|epl)\b", t):
         return "PREMIER LEAGUE"
-    if re.search(r"\b(la\s*liga|laliga|liga\s*spanyol)\b", combined):
+    if "laliga" in g or re.search(r"\b(la\s*liga|laliga)\b", t):
         return "LALIGA"
-    if re.search(r"\b(serie\s*a|liga\s*italia)\b", combined):
+    if re.search(r"\b(sky\s*sport\s*calcio|live\s*serie\s*a|serie\s*a)\b", t):
         return "SERIE A"
-    if re.search(r"\b(bundesliga|liga\s*jerman)\b", combined):
+    if "bundesliga" in g or re.search(r"\bbundesliga\b", t):
         return "BUNDESLIGA"
-    if re.search(r"\b(uefa\s*champions(?:\s*league)?|champions\s*league|ucl)\b", combined):
+    if "ucl" in g or re.search(r"\b(ucl\s*live|tnt\s*[1-4]|champions\s*league|ucl)\b", t):
         return "UCL"
 
     india_news_markers = [
@@ -948,16 +969,17 @@ def check_urls_parallel(
 
 
 def _priority_rank(slug: str, url: str, source: str = "", raw_title: str = "") -> int:
-    """Urutan 0, 1, 2... untuk server pilihan APK; 999 untuk server aktif tambahan lainnya."""
     src_low = (source or "").lower()
     title_low = (raw_title or "").lower()
     u_low = (url or "").lower()
 
     if slug == "spotv":
-        if "rajaweb" in src_low and ("id" in title_low or "indonesia" in title_low):
+        if "rajaweb" in src_low and "fhd" in title_low:
             return 0
-        if "rajaweb" in src_low:
+        if "rajaweb" in src_low and "hd" in title_low:
             return 1
+        if "rajaweb" in src_low:
+            return 2
 
     patterns = PREFERRED_SERVER_PATTERNS.get(slug)
     if not patterns:
@@ -965,7 +987,7 @@ def _priority_rank(slug: str, url: str, source: str = "", raw_title: str = "") -
     haystack = f"{title_low} {u_low}"
     for idx, pat in enumerate(patterns):
         if pat.lower() in haystack:
-            return idx + 2 if slug == "spotv" else idx
+            return idx + 3 if slug == "spotv" else idx
     return 999
 
 
