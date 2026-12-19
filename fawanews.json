@@ -1,14 +1,60 @@
 {
     "name": "Sports Data",
-    "last_update_time": "08:01:16 AM 19-12-2026",
-    "total_matches": 5,
-    "live_match": 5,
+    "last_update_time": "09:00:56 AM 19-12-2026",
+    "total_matches": 4,
+    "live_match": 4,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Melbourne City vs Melbourne Victory",
+            "timestamp": 1797670855,
+            "eventInfo": {
+                "teamA": "Melbourne City",
+                "teamB": "Melbourne Victory",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/55GGG.m3u8",
+                    "referer": "http://www.fawanews.sc/Melbourne%20City%20vs%20Melbourne%20Victory.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Penang vs Negeri Sembilan",
+            "timestamp": 1797670856,
+            "eventInfo": {
+                "teamA": "Penang",
+                "teamB": "Negeri Sembilan",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:00:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/OOOOAAAAAQAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Penang%20vs%20Negeri%20Sembilan.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Kawasaki Frontale vs Kashiwa Reysol",
-            "timestamp": 1797667275,
+            "timestamp": 1797670856,
             "eventInfo": {
                 "teamA": "Kawasaki Frontale",
                 "teamB": "Kashiwa Reysol",
@@ -16,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:15 AM"
+                "startTime": "19/12/2026 09:00:56 AM"
             },
             "streams": [
                 {
@@ -31,7 +77,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Gamba Osaka vs Machida",
-            "timestamp": 1797667275,
+            "timestamp": 1797670856,
             "eventInfo": {
                 "teamA": "Gamba Osaka",
                 "teamB": "Machida",
@@ -39,82 +85,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:15 AM"
+                "startTime": "19/12/2026 09:00:56 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/OOOOA.m3u8",
                     "referer": "http://www.fawanews.sc/Gamba%20Osaka%20vs%20Machida.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Vissel Kobe vs Yokohama F Marinos",
-            "timestamp": 1797667275,
-            "eventInfo": {
-                "teamA": "Vissel Kobe",
-                "teamB": "Yokohama F Marinos",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:15 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/OOOOAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Vissel%20Kobe%20vs%20Yokohama%20F%20Marinos.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Kashima Antlers vs Tokyo Verdy",
-            "timestamp": 1797667276,
-            "eventInfo": {
-                "teamA": "Kashima Antlers",
-                "teamB": "Tokyo Verdy",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:16 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/OOOOAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Kashima%20Antlers%20vs%20Tokyo%20Verdy.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Brisbane Roar vs WS Wanderers",
-            "timestamp": 1797667276,
-            "eventInfo": {
-                "teamA": "Brisbane Roar",
-                "teamB": "WS Wanderers",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:16 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/OOOO.m3u8",
-                    "referer": "http://www.fawanews.sc/Brisbane%20Roar%20vs%20WS%20Wanderers.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]

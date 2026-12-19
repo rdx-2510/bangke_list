@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "08:01:28 AM 19-12-2026",
+    "last_update_time": "09:01:08 AM 19-12-2026",
     "total_matches": 27,
-    "live_match": 25,
+    "live_match": 27,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Brentford vs Newcastle",
-            "timestamp": 1797667278,
+            "timestamp": 1797670858,
             "eventInfo": {
                 "teamA": "Brentford",
                 "teamB": "Newcastle",
@@ -16,12 +16,12 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:18 AM"
+                "startTime": "19/12/2026 09:00:58 AM"
             },
             "streams": [
                 {
                     "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tnt2.m3u8",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/tnt.m3u8",
                     "referer": "https://roxiestreams.info/",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
@@ -31,7 +31,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Birmingham City vs West Ham",
-            "timestamp": 1797667278,
+            "timestamp": 1797670858,
             "eventInfo": {
                 "teamA": "Birmingham City",
                 "teamB": "West Ham",
@@ -39,30 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:18 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/beines.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Swansea vs Preston North End",
-            "timestamp": 1797667279,
-            "eventInfo": {
-                "teamA": "Swansea",
-                "teamB": "Preston North End",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:19 AM"
+                "startTime": "19/12/2026 09:00:58 AM"
             },
             "streams": [
                 {
@@ -76,8 +53,54 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Millwall vs Charlton Athletic",
+            "timestamp": 1797670859,
+            "eventInfo": {
+                "teamA": "Millwall",
+                "teamB": "Charlton Athletic",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:00:59 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/millwall.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Swansea vs Preston North End",
+            "timestamp": 1797670859,
+            "eventInfo": {
+                "teamA": "Swansea",
+                "teamB": "Preston North End",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:00:59 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/cbssn.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Watford vs Bolton Wanderers",
-            "timestamp": 1797667279,
+            "timestamp": 1797670860,
             "eventInfo": {
                 "teamA": "Watford",
                 "teamB": "Bolton Wanderers",
@@ -85,7 +108,76 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:19 AM"
+                "startTime": "19/12/2026 09:01:00 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/plus.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sevilla vs Racing Santander",
+            "timestamp": 1797670860,
+            "eventInfo": {
+                "teamA": "Sevilla",
+                "teamB": "Racing Santander",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:00 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/dep.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sassuolo vs Parma",
+            "timestamp": 1797670861,
+            "eventInfo": {
+                "teamA": "Sassuolo",
+                "teamB": "Parma",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:01 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/beinhk.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Bayer Leverkusen vs Frankfurt",
+            "timestamp": 1797670861,
+            "eventInfo": {
+                "teamA": "Bayer Leverkusen",
+                "teamB": "Frankfurt",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:01 AM"
             },
             "streams": [
                 {
@@ -99,77 +191,8 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Sevilla vs Racing Santander",
-            "timestamp": 1797667280,
-            "eventInfo": {
-                "teamA": "Sevilla",
-                "teamB": "Racing Santander",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:20 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tnt.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Sassuolo vs Parma",
-            "timestamp": 1797667280,
-            "eventInfo": {
-                "teamA": "Sassuolo",
-                "teamB": "Parma",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:20 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/main.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Bayer Leverkusen vs Frankfurt",
-            "timestamp": 1797667281,
-            "eventInfo": {
-                "teamA": "Bayer Leverkusen",
-                "teamB": "Frankfurt",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:21 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tsn.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
             "event_name": "Bournemouth vs Coventry",
-            "timestamp": 1797667281,
+            "timestamp": 1797670862,
             "eventInfo": {
                 "teamA": "Bournemouth",
                 "teamB": "Coventry",
@@ -177,12 +200,12 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:21 AM"
+                "startTime": "19/12/2026 09:01:02 AM"
             },
             "streams": [
                 {
                     "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tnt.m3u8",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/sky7.m3u8",
                     "referer": "https://roxiestreams.info/",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
@@ -192,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Leeds vs Fulham",
-            "timestamp": 1797667281,
+            "timestamp": 1797670862,
             "eventInfo": {
                 "teamA": "Leeds",
                 "teamB": "Fulham",
@@ -200,7 +223,30 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:21 AM"
+                "startTime": "19/12/2026 09:01:02 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/usa.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Manchester City vs Hull",
+            "timestamp": 1797670863,
+            "eventInfo": {
+                "teamA": "Manchester City",
+                "teamB": "Hull",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:03 AM"
             },
             "streams": [
                 {
@@ -214,31 +260,8 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Manchester City vs Hull",
-            "timestamp": 1797667282,
-            "eventInfo": {
-                "teamA": "Manchester City",
-                "teamB": "Hull",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:22 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tntt.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
             "event_name": "Gillingham vs Cheltenham Town",
-            "timestamp": 1797667282,
+            "timestamp": 1797670863,
             "eventInfo": {
                 "teamA": "Gillingham",
                 "teamB": "Cheltenham Town",
@@ -246,12 +269,12 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:22 AM"
+                "startTime": "19/12/2026 09:01:03 AM"
             },
             "streams": [
                 {
                     "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/athletic.m3u8",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/gill.m3u8",
                     "referer": "https://roxiestreams.info/",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
@@ -260,21 +283,21 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Reading vs Leicester",
-            "timestamp": 1797667282,
+            "event_name": "Burnley vs Stoke City",
+            "timestamp": 1797670863,
             "eventInfo": {
-                "teamA": "Reading",
-                "teamB": "Leicester",
+                "teamA": "Burnley",
+                "teamB": "Stoke City",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:22 AM"
+                "startTime": "19/12/2026 09:01:03 AM"
             },
             "streams": [
                 {
                     "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/foot.m3u8",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/stoke.m3u8",
                     "referer": "https://roxiestreams.info/",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
@@ -284,7 +307,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Middlesbrough vs Portsmouth",
-            "timestamp": 1797667283,
+            "timestamp": 1797670863,
             "eventInfo": {
                 "teamA": "Middlesbrough",
                 "teamB": "Portsmouth",
@@ -292,12 +315,12 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:23 AM"
+                "startTime": "19/12/2026 09:01:03 AM"
             },
             "streams": [
                 {
                     "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/brentford.m3u8",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/port.m3u8",
                     "referer": "https://roxiestreams.info/",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
@@ -307,7 +330,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Norwich vs Wolves",
-            "timestamp": 1797667284,
+            "timestamp": 1797670864,
             "eventInfo": {
                 "teamA": "Norwich",
                 "teamB": "Wolves",
@@ -315,7 +338,30 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:24 AM"
+                "startTime": "19/12/2026 09:01:04 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/cbssn.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Southampton vs Blackburn Rovers",
+            "timestamp": 1797670864,
+            "eventInfo": {
+                "teamA": "Southampton",
+                "teamB": "Blackburn Rovers",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:04 AM"
             },
             "streams": [
                 {
@@ -329,16 +375,39 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Southampton vs Blackburn Rovers",
-            "timestamp": 1797667284,
+            "event_name": "Valencia vs Espanyol",
+            "timestamp": 1797670865,
             "eventInfo": {
-                "teamA": "Southampton",
-                "teamB": "Blackburn Rovers",
+                "teamA": "Valencia",
+                "teamB": "Espanyol",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:24 AM"
+                "startTime": "19/12/2026 09:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/dep.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Galatasaray vs Alanyaspor",
+            "timestamp": 1797670865,
+            "eventInfo": {
+                "teamA": "Galatasaray",
+                "teamB": "Alanyaspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:05 AM"
             },
             "streams": [
                 {
@@ -352,54 +421,8 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Valencia vs Espanyol",
-            "timestamp": 1797667285,
-            "eventInfo": {
-                "teamA": "Valencia",
-                "teamB": "Espanyol",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:25 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tnt.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Galatasaray vs Alanyaspor",
-            "timestamp": 1797667285,
-            "eventInfo": {
-                "teamA": "Galatasaray",
-                "teamB": "Alanyaspor",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:25 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/colo.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
             "event_name": "Al Quadisiya vs Al-Ahli",
-            "timestamp": 1797667286,
+            "timestamp": 1797670866,
             "eventInfo": {
                 "teamA": "Al Quadisiya",
                 "teamB": "Al-Ahli",
@@ -407,7 +430,7 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:26 AM"
+                "startTime": "19/12/2026 09:01:06 AM"
             },
             "streams": [
                 {
@@ -422,7 +445,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Milan vs Como",
-            "timestamp": 1797667286,
+            "timestamp": 1797670866,
             "eventInfo": {
                 "teamA": "Milan",
                 "teamB": "Como",
@@ -430,7 +453,7 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:26 AM"
+                "startTime": "19/12/2026 09:01:06 AM"
             },
             "streams": [
                 {
@@ -445,7 +468,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Liverpool vs Tottenham",
-            "timestamp": 1797667286,
+            "timestamp": 1797670866,
             "eventInfo": {
                 "teamA": "Liverpool",
                 "teamB": "Tottenham",
@@ -453,76 +476,7 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:26 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/news.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "RB Leipzig vs Dortmund",
-            "timestamp": 1797667287,
-            "eventInfo": {
-                "teamA": "RB Leipzig",
-                "teamB": "Dortmund",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:27 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tsn.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Osasuna vs Villarreal",
-            "timestamp": 1797667287,
-            "eventInfo": {
-                "teamA": "Osasuna",
-                "teamB": "Villarreal",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:27 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tnt.m3u8",
-                    "referer": "https://roxiestreams.info/",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Roma vs Juventus",
-            "timestamp": 1797667287,
-            "eventInfo": {
-                "teamA": "Roma",
-                "teamB": "Juventus",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "RoxieStreams Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 08:01:27 AM"
+                "startTime": "19/12/2026 09:01:06 AM"
             },
             "streams": [
                 {
@@ -536,8 +490,77 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "RB Leipzig vs Dortmund",
+            "timestamp": 1797670867,
+            "eventInfo": {
+                "teamA": "RB Leipzig",
+                "teamB": "Dortmund",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:07 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/one.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Osasuna vs Villarreal",
+            "timestamp": 1797670867,
+            "eventInfo": {
+                "teamA": "Osasuna",
+                "teamB": "Villarreal",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:07 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/dep.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Roma vs Juventus",
+            "timestamp": 1797670867,
+            "eventInfo": {
+                "teamA": "Roma",
+                "teamB": "Juventus",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:07 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/golazo.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Barcelona vs Real Sociedad",
-            "timestamp": 1797667287,
+            "timestamp": 1797670867,
             "eventInfo": {
                 "teamA": "Barcelona",
                 "teamB": "Real Sociedad",
@@ -545,12 +568,35 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:27 AM"
+                "startTime": "19/12/2026 09:01:07 AM"
             },
             "streams": [
                 {
                     "channel_name": "FHD",
-                    "stream_url": "https://admin2.formaturamaxi.com.br/tnt.m3u8",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/dep.m3u8",
+                    "referer": "https://roxiestreams.info/",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "PSG vs Pierre Milizac",
+            "timestamp": 1797670868,
+            "eventInfo": {
+                "teamA": "PSG",
+                "teamB": "Pierre Milizac",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "RoxieStreams Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:01:08 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FHD",
+                    "stream_url": "https://admin2.formaturamaxi.com.br/beines.m3u8",
                     "referer": "https://roxiestreams.info/",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
@@ -560,7 +606,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "River Plate vs Belgrano",
-            "timestamp": 1797667288,
+            "timestamp": 1797670868,
             "eventInfo": {
                 "teamA": "River Plate",
                 "teamB": "Belgrano",
@@ -568,7 +614,7 @@
                 "teamBFlag": "",
                 "eventName": "RoxieStreams Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 08:01:28 AM"
+                "startTime": "19/12/2026 09:01:08 AM"
             },
             "streams": [
                 {
