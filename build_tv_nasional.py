@@ -27,15 +27,8 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     ),
 ]
 
-# Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
-EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
-    # "antv": [],
-    # "rcti": [],
-}
+EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {}
 
-# Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
-# Server yang cocok dengan pola di bawah akan ditempatkan di urutan paling atas (Server 1, dst.),
-# sedangkan server aktif lainnya (200 OK) tetap ikut masuk di bawahnya.
 PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "transtv": [
         "live.cnnindonesia.com/transtv/",
@@ -137,12 +130,15 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "bein_sports_extra": [
         "amagi.tv/playlist.m3u8",
     ],
+    # Prioritaskan SPO TV ID / rajaweb_prem sebelum fallback itz_play
     "spotv": [
+        "spo tv id",
+        "spotv id",
+        "spotv indonesia",
         "spotv",
     ],
 }
 
-# Pola URL yang diizinkan ikut masuk meski pemeriksaan dari runner gagal (mis. token hdnts / geo-block)
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "live.cnnindonesia.com/transtv/",
     "live.cnnindonesia.com/trans7/",
@@ -151,7 +147,6 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "poclive.rctiplus.id/",
 )
 
-# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH / MPD_DRM_NO_KEY)
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
 BLOCKED_URL_PATTERNS = [
@@ -166,18 +161,15 @@ BLOCKED_URL_PATTERNS = [
     "/api/v1/titles/",
 ]
 
-# Server lisensi DRM Widevine yang sudah terkonfirmasi mati (LIC:404) agar tidak mengotori MPD aktif
 BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
     "bandeltv.xyz",
 )
 
-# Pola domain HLS non-DRM yang kadang salah diberi tag #KODIPROP di playlist publik
 FALSE_DRM_M3U8_DOMAINS: tuple[str, ...] = (
     "live.cnnindonesia.com/",
     "video.detik.com/",
 )
 
-# Prefix negara asing di Play.m3u8 (format: "Negara ▎Nama Channel") yang bukan TV nasional ID
 FOREIGN_COUNTRY_PREFIX_RE = re.compile(
     r"^(vietnam|india|malaysia|thailand|philippines|singapore|taiwan|china|"
     r"hong\s*kong|korea|south\s*korea|japan|usa|united\s*states|united\s*kingdom|"
@@ -240,7 +232,13 @@ TARGET_CHANNELS = [
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
     ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
-    ("SPOTV", "spotv", ["spotv", "spo tv"]),
+    ("SPOTV", "spotv", ["spo tv id", "spotv id", "spotv", "spo tv"]),
+    # Backup kanal khusus liga & kompetisi sepak bola dari playlist (mis. rajaweb_prem)
+    ("PREMIER LEAGUE", "premier_league", ["premier league", "epl", "liga inggris"]),
+    ("LALIGA", "laliga", ["laliga", "la liga", "liga spanyol"]),
+    ("SERIE A", "serie_a", ["serie a", "liga italia"]),
+    ("BUNDESLIGA", "bundesliga", ["bundesliga", "liga jerman"]),
+    ("UCL", "ucl", ["champions league", "uefa champions", "ucl"]),
 ]
 
 CUSTOM_MATCHED_LABELS = {
@@ -265,12 +263,14 @@ CUSTOM_MATCHED_LABELS = {
     "BEIN SPORTS 3",
     "BEIN SPORTS EXTRA",
     "SPOTV",
+    "PREMIER LEAGUE",
+    "LALIGA",
+    "SERIE A",
+    "BUNDESLIGA",
+    "UCL",
 }
 
-MANUAL_LOGO_OVERRIDES: dict[str, str] = {
-    # Isi URL logo berwarna/gelap jika logo bawaan terlihat putih di kartu putih
-    # "beritasatu": "https://commons.wikimedia.org/wiki/File:BeritaSatu_(Flat).svg",
-}
+MANUAL_LOGO_OVERRIDES: dict[str, str] = {}
 
 DEFAULT_UA = (
     "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
@@ -280,7 +280,7 @@ DEFAULT_UA = (
 CHECK_TIMEOUT = 6.0
 MAX_WORKERS = 10
 MAX_M3U8_BYTES = 16384
-MAX_MPD_BYTES = 327680  # 320 KB agar manifest besar (mis. beIN ~105 KB) terbaca utuh untuk cek default_KID
+MAX_MPD_BYTES = 327680
 
 
 def extract_attr(line: str, attr_name: str) -> str:
@@ -386,11 +386,9 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     if "ugtv" in combined or "gunadarma" in combined:
         return None
 
-    # Abaikan channel berawalan negara asing
     if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
         return None
 
-    # beIN Sports (EXTRA dicek duluan sebelum 1/2/3)
     if re.search(r"\bbein\s*sports?\s*e?xtra\b", t):
         return "BEIN SPORTS EXTRA"
     if not FOREIGN_BEIN_MARKERS_RE.search(t):
@@ -401,8 +399,20 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         if re.search(r"\bbein\s*sports?\s*3\b(?!\d)", t):
             return "BEIN SPORTS 3"
 
-    if re.search(r"\bspo[\s\-_]?tv\b", combined):
+    if re.search(r"\bspo[\s\-_]?tv(?:\s*id|\s*indonesia)?\b|\bspo\s*tv\s*id\b", combined):
         return "SPOTV"
+
+    # Backup kanal khusus liga & kompetisi sepak bola
+    if re.search(r"\b(premier\s*league|epl|liga\s*inggris)\b", combined):
+        return "PREMIER LEAGUE"
+    if re.search(r"\b(la\s*liga|laliga|liga\s*spanyol)\b", combined):
+        return "LALIGA"
+    if re.search(r"\b(serie\s*a|liga\s*italia)\b", combined):
+        return "SERIE A"
+    if re.search(r"\b(bundesliga|liga\s*jerman)\b", combined):
+        return "BUNDESLIGA"
+    if re.search(r"\b(uefa\s*champions(?:\s*league)?|champions\s*league|ucl)\b", combined):
+        return "UCL"
 
     india_news_markers = [
         "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
@@ -527,7 +537,6 @@ def parse_m3u(text: str, source_name: str):
                 license_key = ""
                 seen_url_for_entry = False
 
-            # Terima #EXTINF:-1 maupun #EXTINF:0 (dipakai BEIN SPORTS 1/2/3 di nontontv)
             if "billed-msg=" in s or not re.match(r"^#EXTINF:(?:-1|0)\b", s):
                 reset_state()
                 continue
@@ -686,6 +695,16 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return bool(re.search(rf"\bbein\s*sports?\s*{num}\b(?!\d)", combined))
     if slug == "spotv":
         return bool(re.search(r"\bspo[\s\-_]?tv\b", combined))
+    if slug == "premier_league":
+        return bool(re.search(r"\b(premier\s*league|epl)\b", combined))
+    if slug == "laliga":
+        return bool(re.search(r"\b(la\s*liga|laliga)\b", combined))
+    if slug == "serie_a":
+        return bool(re.search(r"\bserie\s*a\b", combined))
+    if slug == "bundesliga":
+        return "bundesliga" in combined
+    if slug == "ucl":
+        return bool(re.search(r"\b(champions\s*league|ucl)\b", combined))
 
     return any(kw in combined for kw in keywords)
 
@@ -778,7 +797,6 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     if not txt:
         return False
 
-    # Deteksi MPD XML lebih dulu karena beberapa proxy (mis. nextgenz.my.id / Transvision) memakai Content-Type lain
     if "<mpd" in txt or "dash+xml" in ct:
         return True
 
@@ -869,7 +887,6 @@ def check_url(item: dict):
 
             playable = is_likely_playable_response(item["url"], status, ct, sample)
 
-            # Validasi manifest MPD: cek KID ClearKey & buang MPD terenkripsi tanpa kunci DRM
             if playable and (is_mpd_hint or "<mpd" in sample.lower()):
                 ck_pairs = _split_clearkey_pairs(item.get("license_key", ""))
                 if ck_pairs:
@@ -930,20 +947,29 @@ def check_urls_parallel(
     return results
 
 
-def _priority_rank(slug: str, url: str) -> int:
+def _priority_rank(slug: str, url: str, source: str = "", raw_title: str = "") -> int:
     """Urutan 0, 1, 2... untuk server pilihan APK; 999 untuk server aktif tambahan lainnya."""
+    src_low = (source or "").lower()
+    title_low = (raw_title or "").lower()
+    u_low = (url or "").lower()
+
+    if slug == "spotv":
+        if "rajaweb" in src_low and ("id" in title_low or "indonesia" in title_low):
+            return 0
+        if "rajaweb" in src_low:
+            return 1
+
     patterns = PREFERRED_SERVER_PATTERNS.get(slug)
     if not patterns:
         return 999
-    u_low = url.lower()
+    haystack = f"{title_low} {u_low}"
     for idx, pat in enumerate(patterns):
-        if pat.lower() in u_low:
-            return idx
+        if pat.lower() in haystack:
+            return idx + 2 if slug == "spotv" else idx
     return 999
 
 
 def _drm_rank(server: dict) -> int:
-    """0 = non-DRM, 1 = ClearKey (kid:key), 2 = Widevine / license URL."""
     if not server.get("drm"):
         return 0
     if _split_clearkey_pairs(server.get("license_key", "")):
@@ -1051,6 +1077,8 @@ def main():
                 "license_key": item.get("license_key", ""),
                 "http_status": status,
                 "content_type": ct,
+                "_source_name": item["source"],
+                "_raw_title": item["raw_title"],
             }
 
             if playable:
@@ -1058,17 +1086,18 @@ def main():
             elif slug in FORCE_INCLUDE_SLUGS or _is_geo_blocked_allowed(item["url"]):
                 forced_servers.append(server_obj)
 
-        # Urutkan: (1) Server pilihan APK paling atas, (2) Non-DRM -> ClearKey -> Widevine, (3) 200 OK dulu
         servers_final = active_servers + forced_servers
         servers_final.sort(
             key=lambda s: (
-                _priority_rank(slug, s["url"]),
+                _priority_rank(slug, s["url"], s.get("_source_name", ""), s.get("_raw_title", "")),
                 _drm_rank(s),
                 0 if s["http_status"] == 200 else 1,
             )
         )
 
         for idx, srv in enumerate(servers_final, start=1):
+            srv.pop("_source_name", None)
+            srv.pop("_raw_title", None)
             srv["label"] = f"Server {idx} · {srv['label']}"
 
         api_logo = auto_logos.get(slug, "")
