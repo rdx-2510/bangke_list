@@ -1,4 +1,3 @@
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
@@ -28,164 +27,33 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     ),
 ]
 
-DEFAULT_UA = (
-    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
-)
-
-# Cadangan langsung dari hasil grep rajaweb_prem (agar tidak hilang bila runner/parser melewatkan xui-id)
+# Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
-    "spotv": [
-        {
-            "label": "rajaweb_prem · SPO TV FHD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDseGsjRqTYZ3aQuwzm5XRrFw/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · SPO TV HD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQo37_Oay6ZsdlT69cilttE/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-    ],
-    "laliga": [
-        {
-            "label": "rajaweb_prem · LALIGA LIVE 1",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDscJE2l0F7B3cnOrIrIQOaIM/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · LALIGA LIVE 2",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsRQpIIRMm7vpV-xK9u61tfU/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · LALIGA LIVE 3",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXgLa2nbXdAuhfDbDa0LsYw/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · LALIGA LIVE 4",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsfsdd-oumlyW7-3qIGVV2wU/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · LALIGA LIVE 5",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsZ4fBXqvO2idAiK6QKZz7SU/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-    ],
-    "bundesliga": [
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 1",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUiDCCPqSHqPyq6yEDMYnd8/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 2",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsa79In-M0FdqYTEMqat9Y3g/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 3",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsRvzZ3LkLHXMBS5kRm-Qh4E/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 4",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsVswL5rAi2vM4YxgK33ZFWI/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 5",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsd0poSE7bep1OYEReFenCPs/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 6",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUVqT5HWQ-P_XCAsFhduC9g/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 7",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsfQVzVzZIUflbyLAxkO_Tko/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · BUNDESLIGA LIVE 8",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQRHWJtAhH3ABXOouvM62Zk/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-    ],
-    "ucl": [
-        {
-            "label": "rajaweb_prem · TNT 1 FHD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXJM2zpRtFTi2uDHVx8NYyM/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · TNT 1 HD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsYYuUMjOuUTfN7wqAAkeYtQ/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · TNT 2 FHD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsbp6k1_zu3JOqosqy2QEFHA/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · TNT 2 HD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsSAKlgJeYmejx7T9o9MOcqI/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · TNT 3 FHD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTpKe7TZ8IfZQMuJbLNTm-g/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · TNT 3 HD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsU2PsIHneXJ2NyoaRwOBpeI/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · TNT 4 FHD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTzh6zMVSqut2-iQDOvD_YA/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-        {
-            "label": "rajaweb_prem · TNT 4 HD",
-            "source": "rajaweb_prem",
-            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTXODVeqN078Joug4ZZtvk4/m3u8",
-            "user_agent": DEFAULT_UA,
-        },
-    ],
+    # Isi di sini jika sudah dapat link SPOTV yang terverifikasi hidup:
+    # "spotv": [
+    #     {
+    #         "label": "SPOTV Backup",
+    #         "source": "backup",
+    #         "url": "https://...",
+    #         "referer": "",
+    #         "origin": "",
+    #         "user_agent": "",
+    #         "drm": False,
+    #         "license_key": "",
+    #     },
+    # ],
 }
 
+# Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
+# Server yang cocok dengan pola di bawah akan ditempatkan di urutan paling atas (Server 1, dst.),
+# sedangkan server aktif lainnya (200 OK) tetap ikut masuk di bawahnya.
 PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
-    "transtv": ["live.cnnindonesia.com/transtv/"],
-    "trans7": ["live.cnnindonesia.com/trans7/"],
+    "transtv": [
+        "live.cnnindonesia.com/transtv/",
+    ],
+    "trans7": [
+        "live.cnnindonesia.com/trans7/",
+    ],
     "tvone": [
         "dens.tv/h/h40/",
         "nextgenz.my.id/event/pidio/play.mpd?id=783",
@@ -199,14 +67,25 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "nextgenz.my.id/event/pidio/play.mpd?id=204",
         "astatv.karaa.web.id/api/s/",
     ],
-    "rcti": ["poclive.rctiplus.id/"],
-    "mnctv": ["poclive.rctiplus.id/", "linier-mnctv.rctiplus.id/"],
-    "gtv": ["poclive.rctiplus.id/", "linier-gtv.rctiplus.id/"],
+    "rcti": [
+        "poclive.rctiplus.id/",
+    ],
+    "mnctv": [
+        "poclive.rctiplus.id/",
+        "linier-mnctv.rctiplus.id/",
+    ],
+    "gtv": [
+        "poclive.rctiplus.id/",
+        "linier-gtv.rctiplus.id/",
+    ],
     "indosiar": [
         "nextgenz.my.id/event/pidio/play.mpd?id=205",
         "astatv.karaa.web.id/api/s/",
     ],
-    "kompastv": ["dens.tv/s/s104/", "dsgtq5sngxkde.cloudfront.net/kompas/"],
+    "kompastv": [
+        "dens.tv/s/s104/",
+        "dsgtq5sngxkde.cloudfront.net/kompas/",
+    ],
     "moji_tv": [
         "dens.tv/h/h207/",
         "tvratu.my.id/nissa/index.mpd?id=206",
@@ -217,53 +96,74 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "linier-inews.rctiplus.id/",
         "dsgtq5sngxkde.cloudfront.net/inews/",
     ],
-    "cnn_indonesia": ["video.detik.com/livecnn/"],
-    "cnbc_indonesia": ["video.detik.com/livecnbc/"],
-    "tvri_nasional": ["dens.tv/h/h17/", "ott-balancer.tvri.go.id/"],
-    "tvri_world": ["ott-balancer.tvri.go.id/live/eds/tvriworld/"],
-    "rtv": ["rtvstream.rtv.co.id", "dens.tv/h/h10/"],
-    "mdtv": ["dens.tv/h/h223/"],
-    "magna": ["edge.medcom.id/live-edge/", "dens.tv/h/h24/"],
-    "metro_tv": ["edge.medcom.id/live-edge/", "dens.tv/"],
-    "beritasatu": ["dens.tv/h/h314/"],
-    "daai_tv": ["pull.daaiplus.com/"],
-    "nusantara_tv": ["nusantaratv.siar.us/"],
-    "indonesiana_tv": ["tvstreamcast.com/indonesiana.m3u8"],
-    "bein_sports_1": ["otte.cache.aiv-cdn.net/bom-nitro/"],
-    "bein_sports_2": ["otte.cache.aiv-cdn.net/bom-nitro/"],
-    "bein_sports_3": ["otte.cache.aiv-cdn.net/bom-nitro/"],
-    "bein_sports_extra": ["amagi.tv/playlist.m3u8"],
+    "cnn_indonesia": [
+        "video.detik.com/livecnn/",
+    ],
+    "cnbc_indonesia": [
+        "video.detik.com/livecnbc/",
+    ],
+    "tvri_nasional": [
+        "dens.tv/h/h17/",
+        "ott-balancer.tvri.go.id/",
+    ],
+    "tvri_world": [
+        "ott-balancer.tvri.go.id/live/eds/tvriworld/",
+    ],
+    "rtv": [
+        "rtvstream.rtv.co.id",
+        "dens.tv/h/h10/",
+    ],
+    "mdtv": [
+        "dens.tv/h/h223/",
+    ],
+    "magna": [
+        "edge.medcom.id/live-edge/",
+        "dens.tv/h/h24/",
+    ],
+    "metro_tv": [
+        "edge.medcom.id/live-edge/",
+        "dens.tv/",
+    ],
+    "beritasatu": [
+        "dens.tv/h/h314/",
+    ],
+    "daai_tv": [
+        "pull.daaiplus.com/",
+    ],
+    "nusantara_tv": [
+        "nusantaratv.siar.us/",
+    ],
+    "indonesiana_tv": [
+        "tvstreamcast.com/indonesiana.m3u8",
+    ],
+    "bein_sports_1": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_2": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_3": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "bein_sports_extra": [
+        "amagi.tv/playlist.m3u8",
+    ],
     "spotv": [
-        "hometv.biz.id/play/",
-        "spo tv fhd",
-        "spo tv hd",
-        "spo tv id",
         "spotv",
     ],
-    "premier_league": ["hometv.biz.id/play/"],
-    "laliga": ["hometv.biz.id/play/"],
-    "serie_a": ["hometv.biz.id/play/"],
-    "bundesliga": ["hometv.biz.id/play/"],
-    "ucl": ["hometv.biz.id/play/"],
 }
 
+# Pola URL yang diizinkan ikut masuk meski pemeriksaan dari runner gagal (mis. token hdnts / geo-block)
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "live.cnnindonesia.com/transtv/",
     "live.cnnindonesia.com/trans7/",
     "video.detik.com/livecnn/",
     "video.detik.com/livecnbc/",
     "poclive.rctiplus.id/",
-    "hometv.biz.id/play/",
 )
 
-FORCE_INCLUDE_SLUGS: set[str] = {
-    "spotv",
-    "premier_league",
-    "laliga",
-    "serie_a",
-    "bundesliga",
-    "ucl",
-}
+# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH / MPD_DRM_NO_KEY)
+FORCE_INCLUDE_SLUGS: set[str] = set()
 
 BLOCKED_URL_PATTERNS = [
     "renotv.my.id",
@@ -277,13 +177,18 @@ BLOCKED_URL_PATTERNS = [
     "/api/v1/titles/",
 ]
 
-BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = ("bandeltv.xyz",)
+# Server lisensi DRM Widevine yang sudah terkonfirmasi mati (LIC:404) agar tidak mengotori MPD aktif
+BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
+    "bandeltv.xyz",
+)
 
+# Pola domain HLS non-DRM yang kadang salah diberi tag #KODIPROP di playlist publik
 FALSE_DRM_M3U8_DOMAINS: tuple[str, ...] = (
     "live.cnnindonesia.com/",
     "video.detik.com/",
 )
 
+# Prefix negara asing di Play.m3u8 (format: "Negara ▎Nama Channel") yang bukan TV nasional ID
 FOREIGN_COUNTRY_PREFIX_RE = re.compile(
     r"^(vietnam|india|malaysia|thailand|philippines|singapore|taiwan|china|"
     r"hong\s*kong|korea|south\s*korea|japan|usa|united\s*states|united\s*kingdom|"
@@ -346,12 +251,7 @@ TARGET_CHANNELS = [
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
     ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
-    ("SPOTV", "spotv", ["spo tv fhd", "spo tv hd", "spo tv id", "spotv", "spo tv"]),
-    ("PREMIER LEAGUE", "premier_league", ["hub premier", "premier sports", "premier league", "epl"]),
-    ("LALIGA", "laliga", ["laliga", "la liga"]),
-    ("SERIE A", "serie_a", ["sky sport calcio", "live serie a", "serie a"]),
-    ("BUNDESLIGA", "bundesliga", ["bundesliga"]),
-    ("UCL", "ucl", ["ucl live", "tnt 1", "tnt 2", "tnt 3", "tnt 4", "champions league", "ucl"]),
+    ("SPOTV", "spotv", ["spotv", "spo tv"]),
 ]
 
 CUSTOM_MATCHED_LABELS = {
@@ -376,19 +276,22 @@ CUSTOM_MATCHED_LABELS = {
     "BEIN SPORTS 3",
     "BEIN SPORTS EXTRA",
     "SPOTV",
-    "PREMIER LEAGUE",
-    "LALIGA",
-    "SERIE A",
-    "BUNDESLIGA",
-    "UCL",
 }
 
-MANUAL_LOGO_OVERRIDES: dict[str, str] = {}
+MANUAL_LOGO_OVERRIDES: dict[str, str] = {
+    # Isi URL logo berwarna/gelap jika logo bawaan terlihat putih di kartu putih
+    # "beritasatu": "https://commons.wikimedia.org/wiki/File:BeritaSatu_(Flat).svg",
+}
+
+DEFAULT_UA = (
+    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+)
 
 CHECK_TIMEOUT = 6.0
 MAX_WORKERS = 10
 MAX_M3U8_BYTES = 16384
-MAX_MPD_BYTES = 327680
+MAX_MPD_BYTES = 327680  # 320 KB agar manifest besar (mis. beIN ~105 KB) terbaca utuh untuk cek default_KID
 
 
 def extract_attr(line: str, attr_name: str) -> str:
@@ -484,23 +387,21 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     u = url.lower()
     g = group_title.strip().lower()
     combined = f"{t} {u}"
-    full_text = f"{t} {g} {u}"
 
     if not t and not g:
         return None
 
-    if any(pat in full_text for pat in BLOCKED_URL_PATTERNS):
-        return None
-
-    if "akan datang" in g or re.search(r"\bvs\b", t) or "(match only)" in t:
+    if any(pat in combined for pat in BLOCKED_URL_PATTERNS):
         return None
 
     if "ugtv" in combined or "gunadarma" in combined:
         return None
 
+    # Abaikan channel berawalan negara asing
     if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
         return None
 
+    # beIN Sports (EXTRA dicek duluan sebelum 1/2/3)
     if re.search(r"\bbein\s*sports?\s*e?xtra\b", t):
         return "BEIN SPORTS EXTRA"
     if not FOREIGN_BEIN_MARKERS_RE.search(t):
@@ -511,19 +412,8 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         if re.search(r"\bbein\s*sports?\s*3\b(?!\d)", t):
             return "BEIN SPORTS 3"
 
-    if re.search(r"\bspo[\s\-_]?tv(?:\s*(?:fhd|hd|id|indonesia))?\b", combined):
+    if re.search(r"\bspo[\s\-_]?tv\b", combined):
         return "SPOTV"
-
-    if re.search(r"\b(hub\s*premier|premier\s*sports|premier\s*league|epl)\b", t):
-        return "PREMIER LEAGUE"
-    if "laliga" in g or re.search(r"\b(la\s*liga|laliga)\b", t):
-        return "LALIGA"
-    if re.search(r"\b(sky\s*sport\s*calcio|live\s*serie\s*a|serie\s*a)\b", t):
-        return "SERIE A"
-    if "bundesliga" in g or re.search(r"\bbundesliga\b", t):
-        return "BUNDESLIGA"
-    if "ucl" in g or re.search(r"\b(ucl\s*live|tnt\s*[1-4]|champions\s*league|ucl)\b", t):
-        return "UCL"
 
     india_news_markers = [
         "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
@@ -806,16 +696,6 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return bool(re.search(rf"\bbein\s*sports?\s*{num}\b(?!\d)", combined))
     if slug == "spotv":
         return bool(re.search(r"\bspo[\s\-_]?tv\b", combined))
-    if slug == "premier_league":
-        return bool(re.search(r"\b(premier\s*league|epl)\b", combined))
-    if slug == "laliga":
-        return bool(re.search(r"\b(la\s*liga|laliga)\b", combined))
-    if slug == "serie_a":
-        return bool(re.search(r"\bserie\s*a\b", combined))
-    if slug == "bundesliga":
-        return "bundesliga" in combined
-    if slug == "ucl":
-        return bool(re.search(r"\b(champions\s*league|ucl)\b", combined))
 
     return any(kw in combined for kw in keywords)
 
@@ -1058,30 +938,20 @@ def check_urls_parallel(
     return results
 
 
-def _priority_rank(slug: str, url: str, source: str = "", raw_title: str = "") -> int:
-    src_low = (source or "").lower()
-    title_low = (raw_title or "").lower()
-    u_low = (url or "").lower()
-
-    if slug == "spotv":
-        if "rajaweb" in src_low and "fhd" in title_low:
-            return 0
-        if "rajaweb" in src_low and "hd" in title_low:
-            return 1
-        if "rajaweb" in src_low or "hometv.biz.id/play/" in u_low:
-            return 2
-
+def _priority_rank(slug: str, url: str) -> int:
+    """Urutan 0, 1, 2... untuk server pilihan APK; 999 untuk server aktif tambahan lainnya."""
     patterns = PREFERRED_SERVER_PATTERNS.get(slug)
     if not patterns:
         return 999
-    haystack = f"{title_low} {u_low}"
+    u_low = url.lower()
     for idx, pat in enumerate(patterns):
-        if pat.lower() in haystack:
-            return idx + 3 if slug == "spotv" else idx
+        if pat.lower() in u_low:
+            return idx
     return 999
 
 
 def _drm_rank(server: dict) -> int:
+    """0 = non-DRM, 1 = ClearKey (kid:key), 2 = Widevine / license URL."""
     if not server.get("drm"):
         return 0
     if _split_clearkey_pairs(server.get("license_key", "")):
@@ -1112,8 +982,6 @@ def main():
                 all_items.extend(found)
         except Exception as e:
             print(f"[{src_name}] Gagal ambil: {e}")
-
-    print("Hits per source:", dict(Counter(x["source"] for x in all_items)))
 
     per_channel_raw: dict[str, list[dict]] = {}
     items_to_check: list[dict] = []
@@ -1191,8 +1059,6 @@ def main():
                 "license_key": item.get("license_key", ""),
                 "http_status": status,
                 "content_type": ct,
-                "_source_name": item["source"],
-                "_raw_title": item["raw_title"],
             }
 
             if playable:
@@ -1203,15 +1069,13 @@ def main():
         servers_final = active_servers + forced_servers
         servers_final.sort(
             key=lambda s: (
-                _priority_rank(slug, s["url"], s.get("_source_name", ""), s.get("_raw_title", "")),
+                _priority_rank(slug, s["url"]),
                 _drm_rank(s),
                 0 if s["http_status"] == 200 else 1,
             )
         )
 
         for idx, srv in enumerate(servers_final, start=1):
-            srv.pop("_source_name", None)
-            srv.pop("_raw_title", None)
             srv["label"] = f"Server {idx} · {srv['label']}"
 
         api_logo = auto_logos.get(slug, "")
