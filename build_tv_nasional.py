@@ -1,3 +1,4 @@
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
@@ -27,15 +28,164 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     ),
 ]
 
-EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {}
+DEFAULT_UA = (
+    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+)
+
+# Cadangan langsung dari hasil grep rajaweb_prem (agar tidak hilang bila runner/parser melewatkan xui-id)
+EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
+    "spotv": [
+        {
+            "label": "rajaweb_prem · SPO TV FHD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDseGsjRqTYZ3aQuwzm5XRrFw/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · SPO TV HD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQo37_Oay6ZsdlT69cilttE/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+    ],
+    "laliga": [
+        {
+            "label": "rajaweb_prem · LALIGA LIVE 1",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDscJE2l0F7B3cnOrIrIQOaIM/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · LALIGA LIVE 2",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsRQpIIRMm7vpV-xK9u61tfU/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · LALIGA LIVE 3",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXgLa2nbXdAuhfDbDa0LsYw/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · LALIGA LIVE 4",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsfsdd-oumlyW7-3qIGVV2wU/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · LALIGA LIVE 5",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsZ4fBXqvO2idAiK6QKZz7SU/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+    ],
+    "bundesliga": [
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 1",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUiDCCPqSHqPyq6yEDMYnd8/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 2",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsa79In-M0FdqYTEMqat9Y3g/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 3",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsRvzZ3LkLHXMBS5kRm-Qh4E/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 4",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsVswL5rAi2vM4YxgK33ZFWI/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 5",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsd0poSE7bep1OYEReFenCPs/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 6",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUVqT5HWQ-P_XCAsFhduC9g/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 7",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsfQVzVzZIUflbyLAxkO_Tko/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · BUNDESLIGA LIVE 8",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQRHWJtAhH3ABXOouvM62Zk/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+    ],
+    "ucl": [
+        {
+            "label": "rajaweb_prem · TNT 1 FHD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXJM2zpRtFTi2uDHVx8NYyM/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · TNT 1 HD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsYYuUMjOuUTfN7wqAAkeYtQ/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · TNT 2 FHD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsbp6k1_zu3JOqosqy2QEFHA/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · TNT 2 HD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsSAKlgJeYmejx7T9o9MOcqI/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · TNT 3 FHD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTpKe7TZ8IfZQMuJbLNTm-g/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · TNT 3 HD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsU2PsIHneXJ2NyoaRwOBpeI/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · TNT 4 FHD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTzh6zMVSqut2-iQDOvD_YA/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+        {
+            "label": "rajaweb_prem · TNT 4 HD",
+            "source": "rajaweb_prem",
+            "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTXODVeqN078Joug4ZZtvk4/m3u8",
+            "user_agent": DEFAULT_UA,
+        },
+    ],
+}
 
 PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
-    "transtv": [
-        "live.cnnindonesia.com/transtv/",
-    ],
-    "trans7": [
-        "live.cnnindonesia.com/trans7/",
-    ],
+    "transtv": ["live.cnnindonesia.com/transtv/"],
+    "trans7": ["live.cnnindonesia.com/trans7/"],
     "tvone": [
         "dens.tv/h/h40/",
         "nextgenz.my.id/event/pidio/play.mpd?id=783",
@@ -49,25 +199,14 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "nextgenz.my.id/event/pidio/play.mpd?id=204",
         "astatv.karaa.web.id/api/s/",
     ],
-    "rcti": [
-        "poclive.rctiplus.id/",
-    ],
-    "mnctv": [
-        "poclive.rctiplus.id/",
-        "linier-mnctv.rctiplus.id/",
-    ],
-    "gtv": [
-        "poclive.rctiplus.id/",
-        "linier-gtv.rctiplus.id/",
-    ],
+    "rcti": ["poclive.rctiplus.id/"],
+    "mnctv": ["poclive.rctiplus.id/", "linier-mnctv.rctiplus.id/"],
+    "gtv": ["poclive.rctiplus.id/", "linier-gtv.rctiplus.id/"],
     "indosiar": [
         "nextgenz.my.id/event/pidio/play.mpd?id=205",
         "astatv.karaa.web.id/api/s/",
     ],
-    "kompastv": [
-        "dens.tv/s/s104/",
-        "dsgtq5sngxkde.cloudfront.net/kompas/",
-    ],
+    "kompastv": ["dens.tv/s/s104/", "dsgtq5sngxkde.cloudfront.net/kompas/"],
     "moji_tv": [
         "dens.tv/h/h207/",
         "tvratu.my.id/nissa/index.mpd?id=206",
@@ -78,58 +217,22 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "linier-inews.rctiplus.id/",
         "dsgtq5sngxkde.cloudfront.net/inews/",
     ],
-    "cnn_indonesia": [
-        "video.detik.com/livecnn/",
-    ],
-    "cnbc_indonesia": [
-        "video.detik.com/livecnbc/",
-    ],
-    "tvri_nasional": [
-        "dens.tv/h/h17/",
-        "ott-balancer.tvri.go.id/",
-    ],
-    "tvri_world": [
-        "ott-balancer.tvri.go.id/live/eds/tvriworld/",
-    ],
-    "rtv": [
-        "rtvstream.rtv.co.id",
-        "dens.tv/h/h10/",
-    ],
-    "mdtv": [
-        "dens.tv/h/h223/",
-    ],
-    "magna": [
-        "edge.medcom.id/live-edge/",
-        "dens.tv/h/h24/",
-    ],
-    "metro_tv": [
-        "edge.medcom.id/live-edge/",
-        "dens.tv/",
-    ],
-    "beritasatu": [
-        "dens.tv/h/h314/",
-    ],
-    "daai_tv": [
-        "pull.daaiplus.com/",
-    ],
-    "nusantara_tv": [
-        "nusantaratv.siar.us/",
-    ],
-    "indonesiana_tv": [
-        "tvstreamcast.com/indonesiana.m3u8",
-    ],
-    "bein_sports_1": [
-        "otte.cache.aiv-cdn.net/bom-nitro/",
-    ],
-    "bein_sports_2": [
-        "otte.cache.aiv-cdn.net/bom-nitro/",
-    ],
-    "bein_sports_3": [
-        "otte.cache.aiv-cdn.net/bom-nitro/",
-    ],
-    "bein_sports_extra": [
-        "amagi.tv/playlist.m3u8",
-    ],
+    "cnn_indonesia": ["video.detik.com/livecnn/"],
+    "cnbc_indonesia": ["video.detik.com/livecnbc/"],
+    "tvri_nasional": ["dens.tv/h/h17/", "ott-balancer.tvri.go.id/"],
+    "tvri_world": ["ott-balancer.tvri.go.id/live/eds/tvriworld/"],
+    "rtv": ["rtvstream.rtv.co.id", "dens.tv/h/h10/"],
+    "mdtv": ["dens.tv/h/h223/"],
+    "magna": ["edge.medcom.id/live-edge/", "dens.tv/h/h24/"],
+    "metro_tv": ["edge.medcom.id/live-edge/", "dens.tv/"],
+    "beritasatu": ["dens.tv/h/h314/"],
+    "daai_tv": ["pull.daaiplus.com/"],
+    "nusantara_tv": ["nusantaratv.siar.us/"],
+    "indonesiana_tv": ["tvstreamcast.com/indonesiana.m3u8"],
+    "bein_sports_1": ["otte.cache.aiv-cdn.net/bom-nitro/"],
+    "bein_sports_2": ["otte.cache.aiv-cdn.net/bom-nitro/"],
+    "bein_sports_3": ["otte.cache.aiv-cdn.net/bom-nitro/"],
+    "bein_sports_extra": ["amagi.tv/playlist.m3u8"],
     "spotv": [
         "hometv.biz.id/play/",
         "spo tv fhd",
@@ -137,21 +240,11 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "spo tv id",
         "spotv",
     ],
-    "premier_league": [
-        "hometv.biz.id/play/",
-    ],
-    "laliga": [
-        "hometv.biz.id/play/",
-    ],
-    "serie_a": [
-        "hometv.biz.id/play/",
-    ],
-    "bundesliga": [
-        "hometv.biz.id/play/",
-    ],
-    "ucl": [
-        "hometv.biz.id/play/",
-    ],
+    "premier_league": ["hometv.biz.id/play/"],
+    "laliga": ["hometv.biz.id/play/"],
+    "serie_a": ["hometv.biz.id/play/"],
+    "bundesliga": ["hometv.biz.id/play/"],
+    "ucl": ["hometv.biz.id/play/"],
 }
 
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
@@ -163,7 +256,14 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "hometv.biz.id/play/",
 )
 
-FORCE_INCLUDE_SLUGS: set[str] = set()
+FORCE_INCLUDE_SLUGS: set[str] = {
+    "spotv",
+    "premier_league",
+    "laliga",
+    "serie_a",
+    "bundesliga",
+    "ucl",
+}
 
 BLOCKED_URL_PATTERNS = [
     "renotv.my.id",
@@ -177,9 +277,7 @@ BLOCKED_URL_PATTERNS = [
     "/api/v1/titles/",
 ]
 
-BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
-    "bandeltv.xyz",
-)
+BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = ("bandeltv.xyz",)
 
 FALSE_DRM_M3U8_DOMAINS: tuple[str, ...] = (
     "live.cnnindonesia.com/",
@@ -249,7 +347,6 @@ TARGET_CHANNELS = [
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
     ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
     ("SPOTV", "spotv", ["spo tv fhd", "spo tv hd", "spo tv id", "spotv", "spo tv"]),
-    # Backup kanal khusus liga & kompetisi sepak bola dari playlist rajaweb_prem
     ("PREMIER LEAGUE", "premier_league", ["hub premier", "premier sports", "premier league", "epl"]),
     ("LALIGA", "laliga", ["laliga", "la liga"]),
     ("SERIE A", "serie_a", ["sky sport calcio", "live serie a", "serie a"]),
@@ -287,11 +384,6 @@ CUSTOM_MATCHED_LABELS = {
 }
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {}
-
-DEFAULT_UA = (
-    "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
-)
 
 CHECK_TIMEOUT = 6.0
 MAX_WORKERS = 10
@@ -400,7 +492,6 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     if any(pat in full_text for pat in BLOCKED_URL_PATTERNS):
         return None
 
-    # Abaikan jadwal pertandingan / match-only agar tidak memenuhi kanal backup liga
     if "akan datang" in g or re.search(r"\bvs\b", t) or "(match only)" in t:
         return None
 
@@ -423,7 +514,6 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     if re.search(r"\bspo[\s\-_]?tv(?:\s*(?:fhd|hd|id|indonesia))?\b", combined):
         return "SPOTV"
 
-    # Backup kanal khusus liga & kompetisi sepak bola
     if re.search(r"\b(hub\s*premier|premier\s*sports|premier\s*league|epl)\b", t):
         return "PREMIER LEAGUE"
     if "laliga" in g or re.search(r"\b(la\s*liga|laliga)\b", t):
@@ -978,7 +1068,7 @@ def _priority_rank(slug: str, url: str, source: str = "", raw_title: str = "") -
             return 0
         if "rajaweb" in src_low and "hd" in title_low:
             return 1
-        if "rajaweb" in src_low:
+        if "rajaweb" in src_low or "hometv.biz.id/play/" in u_low:
             return 2
 
     patterns = PREFERRED_SERVER_PATTERNS.get(slug)
@@ -1022,6 +1112,8 @@ def main():
                 all_items.extend(found)
         except Exception as e:
             print(f"[{src_name}] Gagal ambil: {e}")
+
+    print("Hits per source:", dict(Counter(x["source"] for x in all_items)))
 
     per_channel_raw: dict[str, list[dict]] = {}
     items_to_check: list[dict] = []
