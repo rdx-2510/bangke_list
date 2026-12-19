@@ -1,14 +1,221 @@
 {
     "name": "Sports Data",
-    "last_update_time": "09:00:56 AM 19-12-2026",
-    "total_matches": 4,
-    "live_match": 4,
+    "last_update_time": "09:48:57 AM 19-12-2026",
+    "total_matches": 11,
+    "live_match": 11,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Rudes vs Gorica",
+            "timestamp": 1797673733,
+            "eventInfo": {
+                "teamA": "Rudes",
+                "teamB": "Gorica",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:53 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555A.m3u8",
+                    "referer": "http://www.fawanews.sc/Rudes%20vs%20Gorica.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sepsi Sf Gheorghe vs Csikszereda M Ciuc",
+            "timestamp": 1797673734,
+            "eventInfo": {
+                "teamA": "Sepsi Sf Gheorghe",
+                "teamB": "Csikszereda M Ciuc",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555.m3u8",
+                    "referer": "http://www.fawanews.sc/Sepsi%20Sf%20Gheorghe%20vs%20Csikszereda%20M%20Ciuc.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Chiangrai Utd vs Rasisalai Utd",
+            "timestamp": 1797673734,
+            "eventInfo": {
+                "teamA": "Chiangrai Utd",
+                "teamB": "Rasisalai Utd",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555AA.m3u8",
+                    "referer": "http://www.fawanews.sc/Chiangrai%20Utd%20vs%20Rasisalai%20Utd.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Rayong FC vs Bangkok Utd",
+            "timestamp": 1797673734,
+            "eventInfo": {
+                "teamA": "Rayong FC",
+                "teamB": "Bangkok Utd",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:54 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIIIAAQQQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Rayong%20FC%20vs%20Bangkok%20Utd.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Perth W vs WS Wanderers W",
+            "timestamp": 1797673735,
+            "eventInfo": {
+                "teamA": "Perth W",
+                "teamB": "WS Wanderers W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIIIAAQQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Perth%20W%20vs%20WS%20Wanderers%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Koln W vs Stuttgart W",
+            "timestamp": 1797673735,
+            "eventInfo": {
+                "teamA": "Koln W",
+                "teamB": "Stuttgart W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIIIAAQQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Koln%20W%20vs%20Stuttgart%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Konyaspor vs Eyupspor",
+            "timestamp": 1797673735,
+            "eventInfo": {
+                "teamA": "Konyaspor",
+                "teamB": "Eyupspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIIIAAQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Konyaspor%20vs%20Eyupspor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Petrolspor vs Antalyaspor",
+            "timestamp": 1797673736,
+            "eventInfo": {
+                "teamA": "Petrolspor",
+                "teamB": "Antalyaspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIIIAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Petrolspor%20vs%20Antalyaspor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Araz vs Shamakhi",
+            "timestamp": 1797673736,
+            "eventInfo": {
+                "teamA": "Araz",
+                "teamB": "Shamakhi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 09:48:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FIIIAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Araz%20vs%20Shamakhi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Melbourne City vs Melbourne Victory",
-            "timestamp": 1797670855,
+            "timestamp": 1797673737,
             "eventInfo": {
                 "teamA": "Melbourne City",
                 "teamB": "Melbourne Victory",
@@ -16,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 09:00:55 AM"
+                "startTime": "19/12/2026 09:48:57 AM"
             },
             "streams": [
                 {
@@ -31,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Penang vs Negeri Sembilan",
-            "timestamp": 1797670856,
+            "timestamp": 1797673737,
             "eventInfo": {
                 "teamA": "Penang",
                 "teamB": "Negeri Sembilan",
@@ -39,59 +246,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 09:00:56 AM"
+                "startTime": "19/12/2026 09:48:57 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/OOOOAAAAAQAQ.m3u8",
                     "referer": "http://www.fawanews.sc/Penang%20vs%20Negeri%20Sembilan.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Kawasaki Frontale vs Kashiwa Reysol",
-            "timestamp": 1797670856,
-            "eventInfo": {
-                "teamA": "Kawasaki Frontale",
-                "teamB": "Kashiwa Reysol",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 09:00:56 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/OOOOAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Kawasaki%20Frontale%20vs%20Kashiwa%20Reysol.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Gamba Osaka vs Machida",
-            "timestamp": 1797670856,
-            "eventInfo": {
-                "teamA": "Gamba Osaka",
-                "teamB": "Machida",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "19/12/2026 09:00:56 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/OOOOA.m3u8",
-                    "referer": "http://www.fawanews.sc/Gamba%20Osaka%20vs%20Machida.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
