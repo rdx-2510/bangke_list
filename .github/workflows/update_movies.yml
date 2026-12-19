@@ -23,7 +23,7 @@ jobs:
         run: |
           pip install requests
 
-      - name: Run PusatFilm21 Scraper
+      - name: Run Pelem Scraper
         run: python scrape_all_movies.py
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
