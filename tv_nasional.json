@@ -214,6 +214,16 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
+        "url": "http://tvratu.my.id/nissa/index.mpd?id=665&type=dash",
+        "referer": "",
+        "user_agent": "VidioPlayer/6.41.11",
+        "drm": true,
+        "license_key": "https://ratuvidio.adptv.workers.dev/index.mpd?id=665&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
       }
     ]
   },
@@ -988,5 +998,40 @@
         "content_type": "application/dash+xml"
       }
     ]
+  },
+  {
+    "id": "premier_league",
+    "name": "PREMIER LEAGUE",
+    "logo": "https://thumbor.prod.vidiocdn.com/Y5ZZSYNOr3B-xLAaBNadIBc8VGc=/372x211/filters:quality(75)/vidio-web-prod-livestreaming/uploads/livestreaming/image/9353/test-tv-epl-f4cbe6.jpg",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "laliga",
+    "name": "LALIGA",
+    "logo": "https://i.postimg.cc/qRkxSrkG/768px-DAZN-La-Liga-logo-svg.png",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "serie_a",
+    "name": "SERIE A",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Sky_Sport_Calcio.svg/960px-Sky_Sport_Calcio.svg.png",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "bundesliga",
+    "name": "BUNDESLIGA",
+    "logo": "https://i.ibb.co/Z1YC0ZRv/IMG-2880.png",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "ucl",
+    "name": "UCL",
+    "logo": "https://provider-static.plex.tv/epg/cms/production/80fb7204-c306-4759-a0d7-c4e829650c22/StrongmanChampionsLeague_Channel-Logo-Light-1500px.png",
+    "status": "needs_check",
+    "servers": []
   }
 ]
