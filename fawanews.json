@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "01:00:57 AM 19-12-2026",
-    "total_matches": 1,
-    "live_match": 1,
+    "last_update_time": "02:01:18 AM 19-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Vancouver Whitecaps vs New England Revolution",
-            "timestamp": 1797642057,
+            "timestamp": 1797645677,
             "eventInfo": {
                 "teamA": "Vancouver Whitecaps",
                 "teamB": "New England Revolution",
@@ -16,13 +16,59 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 01:00:57 AM"
+                "startTime": "19/12/2026 02:01:17 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/WAWAWAA.m3u8",
                     "referer": "http://www.fawanews.sc/Vancouver%20Whitecaps%20vs%20New%20England%20Revolution.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Brisbane Roar vs WS Wanderers",
+            "timestamp": 1797645677,
+            "eventInfo": {
+                "teamA": "Brisbane Roar",
+                "teamB": "WS Wanderers",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 02:01:17 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/OOOO.m3u8",
+                    "referer": "http://www.fawanews.sc/Brisbane%20Roar%20vs%20WS%20Wanderers.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wellington Phoenix vs Auckland FC",
+            "timestamp": 1797645678,
+            "eventInfo": {
+                "teamA": "Wellington Phoenix",
+                "teamB": "Auckland FC",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 02:01:18 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/OOOO.m3u8",
+                    "referer": "http://www.fawanews.sc/Wellington%20Phoenix%20vs%20Auckland%20FC.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
