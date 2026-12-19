@@ -1,3 +1,4 @@
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import html
 import json
@@ -40,7 +41,7 @@ BASE_URLS = [
 START_PAGE = 1
 END_PAGE = 5
 MAX_NEW_MOVIES_PER_RUN = 100
-MAX_REPAIR_SEED_PER_RUN = 200
+MAX_REPAIR_SEED_PER_RUN = 20  # Sementara 20 untuk diagnosa; kembalikan ke 200 setelah beres
 MAX_RETRY_TMDB_PER_RUN = 50
 MAX_WORKERS = 6
 MAX_EMPTY_PAGES_STOP = 3
@@ -164,11 +165,20 @@ _skip_stats = {
     "http_err": 0,
     "exc": 0,
 }
+_repair_err_reasons = Counter()
+_repair_err_samples = []
 
 
 def _inc_stat(key: str):
     with _stats_lock:
         _skip_stats[key] = _skip_stats.get(key, 0) + 1
+
+
+def _log_err(reason: str, detail: str = ""):
+    with _stats_lock:
+        _repair_err_reasons[reason] += 1
+        if detail and len(_repair_err_samples) < 12:
+            _repair_err_samples.append(f"{reason}: {detail}")
 
 
 def get_http_session() -> requests.Session:
@@ -188,7 +198,7 @@ def _read_limited(
     url: str,
     headers: dict,
     max_bytes: int = 262_144,
-    timeout: tuple[int, int] = (5, 6),
+    timeout: tuple[int, int] = (6, 10),
 ) -> tuple[int, str, str]:
     with sess.get(
         url,
@@ -365,11 +375,12 @@ def _check_hexload_alive(url: str) -> bool | None:
             url,
             headers={"Referer": SITE_HOME},
             max_bytes=65_536,
-            timeout=(5, 6),
+            timeout=(6, 10),
         )
         if status in (404, 410):
             return False
         if status != 200:
+            _log_err(f"hex_http_{status}", url)
             return None
         txt = (txt or "").strip()
         low = txt.lower()
@@ -388,7 +399,8 @@ def _check_hexload_alive(url: str) -> bool | None:
         ):
             return False
         return True
-    except Exception:
+    except Exception as e:
+        _log_err(f"hex_{type(e).__name__}", f"{url} -> {str(e)[:120]}")
         return None
 
 
@@ -433,11 +445,12 @@ def _resolve_voe_mirror(raw_url: str) -> str | None:
             raw_url,
             headers={"Referer": SITE_HOME},
             max_bytes=262_144,
-            timeout=(5, 6),
+            timeout=(6, 10),
         )
         if status in (404, 410):
             return ""
         if status != 200:
+            _log_err(f"voe_http_{status}", raw_url)
             return None
 
         redirects = re.findall(
@@ -454,11 +467,12 @@ def _resolve_voe_mirror(raw_url: str) -> str | None:
                 mirror_url,
                 headers={"Referer": "https://voe.sx/"},
                 max_bytes=327_680,
-                timeout=(5, 7),
+                timeout=(6, 10),
             )
             if mstatus in (404, 410):
                 return ""
             if mstatus != 200:
+                _log_err(f"voe_mir_http_{mstatus}", mirror_url)
                 return None
             final_mirror = _normalize_player_url(mfinal or mirror_url)
             if _is_ad_url(final_mirror):
@@ -468,7 +482,8 @@ def _resolve_voe_mirror(raw_url: str) -> str | None:
         if _validate_mirror_html(body):
             return _normalize_player_url(fin_url or raw_url)
         return ""
-    except Exception:
+    except Exception as e:
+        _log_err(f"voe_{type(e).__name__}", f"{raw_url} -> {str(e)[:120]}")
         return None
 
 
@@ -920,7 +935,7 @@ def _extract_servers_klikxxi(
                     "post_id": post_id,
                 },
                 headers=ajax_headers,
-                timeout=(5, 10),
+                timeout=(6, 10),
             )
             if res.status_code == 200 and res.text:
                 res.encoding = "utf-8"
@@ -964,8 +979,10 @@ def _extract_servers_klikxxi(
                     seen_urls.add(final_url)
                     servers.append({"name": label, "url": final_url})
             elif res.status_code != 200:
+                _log_err(f"ajax_http_{res.status_code}", f"{movie_url} [{tab}]")
                 had_net_err = True
-        except Exception:
+        except Exception as e:
+            _log_err(f"ajax_{type(e).__name__}", f"{movie_url} [{tab}] -> {str(e)[:120]}")
             had_net_err = True
 
         # Early stop: cukup StreamAsia + minimal 1 cadangan hidup (Hexload atau Voe)
@@ -1280,6 +1297,7 @@ def _repair_seed_item(item: dict) -> str:
             item["server_checked"] = True
             return "removed"
         if res.status_code != 200:
+            _log_err(f"page_http_{res.status_code}", movie_url)
             return "net_err"
         res.encoding = "utf-8"
         final_url = res.url or movie_url
@@ -1290,6 +1308,7 @@ def _repair_seed_item(item: dict) -> str:
             res.text, final_url, site_origin
         )
         if not has_pid:
+            _log_err("no_pid", movie_url)
             return "net_err"
 
         had_streamasia = any(_is_streamasia_url(s.get("url", "")) for s in item.get("servers") or [])
@@ -1314,7 +1333,8 @@ def _repair_seed_item(item: dict) -> str:
         item["embed_url"] = ""
         item["server_checked"] = True
         return "removed"
-    except Exception:
+    except Exception as e:
+        _log_err(f"repair_{type(e).__name__}", f"{movie_url} -> {str(e)[:120]}")
         return "net_err"
 
 
@@ -1536,6 +1556,14 @@ def scrape_klikxxi():
                 f"sisa belum dicek: {rem_unchecked}",
                 flush=True,
             )
+            if _repair_err_reasons:
+                print(
+                    "[dbg-err] Penyebab:",
+                    dict(_repair_err_reasons.most_common(10)),
+                    flush=True,
+                )
+                for s in _repair_err_samples:
+                    print(f"  - {s}", flush=True)
         else:
             print("[v] Seluruh seed sudah berstatus server_checked.", flush=True)
 
