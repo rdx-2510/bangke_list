@@ -83,6 +83,16 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=dash",
+        "referer": "",
+        "user_agent": "VidioPlayer/6.41.11",
+        "drm": true,
+        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/108/2c9f9082998232e0019b35e58e2f5b62/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -97,8 +107,39 @@
     "id": "antv",
     "name": "ANTV",
     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Antv_logo.svg/960px-Antv_logo.svg.png",
-    "status": "needs_check",
-    "servers": []
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
+        "referer": "http://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
+        "referer": "",
+        "user_agent": "VidioPlayer/6.41.11",
+        "drm": true,
+        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/165072",
+        "referer": "",
+        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      }
+    ]
   },
   {
     "id": "sctv",
@@ -107,7 +148,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · nontontv (200)",
+        "label": "Server 1 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · nontontv (200)",
         "url": "https://astatv.karaa.web.id/api/s/871.m3u8",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -117,7 +168,17 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      },
+      {
+        "label": "Server 4 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/5/4028c6856c3db2cc016cd6e647532391/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -135,14 +196,14 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · rctiplus (200)",
+        "label": "Server 1 · rctiplus (403)",
         "url": "https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1797691688~hmac=687bdbec6746dc641e0b76bb33ce62efca4a1f9a3f199b59ee8b75118871b46e",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 403,
+        "content_type": "text/html"
       },
       {
         "label": "Server 2 · itz_play (200)",
@@ -173,14 +234,14 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · rctiplus (200)",
+        "label": "Server 1 · rctiplus (403)",
         "url": "https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1797691688~hmac=452f5bc94502afd979dab18b6d5d4a660e396465f959ddb28504a3f377bede4d",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 403,
+        "content_type": "text/html"
       },
       {
         "label": "Server 2 · itz_play (200)",
@@ -211,14 +272,14 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · rctiplus (200)",
+        "label": "Server 1 · rctiplus (403)",
         "url": "https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1797691688~hmac=bf7bd3d2300244b38bb784e649137efdc3426adc0d439930e5308fbbaac7f3ca",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 403,
+        "content_type": "text/html"
       },
       {
         "label": "Server 2 · itz_play (200)",
@@ -420,6 +481,16 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162138",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      },
+      {
+        "label": "Server 4 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e773b02392/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -495,7 +566,17 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 4 · nontontv (200)",
+        "label": "Server 4 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/298550",
+        "referer": "",
+        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      },
+      {
+        "label": "Server 5 · nontontv (200)",
         "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=206&type=dash",
         "referer": "http://www.vidio.com/",
         "user_agent": "VidioPlayer/6.31.6",
@@ -513,14 +594,14 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · rctiplus (200)",
+        "label": "Server 1 · rctiplus (403)",
         "url": "https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1797691689~hmac=42d054143f93fd187f65dd866e1e51be79a45cdbc0b126ed73c50a7763b9fc03",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
         "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
+        "http_status": 403,
+        "content_type": "text/html"
       },
       {
         "label": "Server 2 · nontontv (200)",
