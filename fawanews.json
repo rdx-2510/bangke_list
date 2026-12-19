@@ -1,14 +1,382 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:01:00 AM 19-12-2026",
-    "total_matches": 11,
-    "live_match": 11,
+    "last_update_time": "11:01:11 AM 19-12-2026",
+    "total_matches": 27,
+    "live_match": 27,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Brighton W vs Chelsea W",
+            "timestamp": 1797678060,
+            "eventInfo": {
+                "teamA": "Brighton W",
+                "teamB": "Chelsea W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:00 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/GTTTA.m3u8",
+                    "referer": "http://www.fawanews.sc/Brighton%20W%20vs%20Chelsea%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Aston Villa W vs London City Lionesses W",
+            "timestamp": 1797678060,
+            "eventInfo": {
+                "teamA": "Aston Villa W",
+                "teamB": "London City Lionesses W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:00 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/GTTT.m3u8",
+                    "referer": "http://www.fawanews.sc/Aston%20Villa%20W%20vs%20London%20City%20Lionesses%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sheffield Wedesday vs Luton",
+            "timestamp": 1797678063,
+            "eventInfo": {
+                "teamA": "Sheffield Wedesday",
+                "teamB": "Luton",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:03 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCAAAAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Sheffield%20Wedesday%20vs%20Luton.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Barnsley vs Huddersfield",
+            "timestamp": 1797678063,
+            "eventInfo": {
+                "teamA": "Barnsley",
+                "teamB": "Huddersfield",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:03 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCAAAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Barnsley%20vs%20Huddersfield.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Northampton vs Exeter",
+            "timestamp": 1797678064,
+            "eventInfo": {
+                "teamA": "Northampton",
+                "teamB": "Exeter",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:04 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCAAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Northampton%20vs%20Exeter.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Woking vs Eastleigh",
+            "timestamp": 1797678064,
+            "eventInfo": {
+                "teamA": "Woking",
+                "teamB": "Eastleigh",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:04 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Woking%20vs%20Eastleigh.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sutton vs Kidderminster",
+            "timestamp": 1797678064,
+            "eventInfo": {
+                "teamA": "Sutton",
+                "teamB": "Kidderminster",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:04 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Sutton%20vs%20Kidderminster.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Hornchurch vs Harrogate",
+            "timestamp": 1797678065,
+            "eventInfo": {
+                "teamA": "Hornchurch",
+                "teamB": "Harrogate",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Hornchurch%20vs%20Harrogate.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Boston Utd vs Yeovil",
+            "timestamp": 1797678065,
+            "eventInfo": {
+                "teamA": "Boston Utd",
+                "teamB": "Yeovil",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCA.m3u8",
+                    "referer": "http://www.fawanews.sc/Boston%20Utd%20vs%20Yeovil.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Prachuap vs Uthai Thani",
+            "timestamp": 1797678065,
+            "eventInfo": {
+                "teamA": "Prachuap",
+                "teamB": "Uthai Thani",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/KCCCAAAAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Prachuap%20vs%20Uthai%20Thani.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Nyiregyhaza vs Vasas",
+            "timestamp": 1797678066,
+            "eventInfo": {
+                "teamA": "Nyiregyhaza",
+                "teamB": "Vasas",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:06 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/KCCC.m3u8",
+                    "referer": "http://www.fawanews.sc/Nyiregyhaza%20vs%20Vasas.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Kuala Lumpur City vs Terengganu",
+            "timestamp": 1797678066,
+            "eventInfo": {
+                "teamA": "Kuala Lumpur City",
+                "teamB": "Terengganu",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:06 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555AAAQAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Kuala%20Lumpur%20City%20vs%20Terengganu.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sisaket United vs Sukhothai",
+            "timestamp": 1797678066,
+            "eventInfo": {
+                "teamA": "Sisaket United",
+                "teamB": "Sukhothai",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:06 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555AAAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Sisaket%20United%20vs%20Sukhothai.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wolfsburg vs Arminia Bielefeld",
+            "timestamp": 1797678067,
+            "eventInfo": {
+                "teamA": "Wolfsburg",
+                "teamB": "Arminia Bielefeld",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:07 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555AAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Wolfsburg%20vs%20Arminia%20Bielefeld.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "FC St Pauli vs Hertha Berlin",
+            "timestamp": 1797678067,
+            "eventInfo": {
+                "teamA": "FC St Pauli",
+                "teamB": "Hertha Berlin",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:07 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555AAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/FC%20St%20Pauli%20vs%20Hertha%20Berlin.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Karlsruher SC vs SG Dynamo Dresden SG",
+            "timestamp": 1797678067,
+            "eventInfo": {
+                "teamA": "Karlsruher SC",
+                "teamB": "SG Dynamo Dresden SG",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "19/12/2026 11:01:07 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/J555AAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Karlsruher%20SC%20vs%20SG%20Dynamo%20Dresden%20SG.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Rudes vs Gorica",
-            "timestamp": 1797674457,
+            "timestamp": 1797678068,
             "eventInfo": {
                 "teamA": "Rudes",
                 "teamB": "Gorica",
@@ -16,7 +384,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:57 AM"
+                "startTime": "19/12/2026 11:01:08 AM"
             },
             "streams": [
                 {
@@ -31,7 +399,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Sepsi Sf Gheorghe vs Csikszereda M Ciuc",
-            "timestamp": 1797674457,
+            "timestamp": 1797678068,
             "eventInfo": {
                 "teamA": "Sepsi Sf Gheorghe",
                 "teamB": "Csikszereda M Ciuc",
@@ -39,7 +407,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:57 AM"
+                "startTime": "19/12/2026 11:01:08 AM"
             },
             "streams": [
                 {
@@ -54,7 +422,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Chiangrai Utd vs Rasisalai Utd",
-            "timestamp": 1797674458,
+            "timestamp": 1797678068,
             "eventInfo": {
                 "teamA": "Chiangrai Utd",
                 "teamB": "Rasisalai Utd",
@@ -62,7 +430,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:58 AM"
+                "startTime": "19/12/2026 11:01:08 AM"
             },
             "streams": [
                 {
@@ -77,7 +445,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Rayong FC vs Bangkok Utd",
-            "timestamp": 1797674458,
+            "timestamp": 1797678069,
             "eventInfo": {
                 "teamA": "Rayong FC",
                 "teamB": "Bangkok Utd",
@@ -85,7 +453,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:58 AM"
+                "startTime": "19/12/2026 11:01:09 AM"
             },
             "streams": [
                 {
@@ -100,7 +468,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Perth W vs WS Wanderers W",
-            "timestamp": 1797674458,
+            "timestamp": 1797678069,
             "eventInfo": {
                 "teamA": "Perth W",
                 "teamB": "WS Wanderers W",
@@ -108,7 +476,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:58 AM"
+                "startTime": "19/12/2026 11:01:09 AM"
             },
             "streams": [
                 {
@@ -123,7 +491,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Koln W vs Stuttgart W",
-            "timestamp": 1797674458,
+            "timestamp": 1797678069,
             "eventInfo": {
                 "teamA": "Koln W",
                 "teamB": "Stuttgart W",
@@ -131,7 +499,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:58 AM"
+                "startTime": "19/12/2026 11:01:09 AM"
             },
             "streams": [
                 {
@@ -146,7 +514,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Konyaspor vs Eyupspor",
-            "timestamp": 1797674459,
+            "timestamp": 1797678069,
             "eventInfo": {
                 "teamA": "Konyaspor",
                 "teamB": "Eyupspor",
@@ -154,7 +522,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:59 AM"
+                "startTime": "19/12/2026 11:01:09 AM"
             },
             "streams": [
                 {
@@ -169,7 +537,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Petrolspor vs Antalyaspor",
-            "timestamp": 1797674459,
+            "timestamp": 1797678070,
             "eventInfo": {
                 "teamA": "Petrolspor",
                 "teamB": "Antalyaspor",
@@ -177,7 +545,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:59 AM"
+                "startTime": "19/12/2026 11:01:10 AM"
             },
             "streams": [
                 {
@@ -192,7 +560,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Araz vs Shamakhi",
-            "timestamp": 1797674459,
+            "timestamp": 1797678070,
             "eventInfo": {
                 "teamA": "Araz",
                 "teamB": "Shamakhi",
@@ -200,7 +568,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:59 AM"
+                "startTime": "19/12/2026 11:01:10 AM"
             },
             "streams": [
                 {
@@ -215,7 +583,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Melbourne City vs Melbourne Victory",
-            "timestamp": 1797674459,
+            "timestamp": 1797678070,
             "eventInfo": {
                 "teamA": "Melbourne City",
                 "teamB": "Melbourne Victory",
@@ -223,7 +591,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:00:59 AM"
+                "startTime": "19/12/2026 11:01:10 AM"
             },
             "streams": [
                 {
@@ -238,7 +606,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Penang vs Negeri Sembilan",
-            "timestamp": 1797674460,
+            "timestamp": 1797678071,
             "eventInfo": {
                 "teamA": "Penang",
                 "teamB": "Negeri Sembilan",
@@ -246,7 +614,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "19/12/2026 10:01:00 AM"
+                "startTime": "19/12/2026 11:01:11 AM"
             },
             "streams": [
                 {
