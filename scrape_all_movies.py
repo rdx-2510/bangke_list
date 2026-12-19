@@ -14,6 +14,8 @@ from requests.adapters import HTTPAdapter
 TMDB_API_KEY = os.getenv("TMDB_API_KEY", "").strip()
 OUTPUT_FILE = "pelem.json"
 BACKUP_FILE = "pelem.json.bak"
+DEAD_CACHE_FILE = "dead_cache.json"
+DEAD_CACHE_TTL_DAYS = 7
 
 SITE_HOME = "https://klikxxi.app/"
 BASE_URLS = [
@@ -41,7 +43,7 @@ BASE_URLS = [
 START_PAGE = 1
 END_PAGE = 5
 MAX_NEW_MOVIES_PER_RUN = 100
-MAX_REPAIR_SEED_PER_RUN = 20  # Sementara 20 untuk diagnosa; kembalikan ke 200 setelah beres
+MAX_REPAIR_SEED_PER_RUN = 100
 MAX_RETRY_TMDB_PER_RUN = 50
 MAX_WORKERS = 6
 MAX_EMPTY_PAGES_STOP = 3
@@ -167,6 +169,8 @@ _skip_stats = {
 }
 _repair_err_reasons = Counter()
 _repair_err_samples = []
+_repair_removed_samples = []
+_dead_cache: dict[str, int] = {}
 
 
 def _inc_stat(key: str):
@@ -177,8 +181,52 @@ def _inc_stat(key: str):
 def _log_err(reason: str, detail: str = ""):
     with _stats_lock:
         _repair_err_reasons[reason] += 1
-        if detail and len(_repair_err_samples) < 12:
+        if detail and len(_repair_err_samples) < 10:
             _repair_err_samples.append(f"{reason}: {detail}")
+
+
+def _log_removed_sample(entry: str):
+    with _stats_lock:
+        if len(_repair_removed_samples) < 6:
+            _repair_removed_samples.append(entry)
+
+
+def _canonical_movie_key(url: str) -> str:
+    raw = str(url or "").strip()
+    if not raw:
+        return ""
+    parsed = urlparse(raw)
+    host = parsed.netloc.lower().removeprefix("www.")
+    path = re.sub(r"/+", "/", parsed.path).rstrip("/").lower()
+    return f"{host}{path}" if host else path
+
+
+def _load_dead_cache() -> dict[str, int]:
+    if not os.path.exists(DEAD_CACHE_FILE):
+        return {}
+    try:
+        with open(DEAD_CACHE_FILE, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        if not isinstance(raw, dict):
+            return {}
+        now = int(time.time())
+        ttl = DEAD_CACHE_TTL_DAYS * 86400
+        return {
+            str(k): int(v)
+            for k, v in raw.items()
+            if k and isinstance(v, (int, float)) and (now - int(v)) < ttl
+        }
+    except Exception:
+        return {}
+
+
+def _mark_dead_cache(*urls: str):
+    now = int(time.time())
+    with _stats_lock:
+        for u in urls:
+            key = _canonical_movie_key(u)
+            if key:
+                _dead_cache[key] = now
 
 
 def get_http_session() -> requests.Session:
@@ -239,16 +287,6 @@ def _is_klikxxi_url(url: str) -> bool:
         return False
     host = urlparse(raw).netloc.lower()
     return "klikxxi" in host
-
-
-def _canonical_movie_key(url: str) -> str:
-    raw = str(url or "").strip()
-    if not raw:
-        return ""
-    parsed = urlparse(raw)
-    host = parsed.netloc.lower().removeprefix("www.")
-    path = re.sub(r"/+", "/", parsed.path).rstrip("/").lower()
-    return f"{host}{path}" if host else path
 
 
 def _host_matches(host: str, domain: str) -> bool:
@@ -454,7 +492,7 @@ def _resolve_voe_mirror(raw_url: str) -> str | None:
             return None
 
         redirects = re.findall(
-            r"(?:window\.)?location\.href\s*=\s*['\"](https?://[^'\"]+)['\"]",
+            r"(?:window\.)?location\.(?:href\s*=\s*|(?:replace|assign)\s*\(\s*)['\"](https?://[^'\"]+)['\"]",
             body,
             flags=re.IGNORECASE,
         )
@@ -878,7 +916,10 @@ def fetch_tmdb_details(
 
 
 def _extract_servers_klikxxi(
-    html_text: str, movie_url: str, site_origin: str
+    html_text: str,
+    movie_url: str,
+    site_origin: str,
+    trace: list[str] | None = None,
 ) -> tuple[list[dict], bool, bool]:
     pid_m = re.search(
         r'id=["\']muvipro_player_content_id["\'][^>]*data-id=["\'](\d+)["\']',
@@ -951,6 +992,8 @@ def _extract_servers_klikxxi(
                     seen_raw.add(clean_url)
                     meta = _get_player_meta(clean_url)
                     if meta is None:
+                        if trace is not None:
+                            trace.append(f"{tab}:{urlparse(clean_url).netloc}")
                         continue
                     rank, label = meta
                     final_url = clean_url
@@ -959,17 +1002,25 @@ def _extract_servers_klikxxi(
                         alive = _check_hexload_alive(clean_url)
                         if alive is False:
                             _inc_stat("dead_hexload")
+                            if trace is not None:
+                                trace.append(f"{tab}:hex(DEAD)")
                             continue
                         if alive is None:
                             had_net_err = True
+                            if trace is not None:
+                                trace.append(f"{tab}:hex(ERR)")
                             continue
                     elif rank == 2:  # Voe: resolve redirect ke mirror hidup
                         resolved = _resolve_voe_mirror(clean_url)
                         if resolved == "":
                             _inc_stat("dead_voe")
+                            if trace is not None:
+                                trace.append(f"{tab}:voe(DEAD)")
                             continue
                         if resolved is None:
                             had_net_err = True
+                            if trace is not None:
+                                trace.append(f"{tab}:voe(ERR)")
                             continue
                         final_url = resolved
 
@@ -978,6 +1029,8 @@ def _extract_servers_klikxxi(
                     found_ranks.add(rank)
                     seen_urls.add(final_url)
                     servers.append({"name": label, "url": final_url})
+                    if trace is not None:
+                        trace.append(f"{tab}:{label}(OK)")
             elif res.status_code != 200:
                 _log_err(f"ajax_http_{res.status_code}", f"{movie_url} [{tab}]")
                 had_net_err = True
@@ -1042,6 +1095,10 @@ def process_single_movie(movie_url: str) -> dict | None:
             timeout=(6, 12),
             allow_redirects=True,
         )
+        if res.status_code in (404, 410):
+            _inc_stat("http_err")
+            _mark_dead_cache(movie_url, res.url or "")
+            return None
         if res.status_code != 200:
             _inc_stat("http_err")
             return None
@@ -1069,6 +1126,8 @@ def process_single_movie(movie_url: str) -> dict | None:
         embed_url = _pick_primary_embed_url(servers)
         if not servers and not embed_url:
             _inc_stat("no_server")
+            if not had_net_err:
+                _mark_dead_cache(movie_url, final_movie_url)
             return None
 
         h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", post_block, flags=re.IGNORECASE | re.DOTALL)
@@ -1277,7 +1336,7 @@ def process_single_movie(movie_url: str) -> dict | None:
 
 
 def _repair_seed_item(item: dict) -> str:
-    """Cek ulang server film seed: buang Hexload mati & tarik Voe mirror. Return status singkat."""
+    """Cek ulang server film seed: buang Hexload mati & ganti/tambah Voe mirror."""
     movie_url = item.get("url", "")
     if not _is_klikxxi_url(movie_url):
         return "skip"
@@ -1295,6 +1354,9 @@ def _repair_seed_item(item: dict) -> str:
             item["servers"] = []
             item["embed_url"] = ""
             item["server_checked"] = True
+            _mark_dead_cache(movie_url, res.url or "")
+            slug = parsed_init.path.rstrip("/").split("/")[-1]
+            _log_removed_sample(f"{slug} -> page_http_{res.status_code}")
             return "removed"
         if res.status_code != 200:
             _log_err(f"page_http_{res.status_code}", movie_url)
@@ -1304,8 +1366,9 @@ def _repair_seed_item(item: dict) -> str:
         parsed_final = urlparse(final_url)
         site_origin = f"{parsed_final.scheme}://{parsed_final.netloc}"
 
+        trace: list[str] = []
         new_servers, has_pid, had_net_err = _extract_servers_klikxxi(
-            res.text, final_url, site_origin
+            res.text, final_url, site_origin, trace=trace
         )
         if not has_pid:
             _log_err("no_pid", movie_url)
@@ -1324,6 +1387,8 @@ def _repair_seed_item(item: dict) -> str:
                 return "saved_voe"
             if not had_voe and now_voe:
                 return "added_voe"
+            if not had_streamasia and now_hex:
+                return "hex_kept"
             return "ok"
 
         if had_net_err:
@@ -1332,6 +1397,9 @@ def _repair_seed_item(item: dict) -> str:
         item["servers"] = []
         item["embed_url"] = ""
         item["server_checked"] = True
+        _mark_dead_cache(movie_url, final_url)
+        slug = parsed_final.path.rstrip("/").split("/")[-1]
+        _log_removed_sample(f"{slug} -> {', '.join(trace) if trace else 'no_iframe'}")
         return "removed"
     except Exception as e:
         _log_err(f"repair_{type(e).__name__}", f"{movie_url} -> {str(e)[:120]}")
@@ -1409,9 +1477,16 @@ def _load_json_list(path: str) -> list[dict]:
 
 def scrape_klikxxi():
     start_ts = time.time()
+    _dead_cache.clear()
+    _dead_cache.update(_load_dead_cache())
+
     print(f"[i] TMDB_API_KEY: {'AKTIF' if _is_valid_tmdb_key() else 'KOSONG / TIDAK VALID'}", flush=True)
     print(
         f"[i] Mode: {'Hanya StreamAsia' if ONLY_STREAMASIA else 'StreamAsia + Hexload (cek hidup) + Voe (auto-mirror)'}",
+        flush=True,
+    )
+    print(
+        f"[i] dead_cache aktif: {len(_dead_cache)} URL mati dilewati (TTL {DEAD_CACHE_TTL_DAYS} hari)",
         flush=True,
     )
 
@@ -1498,14 +1573,28 @@ def scrape_klikxxi():
         sorted_servers = _sort_servers_by_priority(raw_servers)
         item["servers"] = sorted_servers
         item["embed_url"] = _pick_primary_embed_url(sorted_servers, item.get("embed_url", ""))
+        key = _canonical_movie_key(item.get("url", ""))
+        if key and _is_item_playable(item):
+            _dead_cache.pop(key, None)
 
-    # Repair seed lama: prioritas film non-StreamAsia (Hexload-only) dulu
+    # Repair seed lama: utamakan Hexload-only dulu, lalu non-StreamAsia lain, baru StreamAsia
     dead_keys_this_run = set()
     if MAX_REPAIR_SEED_PER_RUN > 0 and movies_data:
-        no_sa = [
+        hex_only = [
             m
             for m in movies_data
             if _is_klikxxi_url(m.get("url", ""))
+            and not m.get("server_checked")
+            and not any(_is_streamasia_url(s.get("url", "")) for s in m.get("servers") or [])
+            and len(m.get("servers") or []) == 1
+            and (m.get("servers") or [{}])[0].get("name") == "Hexload"
+        ]
+        hex_only_ids = {id(m) for m in hex_only}
+        other_no_sa = [
+            m
+            for m in movies_data
+            if id(m) not in hex_only_ids
+            and _is_klikxxi_url(m.get("url", ""))
             and not m.get("server_checked")
             and not any(_is_streamasia_url(s.get("url", "")) for s in m.get("servers") or [])
         ]
@@ -1516,11 +1605,11 @@ def scrape_klikxxi():
             and not m.get("server_checked")
             and any(_is_streamasia_url(s.get("url", "")) for s in m.get("servers") or [])
         ]
-        items_to_repair = (no_sa + with_sa)[:MAX_REPAIR_SEED_PER_RUN]
+        items_to_repair = (hex_only + other_no_sa + with_sa)[:MAX_REPAIR_SEED_PER_RUN]
         if items_to_repair:
             print(
                 f"[i] Repair server seed: {len(items_to_repair)} film "
-                f"(non-StreamAsia antre: {len(no_sa)}, dengan StreamAsia antre: {len(with_sa)})...",
+                f"(Hexload-only antre: {len(hex_only)}, non-SA lain: {len(other_no_sa)}, StreamAsia: {len(with_sa)})...",
                 flush=True,
             )
             r_statuses = []
@@ -1533,6 +1622,7 @@ def scrape_klikxxi():
 
             saved_voe = r_statuses.count("saved_voe")
             added_voe = r_statuses.count("added_voe")
+            hex_kept = r_statuses.count("hex_kept")
             removed_dead = r_statuses.count("removed")
             net_errs = r_statuses.count("net_err")
 
@@ -1551,11 +1641,16 @@ def scrape_klikxxi():
                 if _is_klikxxi_url(m.get("url", "")) and not m.get("server_checked")
             )
             print(
-                f"[v] Repair selesai -> selamat dgn Voe: {saved_voe} | tambah backup Voe: {added_voe} | "
+                f"[v] Repair selesai -> ganti/selamat dgn Voe: {saved_voe} | "
+                f"tambah backup Voe: {added_voe} | Hexload masih hidup: {hex_kept} | "
                 f"hapus mati: {removed_dead} | retry nanti (net err): {net_errs} | "
                 f"sisa belum dicek: {rem_unchecked}",
                 flush=True,
             )
+            if _repair_removed_samples:
+                print("[removed-sample] Contoh film terhapus:", flush=True)
+                for rs in _repair_removed_samples:
+                    print(f"  - {rs}", flush=True)
             if _repair_err_reasons:
                 print(
                     "[dbg-err] Penyebab:",
@@ -1609,9 +1704,11 @@ def scrape_klikxxi():
             with ThreadPoolExecutor(max_workers=6) as executor:
                 list(executor.map(refresh_tmdb_item, items_need_tmdb))
 
-    processed_keys = {
-        _canonical_movie_key(item.get("url")) for item in movies_data if item.get("url")
-    } | dead_keys_this_run
+    processed_keys = (
+        {_canonical_movie_key(item.get("url")) for item in movies_data if item.get("url")}
+        | dead_keys_this_run
+        | set(_dead_cache.keys())
+    )
     latest_keys_ordered = []
     new_added_total = 0
 
@@ -1704,6 +1801,7 @@ def scrape_klikxxi():
                             item["genres"].insert(0, "Film Terbaru")
                         movies_data.insert(0, item)
                         processed_keys.add(item_key)
+                        _dead_cache.pop(item_key, None)
                         new_added_total += 1
             except Exception as e:
                 print(f"[-] Error halaman {page} ({url}): {e}", flush=True)
@@ -1772,6 +1870,8 @@ def scrape_klikxxi():
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(movies_data, f, ensure_ascii=False, separators=(",", ":"))
+    with open(DEAD_CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(_dead_cache, f, ensure_ascii=False, separators=(",", ":"))
 
     elapsed = time.time() - start_ts
     print(
@@ -1786,7 +1886,8 @@ def scrape_klikxxi():
         f"\n[v] Selesai {elapsed:.1f}s | Baru: {new_added_total} | "
         f"Total: {len(movies_data)} | Siap Putar: {len(playable_movies)} "
         f"(StreamAsia: {streamasia_count}, Hexload: {hexload_count}, Voe: {voe_count}) | "
-        f"Kosong: {len(unplayable_movies)} | Punya Rating: {tmdb_rated_count}",
+        f"Kosong: {len(unplayable_movies)} | Punya Rating: {tmdb_rated_count} | "
+        f"Cache mati: {len(_dead_cache)} URL",
         flush=True,
     )
 
