@@ -128,6 +128,16 @@
         "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
         "http_status": 200,
         "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/165072",
+        "referer": "",
+        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
       }
     ]
   },
@@ -159,6 +169,16 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      },
+      {
+        "label": "Server 4 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/5/4028c6856c3db2cc016cd6e647532391/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -461,6 +481,16 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162138",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      },
+      {
+        "label": "Server 4 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e773b02392/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -536,7 +566,17 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 4 · nontontv (200)",
+        "label": "Server 4 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/298550",
+        "referer": "",
+        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      },
+      {
+        "label": "Server 5 · nontontv (200)",
         "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=206&type=dash",
         "referer": "http://www.vidio.com/",
         "user_agent": "VidioPlayer/6.31.6",
@@ -938,117 +978,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDseGsjRqTYZ3aQuwzm5XRrFw/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 2 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQo37_Oay6ZsdlT69cilttE/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsZuqhoJHvhbCGPa_2iyEVM4/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTxKVUSURn6PuafB5rgNjNE/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsS--FCkunyB20W-9l41o1Vc/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 6 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsSFZc4e4VZfwnhV_oTIv-8s/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 7 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDscKMiSre135jCW5kVBSs7pk/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 8 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDseX126yI3WjAmZrvaoGqJ5w/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 9 · itz_play (400)",
-        "url": "https://qp-pldt-live-grp-13-prod.akamaized.net/out/u/dr_spotv2hd.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 400,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 10 · itz_play (400)",
-        "url": "https://qp-pldt-live-grp-11-prod.akamaized.net/out/u/dr_spotvhd.mpd",
-        "referer": "https://cignalplay.com/",
-        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "ec7ee27d83764e4b845c48cca31c8eef:9c0e4191203fccb0fde34ee29999129e",
-        "http_status": 400,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 11 · itz_play (400)",
-        "url": "https://qp-pldt-live-grp-13-prod.akamaized.net/out/u/dr_spotv2hd.mpd",
-        "referer": "https://cignalplay.com/",
-        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "7eea72d6075245a99ee3255603d58853:6848ef60575579bf4d415db1032153ed",
-        "http_status": 400,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 12 · itz_play (200)",
+        "label": "Server 1 · itz_play (200)",
         "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/46d9cf39b9a84183b8d5022ac8f4bc41/index.mpd",
         "referer": "https://www.visionplus.id/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
@@ -1058,7 +988,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 13 · itz_play (200)",
+        "label": "Server 2 · itz_play (200)",
         "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/b4814ae93ca84dd3bb5b0aff76ca263f/index.mpd",
         "referer": "https://www.visionplus.id/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
@@ -1066,616 +996,6 @@
         "license_key": "https://dusk.biz.id/rpl/drm.php?id=119",
         "http_status": 200,
         "content_type": "application/dash+xml"
-      }
-    ]
-  },
-  {
-    "id": "premier_league",
-    "name": "PREMIER LEAGUE",
-    "logo": "https://thumbor.prod.vidiocdn.com/Y5ZZSYNOr3B-xLAaBNadIBc8VGc=/372x211/filters:quality(75)/vidio-web-prod-livestreaming/uploads/livestreaming/image/9353/test-tv-epl-f4cbe6.jpg",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsbIA076aqzgD5i5RWLZ9oxA/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 2 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUU7Ji4pzYOo4tcywLWQIA4/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDscMwU_iy7gE8ljHcKK5bLa0/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQOWkSlTlketby48kmy_W_4/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsS1_eU24A1nzS-PhAwQShs4/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 6 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsaxNOvyGvdfMtg9Ozpz0M1k/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 7 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDscsnoL6yT8ptNypMI4de6W4/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 8 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQJNWtDlsCMW_GttGZANgVc/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 9 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUq0mWHQzI7uVaN2s61ruYI/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 10 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXK7gGaD0ZqeYC_F1VXE6Uc/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 11 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsRmap40FzEHi09m9xfwu6p4/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 12 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsWl3OvE0F9gCIptmYOi_ngo/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 13 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsVwY3O3207M4DJoUPjIv5AM/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 14 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXIqZmZhAMqjzAmy4kGMatc/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      }
-    ]
-  },
-  {
-    "id": "laliga",
-    "name": "LALIGA",
-    "logo": "https://i.postimg.cc/qRkxSrkG/768px-DAZN-La-Liga-logo-svg.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · rajaweb_prem (200)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDscJE2l0F7B3cnOrIrIQOaIM/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 2 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsRQpIIRMm7vpV-xK9u61tfU/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXgLa2nbXdAuhfDbDa0LsYw/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsfsdd-oumlyW7-3qIGVV2wU/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsZ4fBXqvO2idAiK6QKZz7SU/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      }
-    ]
-  },
-  {
-    "id": "serie_a",
-    "name": "SERIE A",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Sky_Sport_Calcio.svg/960px-Sky_Sport_Calcio.svg.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · itz_play (401)",
-        "url": "http://weqcffv8.vexiumis.top/iptv/B3VXS594EX7ZAW/19113/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 401,
-        "content_type": "-"
-      },
-      {
-        "label": "Server 2 · itz_play (401)",
-        "url": "http://line.mytvzone.xyz:80/live/jCp4YyMfXc/nowo2O4ogJ/316169.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 401,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · itz_play (401)",
-        "url": "http://line.mytvzone.xyz:80/live/jCp4YyMfXc/nowo2O4ogJ/105860.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 401,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQU1Vk3BYhKl-CNNLhk8ZEo/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsaw9uq0prG34d9aPKam2CrE/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      }
-    ]
-  },
-  {
-    "id": "bundesliga",
-    "name": "BUNDESLIGA",
-    "logo": "https://i.ibb.co/Z1YC0ZRv/IMG-2880.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUiDCCPqSHqPyq6yEDMYnd8/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 2 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsa79In-M0FdqYTEMqat9Y3g/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsRvzZ3LkLHXMBS5kRm-Qh4E/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsVswL5rAi2vM4YxgK33ZFWI/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsd0poSE7bep1OYEReFenCPs/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 6 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsUVqT5HWQ-P_XCAsFhduC9g/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 7 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsfQVzVzZIUflbyLAxkO_Tko/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 8 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQRHWJtAhH3ABXOouvM62Zk/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      }
-    ]
-  },
-  {
-    "id": "ucl",
-    "name": "UCL",
-    "logo": "https://provider-static.plex.tv/epg/cms/production/80fb7204-c306-4759-a0d7-c4e829650c22/StrongmanChampionsLeague_Channel-Logo-Light-1500px.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · itz_play (404)",
-        "url": "https://beetv.my.id/xstreamx/rctiplus.m3u8?ch=rcti",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 2 · itz_play (429)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 429,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · itz_play (404)",
-        "url": "https://beetv.my.id/xstreamx/rctiplus.m3u8?ch=gtv",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 4 · itz_play (429)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=gtv",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 429,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · itz_play (404)",
-        "url": "https://beetv.my.id/xstreamx/rctiplus.m3u8?ch=inews",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (429)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=inews",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 429,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "http://202.150.172.59/iNews/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (404)",
-        "url": "https://ogietv.biz.id:443/Livetv/234/1336.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "http://202.150.172.59/GTVHD/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · itz_play (404)",
-        "url": "https://ogietv.biz.id:443/Livetv/234/1318.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 11 · itz_play (0)",
-        "url": "http://202.150.172.59/RCTIHD/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 12 · itz_play (404)",
-        "url": "https://ogietv.biz.id:443/Livetv/234/1316.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 13 · rajaweb_prem (404)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsXJM2zpRtFTi2uDHVx8NYyM/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 404,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 14 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsYYuUMjOuUTfN7wqAAkeYtQ/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 15 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsbp6k1_zu3JOqosqy2QEFHA/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 16 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsSAKlgJeYmejx7T9o9MOcqI/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 17 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTpKe7TZ8IfZQMuJbLNTm-g/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 18 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsU2PsIHneXJ2NyoaRwOBpeI/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 19 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTzh6zMVSqut2-iQDOvD_YA/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 20 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsTXODVeqN078Joug4ZZtvk4/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 21 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsX4szFAyeWN7gG20TwSuk20/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 22 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsYhcOZAd4FaNLndNLCHP8uo/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 23 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsQckqZEmt-db9rC6zafwMG0/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 24 · rajaweb_prem (403)",
-        "url": "http://hometv.biz.id:80/play/vpnlKiz5PxNC6NARwrVDsb_64ZSTKk3gpbbobrvg2Vg/m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 25 · itz_play (403)",
-        "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/63c0da12bb4d48afbaf053f51dff2353/index.mpd",
-        "referer": "https://www.visionplus.id/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://boti.my.id/saya.suka?id=115&type=fitnah",
-        "http_status": 403,
-        "content_type": "text/html"
       }
     ]
   }
