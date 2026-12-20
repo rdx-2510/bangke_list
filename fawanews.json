@@ -1,14 +1,106 @@
 {
     "name": "Sports Data",
-    "last_update_time": "08:00:58 AM 20-12-2026",
-    "total_matches": 2,
-    "live_match": 2,
+    "last_update_time": "09:00:57 AM 20-12-2026",
+    "total_matches": 6,
+    "live_match": 6,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "AmaZulu vs Kruger United",
+            "timestamp": 1797757256,
+            "eventInfo": {
+                "teamA": "AmaZulu",
+                "teamB": "Kruger United",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "20/12/2026 09:00:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/LLLLAAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/AmaZulu%20vs%20Kruger%20United.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Kuching City FC vs Selangor",
+            "timestamp": 1797757257,
+            "eventInfo": {
+                "teamA": "Kuching City FC",
+                "teamB": "Selangor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "20/12/2026 09:00:57 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/LLLLAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Kuching%20City%20FC%20vs%20Selangor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "FC Bhayangkara vs Borneo",
+            "timestamp": 1797757257,
+            "eventInfo": {
+                "teamA": "FC Bhayangkara",
+                "teamB": "Borneo",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "20/12/2026 09:00:57 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/LLLLAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/FC%20Bhayangkara%20vs%20Borneo.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Arema FC vs Persib Bandung",
+            "timestamp": 1797757257,
+            "eventInfo": {
+                "teamA": "Arema FC",
+                "teamB": "Persib Bandung",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "20/12/2026 09:00:57 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/LLLLAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Arema%20FC%20vs%20Persib%20Bandung.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Adelaide United vs Newcastle Jets",
-            "timestamp": 1797753658,
+            "timestamp": 1797757257,
             "eventInfo": {
                 "teamA": "Adelaide United",
                 "teamB": "Newcastle Jets",
@@ -16,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "20/12/2026 08:00:58 AM"
+                "startTime": "20/12/2026 09:00:57 AM"
             },
             "streams": [
                 {
@@ -31,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Sydney W vs Central Coast Mariners W",
-            "timestamp": 1797753658,
+            "timestamp": 1797757257,
             "eventInfo": {
                 "teamA": "Sydney W",
                 "teamB": "Central Coast Mariners W",
@@ -39,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "20/12/2026 08:00:58 AM"
+                "startTime": "20/12/2026 09:00:57 AM"
             },
             "streams": [
                 {
