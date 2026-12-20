@@ -1,51 +1,28 @@
 {
     "name": "Sports Data",
-    "last_update_time": "01:00:59 AM 20-12-2026",
-    "total_matches": 2,
-    "live_match": 2,
+    "last_update_time": "01:37:34 AM 20-12-2026",
+    "total_matches": 1,
+    "live_match": 1,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Once Caldas vs America De Cali",
-            "timestamp": 1797728459,
+            "event_name": "RAF 16 Chimaev vs Evans",
+            "timestamp": 1797730654,
             "eventInfo": {
-                "teamA": "Once Caldas",
-                "teamB": "America De Cali",
+                "teamA": "RAF 16 Chimaev",
+                "teamB": "Evans",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "20/12/2026 01:00:59 AM"
+                "startTime": "20/12/2026 01:37:34 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/JBBBa.m3u8",
-                    "referer": "http://www.fawanews.sc/Once%20Caldas%20vs%20America%20De%20Cali.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "River Plate vs Belgrano",
-            "timestamp": 1797728459,
-            "eventInfo": {
-                "teamA": "River Plate",
-                "teamB": "Belgrano",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "20/12/2026 01:00:59 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/mmmm.m3u8",
-                    "referer": "http://www.fawanews.sc/River%20Plate%20vs%20Belgrano.html",
+                    "stream_url": "http://193.47.62.59/hls/DFFFF.m3u8",
+                    "referer": "http://www.fawanews.sc/RAF%2016%20Chimaev%20vs%20Evans.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
