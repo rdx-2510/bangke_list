@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "02:00:56 AM 20-12-2026",
-    "total_matches": 1,
-    "live_match": 1,
+    "last_update_time": "03:00:56 AM 20-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "RAF 16 Chimaev vs Evans",
-            "timestamp": 1797732056,
+            "timestamp": 1797735655,
             "eventInfo": {
                 "teamA": "RAF 16 Chimaev",
                 "teamB": "Evans",
@@ -16,13 +16,59 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "20/12/2026 02:00:56 AM"
+                "startTime": "20/12/2026 03:00:55 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.59/hls/DFFFF.m3u8",
                     "referer": "http://www.fawanews.sc/RAF%2016%20Chimaev%20vs%20Evans.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Sydney W vs Central Coast Mariners W",
+            "timestamp": 1797735655,
+            "eventInfo": {
+                "teamA": "Sydney W",
+                "teamB": "Central Coast Mariners W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "20/12/2026 03:00:55 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/UUUU.m3u8",
+                    "referer": "http://www.fawanews.sc/Sydney%20W%20vs%20Central%20Coast%20Mariners%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wellington Phoenix W vs Brisbane Roar W",
+            "timestamp": 1797735656,
+            "eventInfo": {
+                "teamA": "Wellington Phoenix W",
+                "teamB": "Brisbane Roar W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "20/12/2026 03:00:56 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/UUUU.m3u8",
+                    "referer": "http://www.fawanews.sc/Wellington%20Phoenix%20W%20vs%20Brisbane%20Roar%20W.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
