@@ -36,7 +36,6 @@ BASE_URLS = [
     "https://klikxxi.app/category/asia/",
     "https://klikxxi.app/category/korea/",
     "https://klikxxi.app/category/europa/",
-    "https://klikxxi.app/country/india/",
     "https://klikxxi.app/quality/hd/",
 ]
 
