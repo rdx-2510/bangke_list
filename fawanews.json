@@ -1,28 +1,74 @@
 {
     "name": "Sports Data",
-    "last_update_time": "07:00:59 AM 21-12-2026",
-    "total_matches": 1,
-    "live_match": 1,
+    "last_update_time": "08:00:57 AM 21-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Macarthur FC vs Central Coast Mariners",
-            "timestamp": 1797836459,
+            "event_name": "Imisli FK vs Sabah FC",
+            "timestamp": 1797840056,
             "eventInfo": {
-                "teamA": "Macarthur FC",
-                "teamB": "Central Coast Mariners",
+                "teamA": "Imisli FK",
+                "teamB": "Sabah FC",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "21/12/2026 07:00:59 AM"
+                "startTime": "21/12/2026 08:00:56 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/55GGG.m3u8",
-                    "referer": "http://www.fawanews.sc/Macarthur%20FC%20vs%20Central%20Coast%20Mariners.html",
+                    "stream_url": "http://193.47.62.41/hls/IIIIAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Imisli%20FK%20vs%20Sabah%20FC.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Isenmulang Kalteng vs PSM Makassar",
+            "timestamp": 1797840057,
+            "eventInfo": {
+                "teamA": "Isenmulang Kalteng",
+                "teamB": "PSM Makassar",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 08:00:57 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/IIIIAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Isenmulang%20Kalteng%20vs%20PSM%20Makassar.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Macarthur FC vs Central Coast Mariners1",
+            "timestamp": 1797840057,
+            "eventInfo": {
+                "teamA": "Macarthur FC",
+                "teamB": "Central Coast Mariners1",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 08:00:57 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/KKKKK.m3u8",
+                    "referer": "http://www.fawanews.sc/Macarthur%20FC%20vs%20Central%20Coast%20Mariners1.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
