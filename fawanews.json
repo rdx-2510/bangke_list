@@ -1,14 +1,198 @@
 {
     "name": "Sports Data",
-    "last_update_time": "03:01:03 PM 21-12-2026",
-    "total_matches": 9,
-    "live_match": 9,
+    "last_update_time": "04:01:01 PM 21-12-2026",
+    "total_matches": 13,
+    "live_match": 13,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Rio Ave vs Benfica",
+            "timestamp": 1797868858,
+            "eventInfo": {
+                "teamA": "Rio Ave",
+                "teamB": "Benfica",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/KERRRAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Rio%20Ave%20vs%20Benfica.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Ol Nicosia vs Pafos",
+            "timestamp": 1797868858,
+            "eventInfo": {
+                "teamA": "Ol Nicosia",
+                "teamB": "Pafos",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/KERRRA.m3u8",
+                    "referer": "http://www.fawanews.sc/Ol%20Nicosia%20vs%20Pafos.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Krasava vs Omonia Aradippou",
+            "timestamp": 1797868858,
+            "eventInfo": {
+                "teamA": "Krasava",
+                "teamB": "Omonia Aradippou",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:58 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/KERRR.m3u8",
+                    "referer": "http://www.fawanews.sc/Krasava%20vs%20Omonia%20Aradippou.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Trabzonspor vs Kocaelispor",
+            "timestamp": 1797868859,
+            "eventInfo": {
+                "teamA": "Trabzonspor",
+                "teamB": "Kocaelispor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/DIIIIAAAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Trabzonspor%20vs%20Kocaelispor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Manisa FK vs Sariyer",
+            "timestamp": 1797868859,
+            "eventInfo": {
+                "teamA": "Manisa FK",
+                "teamB": "Sariyer",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/EEEEAAAAAAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Manisa%20FK%20vs%20Sariyer.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Ittihad vs Al Shabab",
+            "timestamp": 1797868859,
+            "eventInfo": {
+                "teamA": "Al Ittihad",
+                "teamB": "Al Shabab",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/DIIIIAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Ittihad%20vs%20Al%20Shabab.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "HamKam vs Kongsvinger",
+            "timestamp": 1797868859,
+            "eventInfo": {
+                "teamA": "HamKam",
+                "teamB": "Kongsvinger",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/DIIIIAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/HamKam%20vs%20Kongsvinger.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wolfsburg W vs Union Berlin W",
+            "timestamp": 1797868859,
+            "eventInfo": {
+                "teamA": "Wolfsburg W",
+                "teamB": "Union Berlin W",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/DIIIIAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Wolfsburg%20W%20vs%20Union%20Berlin%20W.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Al Riyadh vs Al Hilal",
-            "timestamp": 1797865261,
+            "timestamp": 1797868860,
             "eventInfo": {
                 "teamA": "Al Riyadh",
                 "teamB": "Al Hilal",
@@ -16,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "21/12/2026 03:01:01 PM"
+                "startTime": "21/12/2026 04:01:00 PM"
             },
             "streams": [
                 {
@@ -30,8 +214,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al Riyadh vs Al Hilal --- CH 2",
+            "timestamp": 1797868860,
+            "eventInfo": {
+                "teamA": "Al Riyadh",
+                "teamB": "Al Hilal --- CH 2",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "21/12/2026 04:01:00 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "https://pullal-ibo.njyg56.com/live/sd-6MwarmCj9J1FoEnLxE.m3u8?auth_key=1798210014-0-0-7f145e052dd51834a08e0af340a7a785",
+                    "referer": "http://www.fawanews.sc/Al%20Riyadh%20vs%20Al%20Hilal%20---%20CH%202.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Mardin 1969 vs Pendikspor",
-            "timestamp": 1797865262,
+            "timestamp": 1797868861,
             "eventInfo": {
                 "teamA": "Mardin 1969",
                 "teamB": "Pendikspor",
@@ -39,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "21/12/2026 03:01:02 PM"
+                "startTime": "21/12/2026 04:01:01 PM"
             },
             "streams": [
                 {
@@ -54,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Mumbai City vs Inter Kashi",
-            "timestamp": 1797865262,
+            "timestamp": 1797868861,
             "eventInfo": {
                 "teamA": "Mumbai City",
                 "teamB": "Inter Kashi",
@@ -62,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "21/12/2026 03:01:02 PM"
+                "startTime": "21/12/2026 04:01:01 PM"
             },
             "streams": [
                 {
@@ -77,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Safa Baku vs Qarabag",
-            "timestamp": 1797865262,
+            "timestamp": 1797868861,
             "eventInfo": {
                 "teamA": "Safa Baku",
                 "teamB": "Qarabag",
@@ -85,128 +292,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "21/12/2026 03:01:02 PM"
+                "startTime": "21/12/2026 04:01:01 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/EEEEAAAAAAQ.m3u8",
                     "referer": "http://www.fawanews.sc/Safa%20Baku%20vs%20Qarabag.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Ula vs Al Taee",
-            "timestamp": 1797865262,
-            "eventInfo": {
-                "teamA": "Al Ula",
-                "teamB": "Al Taee",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "21/12/2026 03:01:02 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/IIII.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Ula%20vs%20Al%20Taee.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Orubah vs Al Wehda",
-            "timestamp": 1797865263,
-            "eventInfo": {
-                "teamA": "Al Orubah",
-                "teamB": "Al Wehda",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "21/12/2026 03:01:03 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/IIIIAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Orubah%20vs%20Al%20Wehda.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Ethiopia Nigd Bank vs Hadiya Hossana",
-            "timestamp": 1797865263,
-            "eventInfo": {
-                "teamA": "Ethiopia Nigd Bank",
-                "teamB": "Hadiya Hossana",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "21/12/2026 03:01:03 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/auuu.m3u8",
-                    "referer": "http://www.fawanews.sc/Ethiopia%20Nigd%20Bank%20vs%20Hadiya%20Hossana.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Hanoi FC vs Nam Dinh",
-            "timestamp": 1797865263,
-            "eventInfo": {
-                "teamA": "Hanoi FC",
-                "teamB": "Nam Dinh",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "21/12/2026 03:01:03 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/EEEEAAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Hanoi%20FC%20vs%20Nam%20Dinh.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Jeel vs Al Bukiryah",
-            "timestamp": 1797865263,
-            "eventInfo": {
-                "teamA": "Al Jeel",
-                "teamB": "Al Bukiryah",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "21/12/2026 03:01:03 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/IIIIAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Jeel%20vs%20Al%20Bukiryah.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
