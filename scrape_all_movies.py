@@ -20,6 +20,10 @@ DEAD_CACHE_TTL_DAYS = 7
 SITE_HOME = "https://klikxxi.app/"
 BASE_URLS = [
     "https://klikxxi.app/",
+    # Taruh CAM di atas supaya kebagian jatah sebelum MAX_NEW_MOVIES_PER_RUN habis
+    "https://klikxxi.app/quality/cam/",
+    "https://klikxxi.app/quality/hdcam/",
+    "https://klikxxi.app/quality/hdts/",
     "https://klikxxi.app/category/action/",
     "https://klikxxi.app/category/horror/",
     "https://klikxxi.app/category/comedy/",
@@ -32,12 +36,35 @@ BASE_URLS = [
     "https://klikxxi.app/category/science-fiction/",
     "https://klikxxi.app/category/family/",
     "https://klikxxi.app/category/cartoon/",
+    "https://klikxxi.app/category/animation/",
+    "https://klikxxi.app/category/anime/",
+    "https://klikxxi.app/category/romance/",
     "https://klikxxi.app/category/war/",
+    "https://klikxxi.app/category/history/",
+    "https://klikxxi.app/category/biography/",
+    "https://klikxxi.app/category/music/",
+    "https://klikxxi.app/category/sport/",
+    "https://klikxxi.app/category/documentary/",
+    "https://klikxxi.app/category/western/",
     "https://klikxxi.app/category/asia/",
     "https://klikxxi.app/category/korea/",
+    "https://klikxxi.app/category/japan/",
+    "https://klikxxi.app/category/china/",
+    "https://klikxxi.app/category/thailand/",
+    "https://klikxxi.app/category/indonesia/",
     "https://klikxxi.app/category/europa/",
     "https://klikxxi.app/quality/hd/",
+    "https://klikxxi.app/quality/bluray/",
+    "https://klikxxi.app/quality/web-dl/",
 ]
+
+CAM_URL_MARKERS = (
+    "/quality/cam",
+    "/quality/hdcam",
+    "/quality/camrip",
+    "/quality/hdts",
+    "/category/cam",
+)
 
 START_PAGE = 1
 END_PAGE = 5
@@ -160,6 +187,9 @@ IGNORED_GENRES = {
     "lk21",
     "layarkaca21",
     "klikxxi",
+    "india",
+    "film india",
+    "film india jadul",
 }
 
 _thread_local = threading.local()
@@ -621,6 +651,50 @@ def _resolve_voe_mirror(raw_url: str) -> str | None:
         return None
 
 
+def _strip_tags(text: str) -> str:
+    cleaned = re.sub(r"<[^>]+>", " ", str(text or ""))
+    return " ".join(html.unescape(cleaned).split()).strip()
+
+
+def _is_removed_genre(name: str) -> bool:
+    low = " ".join(str(name or "").strip().lower().split())
+    return not low or low in IGNORED_GENRES
+
+
+def _clean_genres(genres: list[str], fallback: str = "Movie") -> list[str]:
+    cleaned: list[str] = []
+    for g in genres or []:
+        gs = _strip_tags(g)
+        if not _is_removed_genre(gs) and gs not in cleaned:
+            cleaned.append(gs)
+    if not cleaned and fallback:
+        cleaned.append(fallback)
+    return cleaned
+
+
+def _detect_cam_quality(post_block: str, raw_title: str) -> bool:
+    if re.search(
+        r"/quality/(?:cam|hdcam|camrip|hdts|cam-rip|hd-cam)(?:/|[\"'])",
+        post_block,
+        flags=re.IGNORECASE,
+    ):
+        return True
+    if re.search(
+        r'class=["\'][^"\']*quality[^"\']*["\'][^>]*>\s*(?:<a[^>]*>)?\s*'
+        r"(?:hd[\s\-]?cam|cam[\s\-]?rip|cam|hd[\s\-]?ts)\s*(?:</a>)?\s*<",
+        post_block,
+        flags=re.IGNORECASE,
+    ):
+        return True
+    if re.search(
+        r"\b(?:hd[\s\-]?cam|cam[\s\-]?rip|hd[\s\-]?ts|ts[\s\-]?rip)\b",
+        raw_title or "",
+        flags=re.IGNORECASE,
+    ):
+        return True
+    return False
+
+
 def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
     dedup_map = {}
     for item in movies_data:
@@ -637,9 +711,9 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
         existing_rank = _server_priority_rank(existing)
         new_rank = _server_priority_rank(item)
 
-        has_india_jadul = "Film India Jadul" in existing.get(
-            "genres", []
-        ) or "Film India Jadul" in item.get("genres", [])
+        has_cam = "CAM" in (existing.get("genres") or []) or "CAM" in (
+            item.get("genres") or []
+        )
 
         chosen = existing
         if new_rank < existing_rank:
@@ -663,21 +737,15 @@ def _deduplicate_movies(movies_data: list[dict]) -> list[dict]:
         ):
             chosen = item
 
-        if has_india_jadul:
-            genres = list(chosen.get("genres") or [])
-            if "Film India Jadul" in genres:
-                genres.remove("Film India Jadul")
-            genres.insert(0, "Film India Jadul")
-            chosen["genres"] = genres
+        fallback = "Series" if chosen.get("type") == "series" else "Movie"
+        genres = _clean_genres(chosen.get("genres") or [], fallback=fallback)
+        if has_cam and "CAM" not in genres:
+            genres.insert(0, "CAM")
+        chosen["genres"] = genres
 
         dedup_map[key] = chosen
 
     return list(dedup_map.values())
-
-
-def _strip_tags(text: str) -> str:
-    cleaned = re.sub(r"<[^>]+>", " ", str(text or ""))
-    return " ".join(html.unescape(cleaned).split()).strip()
 
 
 def _extract_json_ld_objects(html_text: str) -> list[dict]:
@@ -1292,11 +1360,11 @@ def process_single_movie(movie_url: str) -> dict | None:
             if isinstance(g_val, list):
                 for g in g_val:
                     gs = _strip_tags(g)
-                    if gs and gs.lower() not in IGNORED_GENRES and gs not in genres:
+                    if not _is_removed_genre(gs) and gs not in genres:
                         genres.append(gs)
             elif isinstance(g_val, str) and g_val.strip():
                 gs = _strip_tags(g_val)
-                if gs.lower() not in IGNORED_GENRES and gs not in genres:
+                if not _is_removed_genre(gs) and gs not in genres:
                     genres.append(gs)
 
         if not genres:
@@ -1307,8 +1375,12 @@ def process_single_movie(movie_url: str) -> dict | None:
             )
             for gs in genre_slugs:
                 label = gs.replace("-", " ").title()
-                if label.lower() not in IGNORED_GENRES and label not in genres:
+                if not _is_removed_genre(label) and label not in genres:
                     genres.append(label)
+
+        if _detect_cam_quality(post_block, raw_title) and "CAM" not in genres:
+            genres.insert(0, "CAM")
+
         if not genres:
             genres = ["Series" if content_type == "series" else "Movie"]
 
@@ -1648,8 +1720,11 @@ def scrape_klikxxi():
                         skipped_manual += 1
                         continue
                     m_key = _canonical_movie_key(m_url)
+                    raw_cat = str(mm.get("category") or "").strip()
+                    if _is_removed_genre(raw_cat):
+                        raw_cat = ""
                     if m_key and m_key not in manual_category_by_key:
-                        manual_category_by_key[m_key] = mm.get("category", "Film India Jadul")
+                        manual_category_by_key[m_key] = raw_cat
                         manual_url_by_key[m_key] = m_url
 
                 if skipped_manual:
@@ -1670,16 +1745,18 @@ def scrape_klikxxi():
                         m_key = _canonical_movie_key(item["url"])
                         if m_key in existing_keys:
                             continue
-                        cat = manual_category_by_key.get(m_key, "Film India Jadul")
-                        if cat not in item["genres"]:
+                        cat = manual_category_by_key.get(m_key, "")
+                        if cat and not _is_removed_genre(cat) and cat not in item["genres"]:
                             item["genres"].insert(0, cat)
                         movies_data.append(item)
                         existing_keys.add(m_key)
         except Exception as e:
             print(f"[!] Gagal memproses manual_movies.json: {e}", flush=True)
 
-    # Rapikan urutan server seed lama (Voe mirror & LuluVideo dipertahankan)
+    # Bersihkan genre lama (termasuk "India" / "Film India Jadul") & rapikan urutan server seed
     for item in movies_data:
+        fallback = "Series" if item.get("type") == "series" else "Movie"
+        item["genres"] = _clean_genres(item.get("genres") or [], fallback=fallback)
         raw_servers = item.get("servers") if isinstance(item.get("servers"), list) else []
         sorted_servers = _sort_servers_by_priority(raw_servers)
         item["servers"] = sorted_servers
@@ -1821,6 +1898,7 @@ def scrape_klikxxi():
         | set(_dead_cache.keys())
     )
     latest_keys_ordered = []
+    cam_keys_set = set()
     new_added_total = 0
 
     sess = get_http_session()
@@ -1831,6 +1909,7 @@ def scrape_klikxxi():
             break
 
         is_latest_source = base_url.rstrip("/") == SITE_HOME.rstrip("/")
+        is_cam_source = any(marker in base_url.lower() for marker in CAM_URL_MARKERS)
         max_p = 1 if is_latest_source else END_PAGE
         seen_in_category = set()
         consecutive_empty_pages = 0
@@ -1873,12 +1952,18 @@ def scrape_klikxxi():
                     break
                 seen_in_category.update(_canonical_movie_key(l) for l in valid_links)
 
+                if is_cam_source:
+                    for l in valid_links:
+                        l_key = _canonical_movie_key(l)
+                        if l_key:
+                            cam_keys_set.add(l_key)
+
                 if is_latest_source and page == 1:
                     for l in valid_links:
                         l_key = _canonical_movie_key(l)
                         if (
                             l_key
-                            and l_key not in manual_category_by_key
+                            and not manual_category_by_key.get(l_key)
                             and l_key not in latest_keys_ordered
                         ):
                             latest_keys_ordered.append(l_key)
@@ -1904,11 +1989,17 @@ def scrape_klikxxi():
                         item_key = _canonical_movie_key(item["url"])
                         if item_key in processed_keys:
                             continue
-                        if item_key in manual_category_by_key:
-                            cat = manual_category_by_key[item_key]
-                            if cat not in item["genres"]:
-                                item["genres"].insert(0, cat)
-                        elif is_latest_source and page == 1 and "Film Terbaru" not in item["genres"]:
+                        cat = manual_category_by_key.get(item_key, "")
+                        if cat and not _is_removed_genre(cat) and cat not in item["genres"]:
+                            item["genres"].insert(0, cat)
+                        if is_cam_source and "CAM" not in item["genres"]:
+                            item["genres"].insert(0, "CAM")
+                        if (
+                            is_latest_source
+                            and page == 1
+                            and not cat
+                            and "Film Terbaru" not in item["genres"]
+                        ):
                             item["genres"].insert(0, "Film Terbaru")
                         movies_data.insert(0, item)
                         processed_keys.add(item_key)
@@ -1932,9 +2023,12 @@ def scrape_klikxxi():
     film_terbaru = []
     seen_terbaru = set()
     for k in latest_keys_ordered:
-        if k in movie_by_key and k not in manual_category_by_key:
+        if k in movie_by_key and not manual_category_by_key.get(k):
             m = movie_by_key[k]
-            genres = list(m.get("genres") or [])
+            fallback = "Series" if m.get("type") == "series" else "Movie"
+            genres = _clean_genres(m.get("genres") or [], fallback=fallback)
+            if k in cam_keys_set and "CAM" not in genres:
+                genres.insert(0, "CAM")
             if "Film Terbaru" in genres:
                 genres.remove("Film Terbaru")
             genres.insert(0, "Film Terbaru")
@@ -1943,27 +2037,29 @@ def scrape_klikxxi():
             seen_terbaru.add(k)
 
     film_reguler = []
-    film_india_jadul = []
+    film_cam = []
     for m in movies_data:
         k = _canonical_movie_key(m.get("url"))
         if k in seen_terbaru:
             continue
-        genres = list(m.get("genres") or [])
-        if "Film India Jadul" in genres or k in manual_category_by_key:
-            if "Film India Jadul" in genres:
-                genres.remove("Film India Jadul")
-            genres.insert(0, "Film India Jadul")
-            m["genres"] = genres
-            film_india_jadul.append(m)
+        fallback = "Series" if m.get("type") == "series" else "Movie"
+        genres = _clean_genres(m.get("genres") or [], fallback=fallback)
+        if "Film Terbaru" in genres and k not in latest_key_set:
+            genres.remove("Film Terbaru")
+        if k in cam_keys_set and "CAM" not in genres:
+            genres.insert(0, "CAM")
+        cat = manual_category_by_key.get(k, "")
+        if cat and not _is_removed_genre(cat) and cat not in genres:
+            genres.insert(0, cat)
+        if not genres:
+            genres = [fallback]
+        m["genres"] = genres
+        if "CAM" in genres:
+            film_cam.append(m)
         else:
-            if "Film Terbaru" in genres and k not in latest_key_set:
-                genres.remove("Film Terbaru")
-                if not genres:
-                    genres = ["Movie"]
-                m["genres"] = genres
             film_reguler.append(m)
 
-    movies_data = film_terbaru + film_reguler + film_india_jadul
+    movies_data = film_terbaru + film_reguler + film_cam
     playable_movies = [m for m in movies_data if _is_item_playable(m)]
     unplayable_movies = [m for m in movies_data if not _is_item_playable(m)]
     movies_data = playable_movies + unplayable_movies
@@ -1976,6 +2072,7 @@ def scrape_klikxxi():
     hexload_count = sum(1 for m in playable_movies if _top_name(m) == "Hexload")
     voe_count = sum(1 for m in playable_movies if _top_name(m) == "Voe")
     lulu_count = sum(1 for m in playable_movies if _top_name(m) == "LuluVideo")
+    cam_count = sum(1 for m in movies_data if "CAM" in (m.get("genres") or []))
     tmdb_rated_count = sum(
         1 for m in movies_data if m.get("rating") not in ("", "0.0", "1.5", None)
     )
@@ -1999,7 +2096,7 @@ def scrape_klikxxi():
         f"\n[v] Selesai {elapsed:.1f}s | Baru: {new_added_total} | "
         f"Total: {len(movies_data)} | Siap Putar: {len(playable_movies)} "
         f"(StreamAsia: {streamasia_count}, Hexload: {hexload_count}, "
-        f"Voe: {voe_count}, LuluVideo: {lulu_count}) | "
+        f"Voe: {voe_count}, LuluVideo: {lulu_count}) | CAM: {cam_count} | "
         f"Kosong: {len(unplayable_movies)} | Punya Rating: {tmdb_rated_count} | "
         f"Cache mati: {len(_dead_cache)} URL",
         flush=True,
