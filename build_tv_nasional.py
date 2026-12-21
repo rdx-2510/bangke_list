@@ -7,8 +7,12 @@ import requests
 
 SOURCES: list[tuple[str, str]] = []
 
-# URL raw playlist .m3u tambahan (branch main agar selalu mengikuti update terbaru)
+# URL raw playlist .m3u tambahan (nontontv di urutan pertama sebagai sumber utama)
 EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
+    (
+        "nontontv",
+        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
+    ),
     (
         "rctiplus",
         "https://raw.githubusercontent.com/apistech/project/refs/heads/main/playlists/rctiplus.m3u",
@@ -16,10 +20,6 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
         "itz_play",
         "https://raw.githubusercontent.com/Fireredst/Itz-Play/refs/heads/main/Play.m3u8",
-    ),
-    (
-        "nontontv",
-        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
     ),
     (
         "rajaweb_prem",
@@ -104,8 +104,6 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
 }
 
 # Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
-# Server yang cocok dengan pola di bawah akan ditempatkan di urutan paling atas (Server 1, dst.),
-# sedangkan server aktif lainnya (200 OK) tetap ikut masuk di bawahnya.
 PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "transtv": [
         "live.cnnindonesia.com/transtv/",
@@ -127,13 +125,16 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "astatv.karaa.web.id/api/s/",
     ],
     "rcti": [
+        "rctiplus.dopaminetv.my.id/rctiplus/rcti/",
         "poclive.rctiplus.id/",
     ],
     "mnctv": [
+        "rctiplus.dopaminetv.my.id/rctiplus/mnctv/",
         "poclive.rctiplus.id/",
         "linier-mnctv.rctiplus.id/",
     ],
     "gtv": [
+        "rctiplus.dopaminetv.my.id/rctiplus/gtv/",
         "poclive.rctiplus.id/",
         "linier-gtv.rctiplus.id/",
     ],
@@ -151,9 +152,9 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "013tv.com:8080/F33848/cbd9779b/298550",
     ],
     "inews": [
-        "poclive.rctiplus.id/",
-        "linier-inews.rctiplus.id/",
         "dsgtq5sngxkde.cloudfront.net/inews/",
+        "linier-inews.rctiplus.id/",
+        "poclive.rctiplus.id/",
     ],
     "cnn_indonesia": [
         "video.detik.com/livecnn/",
@@ -198,6 +199,18 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "indonesiana_tv": [
         "tvstreamcast.com/indonesiana.m3u8",
     ],
+    "bn_tv": [
+        "flv.intechmedia.net/live/ch112.m3u8",
+    ],
+    "jowo_tv": [
+        "dens.tv/h/h215/",
+    ],
+    "mic_tv": [
+        "mic.siar.us/mic/live/mic.m3u8",
+    ],
+    "the_indonesia_channel": [
+        "restreamer.indonusa.id:8443/",
+    ],
     "bein_sports_1": [
         "otte.cache.aiv-cdn.net/bom-nitro/",
     ],
@@ -224,7 +237,6 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "poclive.rctiplus.id/",
 )
 
-# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali filter skip_bad)
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
 BLOCKED_URL_PATTERNS = [
@@ -241,7 +253,6 @@ BLOCKED_URL_PATTERNS = [
     "down.mpd",
 ]
 
-# Pola URL tujuan redirect yang menandakan video placeholder/offline
 BLOCKED_REDIRECT_PATTERNS: tuple[str, ...] = (
     "vidkon.biz.id",
     "down.mpd",
@@ -258,7 +269,6 @@ FALSE_DRM_M3U8_DOMAINS: tuple[str, ...] = (
     "video.detik.com/",
 )
 
-# Prefix negara asing di Play.m3u8 (format: "Negara ▎Nama Channel") yang bukan TV nasional ID
 FOREIGN_COUNTRY_PREFIX_RE = re.compile(
     r"^(vietnam|india|malaysia|thailand|philippines|singapore|taiwan|china|"
     r"hong\s*kong|korea|south\s*korea|japan|usa|united\s*states|united\s*kingdom|"
@@ -320,6 +330,10 @@ TARGET_CHANNELS = [
     ("DAAI TV", "daai_tv", ["daai tv", "daai"]),
     ("NUSANTARA TV", "nusantara_tv", ["nusantara tv", "nusantaratv"]),
     ("INDONESIANA TV", "indonesiana_tv", ["indonesiana tv", "indonesiana"]),
+    ("BN TV", "bn_tv", ["bn tv", "bntv"]),
+    ("JOWO TV", "jowo_tv", ["jowo tv", "jowotv"]),
+    ("MIC TV", "mic_tv", ["mic tv", "music information channel"]),
+    ("THE INDONESIA CHANNEL", "the_indonesia_channel", ["the indonesia channel"]),
     ("BEIN SPORTS 1", "bein_sports_1", ["bein sports 1", "bein sport 1"]),
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
@@ -344,6 +358,10 @@ CUSTOM_MATCHED_LABELS = {
     "DAAI TV",
     "NUSANTARA TV",
     "INDONESIANA TV",
+    "BN TV",
+    "JOWO TV",
+    "MIC TV",
+    "THE INDONESIA CHANNEL",
     "BEIN SPORTS 1",
     "BEIN SPORTS 2",
     "BEIN SPORTS 3",
@@ -351,10 +369,7 @@ CUSTOM_MATCHED_LABELS = {
     "TYC SPORTS",
 }
 
-MANUAL_LOGO_OVERRIDES: dict[str, str] = {
-    # Isi URL logo berwarna/gelap jika logo bawaan terlihat putih di kartu putih
-    # "beritasatu": "https://commons.wikimedia.org/wiki/File:BeritaSatu_(Flat).svg",
-}
+MANUAL_LOGO_OVERRIDES: dict[str, str] = {}
 
 DEFAULT_UA = (
     "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 "
@@ -364,7 +379,7 @@ DEFAULT_UA = (
 CHECK_TIMEOUT = 6.0
 MAX_WORKERS = 10
 MAX_M3U8_BYTES = 16384
-MAX_MPD_BYTES = 327680  # 320 KB agar manifest besar (mis. beIN ~105 KB) terbaca utuh untuk cek default_KID
+MAX_MPD_BYTES = 327680
 
 
 def extract_attr(line: str, attr_name: str) -> str:
@@ -470,11 +485,10 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
     if "ugtv" in combined or "gunadarma" in combined:
         return None
 
-    # Abaikan channel berawalan negara asing
     if FOREIGN_COUNTRY_PREFIX_RE.match(raw_title.strip()):
         return None
 
-    # beIN Sports (EXTRA dicek duluan sebelum 1/2/3)
+    # beIN Sports
     if re.search(r"\bbein\s*sports?\s*e?xtra\b", t):
         return "BEIN SPORTS EXTRA"
     if not FOREIGN_BEIN_MARKERS_RE.search(t):
@@ -537,6 +551,14 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         return "NUSANTARA TV"
     if re.search(r"\bindonesiana(?:\s*tv)?\b", t):
         return "INDONESIANA TV"
+    if re.search(r"\b(bn\s*tv|bntv)\b", t):
+        return "BN TV"
+    if re.search(r"\b(jowo\s*tv|jowotv)\b", t):
+        return "JOWO TV"
+    if re.search(r"\b(mic\s*tv|music\s*information\s*channel)\b", t):
+        return "MIC TV"
+    if re.search(r"\bthe\s*indonesia\s*channel\b", t):
+        return "THE INDONESIA CHANNEL"
 
     for label, _, keywords in TARGET_CHANNELS:
         if label in CUSTOM_MATCHED_LABELS:
@@ -760,6 +782,14 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return "nusantara tv" in combined or "nusantaratv" in combined
     if slug == "indonesiana_tv":
         return "indonesiana" in combined
+    if slug == "bn_tv":
+        return bool(re.search(r"\b(bn\s*tv|bntv)\b", combined))
+    if slug == "jowo_tv":
+        return bool(re.search(r"\b(jowo\s*tv|jowotv)\b", combined))
+    if slug == "mic_tv":
+        return bool(re.search(r"\b(mic\s*tv|music\s*information\s*channel)\b", combined))
+    if slug == "the_indonesia_channel":
+        return bool(re.search(r"\bthe\s*indonesia\s*channel\b", combined))
     if slug == "bein_sports_extra":
         return bool(re.search(r"\bbein\s*sports?\s*e?xtra\b", combined))
     if slug in ("bein_sports_1", "bein_sports_2", "bein_sports_3"):
@@ -1018,7 +1048,6 @@ def check_urls_parallel(
 
 
 def _priority_rank(slug: str, url: str) -> int:
-    """Urutan 0, 1, 2... untuk server pilihan APK; 999 untuk server aktif tambahan lainnya."""
     patterns = PREFERRED_SERVER_PATTERNS.get(slug)
     if not patterns:
         return 999
@@ -1030,7 +1059,6 @@ def _priority_rank(slug: str, url: str) -> int:
 
 
 def _drm_rank(server: dict) -> int:
-    """0 = non-DRM, 1 = ClearKey (kid:key), 2 = Widevine / license URL."""
     if not server.get("drm"):
         return 0
     if _split_clearkey_pairs(server.get("license_key", "")):
@@ -1131,6 +1159,7 @@ def main():
 
             server_obj = {
                 "label": f"{item['source']} ({status})",
+                "source": item["source"],
                 "url": item["url"],
                 "referer": item["referer"],
                 "user_agent": item["user_agent"],
@@ -1148,14 +1177,16 @@ def main():
         servers_final = active_servers + forced_servers
         servers_final.sort(
             key=lambda s: (
-                _priority_rank(slug, s["url"]),
-                _drm_rank(s),
-                0 if s["http_status"] == 200 else 1,
+                0 if s["http_status"] == 200 else 1,           # 1. Wajib 200 OK paling atas
+                0 if s.get("source") == "nontontv" else 1,     # 2. nontontv sumber utama
+                _priority_rank(slug, s["url"]),                # 3. Pola prioritas URL
+                _drm_rank(s),                                  # 4. Non-DRM dulu baru DRM
             )
         )
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
+            srv.pop("source", None)
 
         api_logo = auto_logos.get(slug, "")
         override_logo = MANUAL_LOGO_OVERRIDES.get(slug, "").strip()
@@ -1164,7 +1195,7 @@ def main():
         ch_status = "active" if servers_final else "needs_check"
         skip_note = f" | skip_bad: {skipped_bad}" if skipped_bad else ""
         print(
-            f"- {label:<18} | {ch_status:<11} | "
+            f"- {label:<22} | {ch_status:<11} | "
             f"200: {len(active_servers)} | srv: {len(servers_final)} | "
             f"logo: {'ya' if final_logo else 'kosong'}{skip_note}"
         )
