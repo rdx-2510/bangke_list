@@ -27,21 +27,80 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     ),
 ]
 
-# Opsional: tambahkan URL stream cadangan per slug jika sumber publik sedang kosong/mati
+# URL stream cadangan terverifikasi per slug (aman tidak dobel berkat dedupe_key)
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
-    # Isi di sini jika sudah dapat link SPOTV yang terverifikasi hidup:
-    # "spotv": [
-    #     {
-    #         "label": "SPOTV Backup",
-    #         "source": "backup",
-    #         "url": "https://...",
-    #         "referer": "",
-    #         "origin": "",
-    #         "user_agent": "",
-    #         "drm": False,
-    #         "license_key": "",
-    #     },
-    # ],
+    "tvri_sports": [
+        {
+            "label": "TVRI Sport Backup",
+            "source": "backup",
+            "url": "https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "tyc_sports": [
+        {
+            "label": "TyC Sports Backup",
+            "source": "backup",
+            "url": "http://45.224.96.220:18000/play/a07y/index.m3u8",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "bein_sports_1": [
+        {
+            "label": "beIN Sports 1 Backup",
+            "source": "backup",
+            "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/ghwcl6hv68/out/v1/83536910d8034e9b9895a20fbe1c1687/cenc.mpd",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "drm": True,
+            "license_key": "335dad778109954503dcbb21dc92015f:24bfd75d436cbf73168a2a2dccd40281",
+        },
+    ],
+    "bein_sports_2": [
+        {
+            "label": "beIN Sports 2 Backup",
+            "source": "backup",
+            "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "drm": True,
+            "license_key": "0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8",
+        },
+    ],
+    "bein_sports_3": [
+        {
+            "label": "beIN Sports 3 Backup",
+            "source": "backup",
+            "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/q4u5nwaogz/out/v1/18de6d3e65934f3a8de4358e69eab86c/cenc.mpd",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "drm": True,
+            "license_key": "7995c724a13748ed970840a8ab5bb9b3:67bdaf1e2175b9ff682fcdf0e2354b1e",
+        },
+    ],
+    "bein_sports_extra": [
+        {
+            "label": "beIN Sports Xtra Backup",
+            "source": "backup",
+            "url": "https://amg01334-beinsportsllc-beinxtra-localnow-kcy6r.amagi.tv/playlist.m3u8",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
 }
 
 # Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
@@ -102,6 +161,9 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "cnbc_indonesia": [
         "video.detik.com/livecnbc/",
     ],
+    "tvri_sports": [
+        "ott-balancer.tvri.go.id/live/eds/SportHD/",
+    ],
     "tvri_nasional": [
         "dens.tv/h/h17/",
         "ott-balancer.tvri.go.id/",
@@ -148,8 +210,8 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "bein_sports_extra": [
         "amagi.tv/playlist.m3u8",
     ],
-    "spotv": [
-        "spotv",
+    "tyc_sports": [
+        "45.224.96.220:18000/play/a07y/",
     ],
 }
 
@@ -162,7 +224,7 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "poclive.rctiplus.id/",
 )
 
-# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali KID_MISMATCH / MPD_DRM_NO_KEY)
+# Slug yang kandidat link-nya tetap diikutkan meski check_url dari runner gagal (kecuali filter skip_bad)
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
 BLOCKED_URL_PATTERNS = [
@@ -175,7 +237,15 @@ BLOCKED_URL_PATTERNS = [
     "video_20260709",
     "/api/v1/live-schedule",
     "/api/v1/titles/",
+    "vidkon.biz.id",
+    "down.mpd",
 ]
+
+# Pola URL tujuan redirect yang menandakan video placeholder/offline
+BLOCKED_REDIRECT_PATTERNS: tuple[str, ...] = (
+    "vidkon.biz.id",
+    "down.mpd",
+)
 
 # Server lisensi DRM Widevine yang sudah terkonfirmasi mati (LIC:404) agar tidak mengotori MPD aktif
 BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
@@ -212,6 +282,9 @@ FOREIGN_BEIN_MARKERS_RE = re.compile(
 CLEARKEY_PAIR_RE = re.compile(r"^[0-9a-f]{32}:[0-9a-f]{32}$", re.IGNORECASE)
 MPD_DEFAULT_KID_RE = re.compile(
     r'(?:^|[\s:])default_KID\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE
+)
+MPD_STATIC_RE = re.compile(
+    r'<mpd\b[^>]*\btype\s*=\s*["\']static["\']', re.IGNORECASE | re.DOTALL
 )
 
 IPTV_ORG_CHANNELS_URL = "https://iptv-org.github.io/api/channels.json"
@@ -251,7 +324,7 @@ TARGET_CHANNELS = [
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
     ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
-    ("SPOTV", "spotv", ["spotv", "spo tv"]),
+    ("TYC SPORTS", "tyc_sports", ["tyc sports", "tyc sport"]),
 ]
 
 CUSTOM_MATCHED_LABELS = {
@@ -275,7 +348,7 @@ CUSTOM_MATCHED_LABELS = {
     "BEIN SPORTS 2",
     "BEIN SPORTS 3",
     "BEIN SPORTS EXTRA",
-    "SPOTV",
+    "TYC SPORTS",
 }
 
 MANUAL_LOGO_OVERRIDES: dict[str, str] = {
@@ -412,8 +485,8 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         if re.search(r"\bbein\s*sports?\s*3\b(?!\d)", t):
             return "BEIN SPORTS 3"
 
-    if re.search(r"\bspo[\s\-_]?tv\b", combined):
-        return "SPOTV"
+    if re.search(r"\btyc\s*sports?\b", t):
+        return "TYC SPORTS"
 
     india_news_markers = [
         "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
@@ -694,8 +767,8 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         if FOREIGN_BEIN_MARKERS_RE.search(combined):
             return False
         return bool(re.search(rf"\bbein\s*sports?\s*{num}\b(?!\d)", combined))
-    if slug == "spotv":
-        return bool(re.search(r"\bspo[\s\-_]?tv\b", combined))
+    if slug == "tyc_sports":
+        return bool(re.search(r"\btyc\s*sports?\b", combined))
 
     return any(kw in combined for kw in keywords)
 
@@ -846,6 +919,10 @@ def check_url(item: dict):
         ) as r:
             status = r.status_code
             ct = r.headers.get("Content-Type", "-")
+            final_url_low = (r.url or "").lower()
+            if any(bp in final_url_low for bp in BLOCKED_REDIRECT_PATTERNS):
+                return status, "REDIRECT_OFFLINE", False
+
             u_low = item["url"].lower()
             ct_low = ct.lower()
             is_mpd_hint = ".mpd" in u_low or "dash+xml" in ct_low
@@ -879,6 +956,8 @@ def check_url(item: dict):
             playable = is_likely_playable_response(item["url"], status, ct, sample)
 
             if playable and (is_mpd_hint or "<mpd" in sample.lower()):
+                if MPD_STATIC_RE.search(sample):
+                    return status, "MPD_STATIC", False
                 ck_pairs = _split_clearkey_pairs(item.get("license_key", ""))
                 if ck_pairs:
                     json_kids = {kid for kid, _ in ck_pairs}
@@ -1045,7 +1124,7 @@ def main():
             seen_entries.add(dedupe_key)
 
             status, ct, playable = url_check_map.get(_item_check_key(item), (0, "ERR", False))
-            if ct in ("KID_MISMATCH", "MPD_DRM_NO_KEY"):
+            if ct in ("KID_MISMATCH", "MPD_DRM_NO_KEY", "MPD_STATIC", "REDIRECT_OFFLINE"):
                 skipped_bad += 1
                 skip_logs.append(f"[{ct}] [{slug}] {item['source']} -> {item['url']}")
                 continue
@@ -1101,7 +1180,7 @@ def main():
         )
 
     if skip_logs:
-        print("\n=== Dilewati otomatis (KID_MISMATCH / MPD_DRM_NO_KEY) ===")
+        print("\n=== Dilewati otomatis (KID_MISMATCH / MPD_DRM_NO_KEY / MPD_STATIC / REDIRECT_OFFLINE) ===")
         for line in skip_logs:
             print(f"  [!] {line}")
 
