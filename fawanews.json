@@ -1,258 +1,120 @@
 {
     "name": "Sports Data",
-    "last_update_time": "05:01:03 PM 22-12-2026",
-    "total_matches": 11,
-    "live_match": 11,
+    "last_update_time": "06:01:03 PM 22-12-2026",
+    "total_matches": 5,
+    "live_match": 5,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Basaksehir vs Bursaspor",
-            "timestamp": 1797958859,
+            "event_name": "Sportng Braga vs Academico Viseu",
+            "timestamp": 1797962462,
             "eventInfo": {
-                "teamA": "Basaksehir",
-                "teamB": "Bursaspor",
+                "teamA": "Sportng Braga",
+                "teamB": "Academico Viseu",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "22/12/2026 05:00:59 PM"
+                "startTime": "22/12/2026 06:01:02 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/QYYYAAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Sportng%20Braga%20vs%20Academico%20Viseu.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "National Bank Egypt vs Al Qanah",
+            "timestamp": 1797962463,
+            "eventInfo": {
+                "teamA": "National Bank Egypt",
+                "teamB": "Al Qanah",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 06:01:03 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/QYYYAA.m3u8",
+                    "referer": "http://www.fawanews.sc/National%20Bank%20Egypt%20vs%20Al%20Qanah.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Ghazl El Mahallah vs Arab Contractors",
+            "timestamp": 1797962463,
+            "eventInfo": {
+                "teamA": "Ghazl El Mahallah",
+                "teamB": "Arab Contractors",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 06:01:03 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/QYYYA.m3u8",
+                    "referer": "http://www.fawanews.sc/Ghazl%20El%20Mahallah%20vs%20Arab%20Contractors.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "FC Porto B vs Sporting CP B",
+            "timestamp": 1797962463,
+            "eventInfo": {
+                "teamA": "FC Porto B",
+                "teamB": "Sporting CP B",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 06:01:03 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.50/hls/QYYY.m3u8",
+                    "referer": "http://www.fawanews.sc/FC%20Porto%20B%20vs%20Sporting%20CP%20B.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Fenerbahce vs 24 Erzincanspor",
+            "timestamp": 1797962463,
+            "eventInfo": {
+                "teamA": "Fenerbahce",
+                "teamB": "24 Erzincanspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 06:01:03 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/FTTTAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Basaksehir%20vs%20Bursaspor.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Jeddah vs Al Anwar",
-            "timestamp": 1797958859,
-            "eventInfo": {
-                "teamA": "Jeddah",
-                "teamB": "Al Anwar",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:00:59 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/CRRRAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Jeddah%20vs%20Al%20Anwar.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Adana vs Amedspor",
-            "timestamp": 1797958859,
-            "eventInfo": {
-                "teamA": "Adana",
-                "teamB": "Amedspor",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:00:59 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/CRRRAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Adana%20vs%20Amedspor.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Asyut Petroleum vs Enppi",
-            "timestamp": 1797958859,
-            "eventInfo": {
-                "teamA": "Asyut Petroleum",
-                "teamB": "Enppi",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:00:59 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/CRRRAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Asyut%20Petroleum%20vs%20Enppi.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Abu Qir Semad vs Wadi Degla",
-            "timestamp": 1797958860,
-            "eventInfo": {
-                "teamA": "Abu Qir Semad",
-                "teamB": "Wadi Degla",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:01:00 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/CRRRA.m3u8",
-                    "referer": "http://www.fawanews.sc/Abu%20Qir%20Semad%20vs%20Wadi%20Degla.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Sumqayit vs Kapaz",
-            "timestamp": 1797958860,
-            "eventInfo": {
-                "teamA": "Sumqayit",
-                "teamB": "Kapaz",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:01:00 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/CRRR.m3u8",
-                    "referer": "http://www.fawanews.sc/Sumqayit%20vs%20Kapaz.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Goa vs Mohun Bagan",
-            "timestamp": 1797958862,
-            "eventInfo": {
-                "teamA": "Goa",
-                "teamB": "Mohun Bagan",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:01:02 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/FTTTAAAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Goa%20vs%20Mohun%20Bagan.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Kasimpasa vs Malatya",
-            "timestamp": 1797958862,
-            "eventInfo": {
-                "teamA": "Kasimpasa",
-                "teamB": "Malatya",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:01:02 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/FTTTAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Kasimpasa%20vs%20Malatya.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Zulfi vs Al Okhdood",
-            "timestamp": 1797958862,
-            "eventInfo": {
-                "teamA": "Al Zulfi",
-                "teamB": "Al Okhdood",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:01:02 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/JEEEA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Zulfi%20vs%20Al%20Okhdood.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Raed vs Al Jandal",
-            "timestamp": 1797958863,
-            "eventInfo": {
-                "teamA": "Al Raed",
-                "teamB": "Al Jandal",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:01:03 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/JEEE.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Raed%20vs%20Al%20Jandal.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Bangkok Utd vs Chiangrai Utd",
-            "timestamp": 1797958863,
-            "eventInfo": {
-                "teamA": "Bangkok Utd",
-                "teamB": "Chiangrai Utd",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "22/12/2026 05:01:03 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/FTTTAAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Bangkok%20Utd%20vs%20Chiangrai%20Utd.html",
+                    "referer": "http://www.fawanews.sc/Fenerbahce%20vs%2024%20Erzincanspor.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
