@@ -239,6 +239,14 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
 
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
+# Channel yang posisi Server 2-nya dinaikkan ke Server 1 (Server 1 diturunkan ke Server 2)
+SWAP_FIRST_TWO_SLUGS: set[str] = {
+    "transtv",
+    "trans7",
+    "cnn_indonesia",
+    "cnbc_indonesia",
+}
+
 BLOCKED_URL_PATTERNS = [
     "renotv.my.id",
     "/db/block/",
@@ -1183,6 +1191,10 @@ def main():
                 _drm_rank(s),                                  # 4. Non-DRM dulu baru DRM
             )
         )
+
+        # Tukar Server 1 dan Server 2 khusus untuk TRANS TV, TRANS 7, CNN, dan CNBC
+        if slug in SWAP_FIRST_TWO_SLUGS and len(servers_final) >= 2:
+            servers_final[0], servers_final[1] = servers_final[1], servers_final[0]
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
