@@ -1,14 +1,152 @@
 {
     "name": "Sports Data",
-    "last_update_time": "06:01:03 PM 22-12-2026",
-    "total_matches": 5,
-    "live_match": 5,
+    "last_update_time": "07:01:04 PM 22-12-2026",
+    "total_matches": 12,
+    "live_match": 12,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Sporting Lisbon vs Estoril",
+            "timestamp": 1797966061,
+            "eventInfo": {
+                "teamA": "Sporting Lisbon",
+                "teamB": "Estoril",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 07:01:01 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/AJJJAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Sporting%20Lisbon%20vs%20Estoril.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Mansfield vs Leyton Orient",
+            "timestamp": 1797966062,
+            "eventInfo": {
+                "teamA": "Mansfield",
+                "teamB": "Leyton Orient",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 07:01:02 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/AJJJAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Mansfield%20vs%20Leyton%20Orient.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wycombe vs Arsenal U21",
+            "timestamp": 1797966062,
+            "eventInfo": {
+                "teamA": "Wycombe",
+                "teamB": "Arsenal U21",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 07:01:02 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/DUUUAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Wycombe%20vs%20Arsenal%20U21.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Notts County vs Blackpool",
+            "timestamp": 1797966062,
+            "eventInfo": {
+                "teamA": "Notts County",
+                "teamB": "Blackpool",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 07:01:02 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/DUUUAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Notts%20County%20vs%20Blackpool.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Luton vs Crystal Palace U21",
+            "timestamp": 1797966062,
+            "eventInfo": {
+                "teamA": "Luton",
+                "teamB": "Crystal Palace U21",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 07:01:02 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/DUUUA.m3u8",
+                    "referer": "http://www.fawanews.sc/Luton%20vs%20Crystal%20Palace%20U21.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Barnet vs Leicester City",
+            "timestamp": 1797966063,
+            "eventInfo": {
+                "teamA": "Barnet",
+                "teamB": "Leicester City",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 07:01:03 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/DUUU.m3u8",
+                    "referer": "http://www.fawanews.sc/Barnet%20vs%20Leicester%20City.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Sportng Braga vs Academico Viseu",
-            "timestamp": 1797962462,
+            "timestamp": 1797966063,
             "eventInfo": {
                 "teamA": "Sportng Braga",
                 "teamB": "Academico Viseu",
@@ -16,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "22/12/2026 06:01:02 PM"
+                "startTime": "22/12/2026 07:01:03 PM"
             },
             "streams": [
                 {
@@ -30,8 +168,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Sportng Braga vs Academico Viseu --- CH 2",
+            "timestamp": 1797966063,
+            "eventInfo": {
+                "teamA": "Sportng Braga",
+                "teamB": "Academico Viseu --- CH 2",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "22/12/2026 07:01:03 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "https://pullal-ibo.njyg56.com/live/sd-6MweLB36Xs9gB31DoC.m3u8?auth_key=1798310797-0-0-e06f83786a463881d8678f8fd440721c",
+                    "referer": "http://www.fawanews.sc/Sportng%20Braga%20vs%20Academico%20Viseu%20---%20CH%202.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "National Bank Egypt vs Al Qanah",
-            "timestamp": 1797962463,
+            "timestamp": 1797966063,
             "eventInfo": {
                 "teamA": "National Bank Egypt",
                 "teamB": "Al Qanah",
@@ -39,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "22/12/2026 06:01:03 PM"
+                "startTime": "22/12/2026 07:01:03 PM"
             },
             "streams": [
                 {
@@ -54,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Ghazl El Mahallah vs Arab Contractors",
-            "timestamp": 1797962463,
+            "timestamp": 1797966064,
             "eventInfo": {
                 "teamA": "Ghazl El Mahallah",
                 "teamB": "Arab Contractors",
@@ -62,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "22/12/2026 06:01:03 PM"
+                "startTime": "22/12/2026 07:01:04 PM"
             },
             "streams": [
                 {
@@ -77,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "FC Porto B vs Sporting CP B",
-            "timestamp": 1797962463,
+            "timestamp": 1797966064,
             "eventInfo": {
                 "teamA": "FC Porto B",
                 "teamB": "Sporting CP B",
@@ -85,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "22/12/2026 06:01:03 PM"
+                "startTime": "22/12/2026 07:01:04 PM"
             },
             "streams": [
                 {
@@ -100,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Fenerbahce vs 24 Erzincanspor",
-            "timestamp": 1797962463,
+            "timestamp": 1797966064,
             "eventInfo": {
                 "teamA": "Fenerbahce",
                 "teamB": "24 Erzincanspor",
@@ -108,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "22/12/2026 06:01:03 PM"
+                "startTime": "22/12/2026 07:01:04 PM"
             },
             "streams": [
                 {
