@@ -6,27 +6,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0b6d210096/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 2 · nontontv (200)",
-        "url": "http://31.43.191.125:8080/VIP01367171562661478/09f759a5fee4/34324",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 3 · nontontv (0)",
+        "label": "Server 1 · nontontv (0)",
         "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w26855752598_b744100_sleng.m3u8",
         "referer": "https://20.detik.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
@@ -36,34 +16,14 @@
         "content_type": "ERR"
       },
       {
-        "label": "Server 4 · itz_play (0)",
-        "url": "https://video.detik.com/transtv/smil:transtv.smil/playlist.m3u8",
-        "referer": "https://20.detik.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/7a69cfc9e135493f87ac4efd63000429/index.mpd",
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0b6d210096/manifest.mpd",
         "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/43/43.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+        "drm": true,
+        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
+        "http_status": 200,
+        "content_type": "application/octet-stream"
       }
     ]
   },
@@ -74,47 +34,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0db0bf0097/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 2 · nontontv (200)",
-        "url": "http://31.43.191.125:8080/VIP01367171562661478/09f759a5fee4/34325",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
-        "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/0fd7b7d368bc44bc9b4dece20acc3e33/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "MPD_DRM_NO_KEY"
-      },
-      {
-        "label": "Server 4 · nontontv (0)",
-        "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
-        "referer": "",
-        "user_agent": "VideoPlayer/4.3.0-WITH_ADS",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · itz_play (0)",
+        "label": "Server 1 · itz_play (0)",
         "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w26855752592_b744100_sleng.m3u8",
         "referer": "https://20.detik.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
@@ -124,50 +44,20 @@
         "content_type": "ERR"
       },
       {
-        "label": "Server 6 · itz_play (0)",
-        "url": "https://video.detik.com/trans7-sec/smil:trans7.smil/chunklist_w1554817351_b744100_sleng_tkd293emF0b2tlbnN0YXJ0dGltZT0wJndvd3phdG9rZW5l",
-        "referer": "https://20.detik.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "https://livestream.trans7.co.id/stream/live/ttv.m3u8",
-        "referer": "https://20.detik.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "https://video.detik.com/trans7-sec/smil:trans7.smil/playlist.m3u8?wowzatokenstarttime=0&wowzatokenendtime=1785078712197&wowzatokenhash=nXJ5eibAcoTVpsmm-NVtuoJYEfwA3UCoZZY-f26iNaU%3D",
-        "referer": "https://20.detik.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "https://video.detik.com/trans7/smil:trans7.smil/playlist.m3u8",
-        "referer": "https://20.detik.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/42/42.m3u8",
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0db0bf0097/manifest.mpd",
         "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+        "drm": true,
+        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
+        "http_status": 200,
+        "content_type": "application/octet-stream"
+      },
+      {
+        "label": "Server 3 · nontontv (0)",
+        "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
+        "referer": "",
+        "user_agent": "VideoPlayer/4.3.0-WITH_ADS",
         "drm": false,
         "license_key": "",
         "http_status": 0,
@@ -193,16 +83,6 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=drm",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/108/2c9f9082998232e0019b35e58e2f5b62/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -210,36 +90,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 4 · nontontv (403)",
-        "url": "https://dsgtq5sngxkde.cloudfront.net/tvone/index.m3u8",
-        "referer": "https://www.visionplus.id/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/f3df48faafaf4198a65b9763140fce30.indec.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/tvone/tvone-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -261,16 +111,6 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
         "url": "http://013tv.com:8080/F33848/cbd9779b/165072",
         "referer": "",
         "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
@@ -278,66 +118,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/108/2c9f9082998232e0019b35e7220c5b63/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "6ffb9c53af284fd590217ede1eba765e:4abf1fd26e8c45a5b6bae60cf6ffc2b9",
-        "http_status": 200,
-        "content_type": "KID_MISMATCH"
-      },
-      {
-        "label": "Server 5 · nontontv (403)",
-        "url": "https://dsgtq5sngxkde.cloudfront.net/antv/index.m3u8",
-        "referer": "https://www.visionplus.id/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (403)",
-        "url": "https://d84q7nw4qf3j3.cloudfront.net/out/v1/0a6c6b1534444ab4bd903af8761e6747/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 7 · itz_play (403)",
-        "url": "http://opplextv.cyou:8080/Ahsaan003/shahfaisa/350892",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/45/45.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (401)",
-        "url": "http://iptv.kilas7.com/live/kaukia/asdfrewq/7.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": true,
-        "license_key": "https://streamo.web.id/api/1/post/license/iptvsys/1",
-        "http_status": 401,
-        "content_type": "text/html; charset=UTF-8"
       }
     ]
   },
@@ -348,18 +128,8 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
-        "referer": "https://www.vidio.com/",
-        "user_agent": "VidioPlayer/6.31.6",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 2 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
+        "label": "Server 1 · nontontv (200)",
+        "url": "http://013tv.com:8080/F24657/f44540b5/162141",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
@@ -368,74 +138,24 @@
         "content_type": "video/mp2t"
       },
       {
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
         "label": "Server 3 · itz_play (200)",
-        "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/9e9aba7068ca4c7f8a73381bef5f8742/index.mpd",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "license_key": "",
         "http_status": 200,
-        "content_type": "MPD_DRM_NO_KEY"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/5/4028c6856c3db2cc016cd6e647532391/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 5 · nontontv (403)",
-        "url": "https://astatv.karaa.web.id/api/s/871.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "http://202.169.224.202:8800/udp/239.9.1.29:1234",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "http://202.150.172.59/SCTV/tracks-v1a1/mono.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "https://bigdickgital.semar26.xyz/fetch?id=sdigital.m3u8&auth=sdgtlsemar25",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/55/55.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
+        "content_type": "video/mp2t"
       }
     ]
   },
@@ -464,106 +184,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
-        "url": "http://tvratu.my.id/nissa/index.mpd?id=665&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://ratuvidio.adptv.workers.dev/index.mpd?id=665&type=drm",
-        "http_status": 200,
-        "content_type": "MPD_STATIC"
-      },
-      {
-        "label": "Server 4 · nontontv (403)",
-        "url": "https://rctiplus.dopaminetv.my.id/rctiplus/rcti/redirect.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (403)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=mnctv",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 7 · itz_play (403)",
-        "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/997ce8767b604fae9fce05379b3b8b3a/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/rcti/rcti-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "http://202.150.172.59/RCTIHD/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · itz_play (403)",
-        "url": "http://opplextv.cyou:8080/Ahsaan003/shahfaisal/350996",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 11 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/51/51.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 12 · itz_play (0)",
-        "url": "http://202.150.172.59/GTVHD/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -592,86 +212,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
-        "url": "http://tvratu.my.id/nissa/index.mpd?id=870&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://ratuvidio.adptv.workers.dev/index.mpd?id=870&type=drm",
-        "http_status": 200,
-        "content_type": "MPD_STATIC"
-      },
-      {
-        "label": "Server 4 · nontontv (403)",
-        "url": "https://rctiplus.dopaminetv.my.id/rctiplus/mnctv/redirect.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/d6b026ad50f14b7f9af5ddd5450007d4/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/mnctv/mnctv-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "http://202.150.172.59/MNCTV/tracks-v1a1/mono.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (403)",
-        "url": "http://opplextv.cyou:8080/Ahsaan003/shahfaisal/350996",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/54/54.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · itz_play (0)",
-        "url": "https://tv.ngebutz.my.id/live/2359819BA55280038B6D0B1419EAFD37/7.ts",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -693,16 +233,6 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/b8b9b1d5f80f45649b4a3619291551ab/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "MPD_DRM_NO_KEY"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c6856c3db2cc016cd6e8eda22394/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -710,66 +240,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 4 · nontontv (403)",
-        "url": "https://rctiplus.dopaminetv.my.id/rctiplus/gtv/redirect.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=gtv",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/globaltv/globaltv-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "http://202.150.172.59/GTVHD/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (403)",
-        "url": "http://opplextv.cyou:8080/Ahsaan003/shahfaisal/350973",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/57/57.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -798,66 +268,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 3 · itz_play (0)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv/chunklist_w1188349826_b384000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · itz_play (0)",
-        "url": "https://live.cnnindonesia.com/cnnindonesia/smil:transtv/chunklist_w26855752598_b744100_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · itz_play (0)",
-        "url": "http://202.150.172.59/CNN_Indonesia/tracks-v1a1/mono.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv.smil/playlist.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "http://202.169.224.202:8800/udp/239.4.1.3:1234",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "https://live.cnnindonesia.com/livecnn/smil:cnntv.smil/master.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -886,36 +296,6 @@
         "license_key": "https://cubmu.mediaflow.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 3 · itz_play (0)",
-        "url": "https://live.cnnindonesia.com/cnbcindonesia/smil:transtv/chunklist_w26855752598_b744100_sleng.m3u8",
-        "referer": "https://www.cnbcindonesia.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · itz_play (0)",
-        "url": "https://live.cnbcindonesia.com/livecnbc/smil:cnbctv.smil/chunklist_w220127915_b384000_sleng.m3u8",
-        "referer": "https://www.cnbcindonesia.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · itz_play (0)",
-        "url": "https://live.cnbcindonesia.com/livecnbc/smil:cnbctv.smil/playlist.m3u8",
-        "referer": "https://www.cnbcindonesia.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -934,26 +314,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · itz_play (0)",
-        "url": "http://202.150.172.59/TVRISport/index.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 3 · itz_play (0)",
-        "url": "http://103.170.100.42:6799/stream/channelid/1362840449?profile=pass",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -992,86 +352,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
-        "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 5 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/2/4028c68570f25e2e01716841059b3e25/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 6 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=6441&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=6441&type=drm",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/TVRI/TVRI-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "http://202.150.172.59/TVRI/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/63/63.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · itz_play (0)",
-        "url": "http://103.170.100.42:6799/stream/channelid/21976998?profile=pass",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 11 · itz_play (403)",
-        "url": "https://d84q7nw4qf3j3.cloudfront.net/out/v1/85f6d3da0e064dbe99e7bf1e18bc47c4/index.mpd",
-        "referer": "https://www.visionplus.id/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://dusk.biz.id/rpl/drm.php?id=16",
-        "http_status": 403,
-        "content_type": "text/html"
       }
     ]
   },
@@ -1090,16 +370,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/tvriworld/tvriworld-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1120,14 +390,14 @@
         "content_type": "video/mp2t"
       },
       {
-        "label": "Server 2 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
-        "referer": "https://www.vidio.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "label": "Server 2 · nontontv (200)",
+        "url": "http://31.43.191.125:8080/VIP01367171562661478/09f759a5fee4/34327",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "license_key": "",
         "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
+        "content_type": "video/mp2t"
       },
       {
         "label": "Server 3 · itz_play (200)",
@@ -1138,116 +408,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e773b02392/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 5 · itz_play (0)",
-        "url": "http://202.169.224.202:8800/udp/239.9.1.25:1234",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 6 · itz_play (403)",
-        "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/e930be336fed49e6b26a7554e113f7a4/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/indosiar/indosiar-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "http://202.150.172.59/Indosiar/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "https://bigdickgital.semar26.xyz/fetch?id=idigital.m3u8&auth=idgtlsemar25",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · itz_play (0)",
-        "url": "http://202.150.172.59/indosiar/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 11 · itz_play (0)",
-        "url": "https://bigdickgital.semar26.xyz/fetch?id=sdigital.m3u8&auth=sdgtlsemar25",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 12 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/56/56.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 13 · itz_play (0)",
-        "url": "https://tv.ngebutz.my.id:443/play/55c8cVrvhcFPEgTjgh2C8-1Z2Rp7JvQhncgXXsV4UVM/ts",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 14 · itz_play (0)",
-        "url": "https://s.id/Shareext_liga1_m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1286,36 +446,6 @@
         "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=874&type=drm",
         "http_status": 200,
         "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 4 · nontontv (403)",
-        "url": "https://dsgtq5sngxkde.cloudfront.net/kompas/index.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/dafcaf8b26064ae7b27702088240b535/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/KOMPAS_TV/KOMPAS_TV-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1336,17 +466,7 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · nontontv (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=206&type=dash",
-        "referer": "http://www.vidio.com/",
-        "user_agent": "VidioPlayer/6.31.6",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "MPD_STATIC"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
+        "label": "Server 2 · itz_play (200)",
         "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/02.m3u8",
         "referer": "",
         "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
@@ -1356,17 +476,7 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 4 · itz_play (200)",
-        "url": "http://tvratu.my.id/nissa/index.mpd?id=206&type=dash",
-        "referer": "http://www.vidio.com/",
-        "user_agent": "VidioPlayer/6.31.6",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "MPD_STATIC"
-      },
-      {
-        "label": "Server 5 · itz_play (200)",
+        "label": "Server 3 · itz_play (200)",
         "url": "http://013tv.com:8080/F33848/cbd9779b/298550",
         "referer": "",
         "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
@@ -1374,76 +484,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 6 · itz_play (403)",
-        "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/2f1c4190dcf045c9aafc447d54ef7c91/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "http://202.150.161.212:5000/live/channel39/playlist.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "https://bigdickgital.semar26.xyz/fetch?id=mlg.m3u8&auth=mlgsemar25",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (0)",
-        "url": "http://202.150.172.59/moji/tracks-v1a1/mono.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 10 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/50/50.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 11 · itz_play (403)",
-        "url": "http://opplextv.cyou:8080/nasir6160/nasir/350997",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 12 · itz_play (0)",
-        "url": "https://tv.ngebutz.my.id:443/play/55c8cVrvhcFPEgTjgh2C85t_z0_MBwZtd69IGhbSfdg/ts",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1472,96 +512,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 3 · nontontv (403)",
-        "url": "https://dsgtq5sngxkde.cloudfront.net/inews/index.m3u8",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 4 · itz_play (403)",
-        "url": "https://r-plus.sedotcw3.workers.dev/index.m3u8?id=inews",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "android-R+",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://d84q7nw4qf3j3.cloudfront.net/out/v1/34d8dd29eb1d4eba931c7c5ab5f4be09/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 6 · itz_play (403)",
-        "url": "https://d84q7nw4qf3j3.cloudfront.net/out/v1/cd26ccf057804cd78c89474a9302031c/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/inews/inews-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 8 · itz_play (0)",
-        "url": "http://202.150.172.59/iNews/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 9 · itz_play (403)",
-        "url": "http://opplextv.cyou:8080/Ahsaan003/shahfaisal/351023",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 10 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/52/52.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 11 · itz_play (0)",
-        "url": "https://ratuvidio.nissa/index.mpd?id=5409&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://ratuvidio.adptv.workers.dev/index.mpd?id=5409&type=drm",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1600,36 +550,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=1561&type=dash",
-        "referer": "https://www.vidio.com/",
-        "user_agent": "VidioPlayer/6.31.6",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "MPD_STATIC"
-      },
-      {
-        "label": "Server 5 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/5/4028c68572841ba301729ce4a1343c17/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 6 · itz_play (403)",
-        "url": "https://d84q7nw4qf3j3.cloudfront.net/out/v1/b0eebcecfb12424cb5f3c3cdb239f3c1/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
       }
     ]
   },
@@ -1648,66 +568,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · itz_play (200)",
-        "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/3aefa03d32954b678e5faab6daa04b58/index.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "MPD_DRM_NO_KEY"
-      },
-      {
-        "label": "Server 3 · nontontv (0)",
-        "url": "http://103.165.207.108:8000/play/a003/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 4 · itz_play (0)",
-        "url": "https://op-group1-swiftservehd-1.dens.tv/h/h223/02.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 5 · itz_play (403)",
-        "url": "https://con.md.now/media/api/v1/live-streaming/md-tv?is_secure=true",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "application/json; charset=utf-8"
-      },
-      {
-        "label": "Server 6 · itz_play (0)",
-        "url": "http://157.15.187.3:25092/hls/44/44.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
-      },
-      {
-        "label": "Server 7 · itz_play (0)",
-        "url": "http://202.150.161.212:5000/live/channel31/playlist.m3u8",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1784,26 +644,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=777&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=777&type=drm",
-        "http_status": 200,
-        "content_type": "text/html; charset=UTF-8"
-      },
-      {
-        "label": "Server 5 · nontontv (0)",
-        "url": "https://edge.medcom.id/live-edge/smil:metro.smil/chunklist_w25391797_b1492000_sleng.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1842,16 +682,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "label": "Server 4 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/2/4028c6859645ee4801965cd06bed442f/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
       }
     ]
   },
@@ -1869,17 +699,7 @@
         "drm": false,
         "license_key": "",
         "http_status": 200,
-        "content_type": "application/vnd.apple.mpegURL; charset=utf-8"
-      },
-      {
-        "label": "Server 2 · nontontv (403)",
-        "url": "https://atemecdnbalancer-voe.sysln.id/live/eds/DAAITV/mediampd/DAAITV.mpd",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": true,
-        "license_key": "dfd7c4f6420843ab9ffb1b8fdda1073a:d99603a39c300373a2edaf4f048276be",
-        "http_status": 403,
-        "content_type": "text/html; charset=utf-8"
+        "content_type": "application/x-mpegurl"
       }
     ]
   },
@@ -1898,16 +718,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 2 · itz_play (0)",
-        "url": "https://cdnbal1.indihometv.com/atm/DASH/nusantaratv/nusantaratv-avc1_2500000=7-3277707030000000.mpd",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
@@ -1936,14 +746,14 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · nontontv (0)",
-        "url": "http://202.169.224.202:8800/udp/239.1.3.2:1234",
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://flv.intechmedia.net/live/ch112.m3u8",
         "referer": "",
-        "user_agent": "NSPlayer/12.00.9651.000",
+        "user_agent": "YouTV/1.5.6-prod.release (Linux;Android 7.1.1) ExoPlayerLib/2.12.3",
         "drm": false,
         "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -2034,16 +844,6 @@
         "license_key": "0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8",
         "http_status": 200,
         "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 2 · nontontv (0)",
-        "url": "http://103.165.207.108:8000/play/a012/index.m3u8",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 0,
-        "content_type": "ERR"
       }
     ]
   },
