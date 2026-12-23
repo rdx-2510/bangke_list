@@ -7,6 +7,9 @@ import requests
 
 SOURCES: list[tuple[str, str]] = []
 
+# Batas maksimal server per channel di tv_nasional.json agar tidak nyampah
+MAX_SERVERS_PER_CHANNEL = 3
+
 # URL raw playlist .m3u tambahan (nontontv di urutan pertama sebagai sumber utama)
 EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
@@ -246,10 +249,10 @@ FORCE_INCLUDE_SLUGS: set[str] = set()
 
 # Memindahkan server urutan ke-N (1-based) menjadi Server 1
 PROMOTE_SERVER_TO_FIRST: dict[str, int] = {
-    "transtv": 2,        # Server 2 yang hidup -> Server 1
-    "trans7": 3,         # Server 3 -> Server 1 (sudah oke)
-    "cnn_indonesia": 2,  # tetap seperti sebelumnya (Server 2 -> Server 1)
-    "cnbc_indonesia": 2, # tetap seperti sebelumnya (Server 2 -> Server 1)
+    "transtv": 2,
+    "trans7": 3,
+    "cnn_indonesia": 2,
+    "cnbc_indonesia": 2,
 }
 
 BLOCKED_URL_PATTERNS = [
@@ -264,6 +267,10 @@ BLOCKED_URL_PATTERNS = [
     "/api/v1/titles/",
     "vidkon.biz.id",
     "down.mpd",
+    # Domain langganan HTTP_404 dari log GitHub Actions
+    "ogietv.biz.id",
+    "hometv.biz.id",
+    "beetv.my.id",
 ]
 
 BLOCKED_REDIRECT_PATTERNS: tuple[str, ...] = (
@@ -895,9 +902,6 @@ def fetch_iptv_org_logos() -> dict:
 
 
 def is_likely_playable_response(url: str, status: int, content_type: str, sample_text: str) -> bool:
-    # Hanya anggap mati permanen bila status 404/410; selain itu (mis. 403/405/429) masih berpotensi jalan di IP lokal
-    if status in (404, 410):
-        return False
     if status != 200:
         return False
 
@@ -918,10 +922,11 @@ def is_likely_playable_response(url: str, status: int, content_type: str, sample
     if is_playlist:
         return (
             "#extm3u" in txt
-            or "#ext-x-stream-inf" in txt
-            or "#ext-x-targetduration" in txt
-            or "#EXTINF" in sample_text
-            or "http" in txt
+            and (
+                "#ext-x-stream-inf" in txt
+                or "#ext-x-targetduration" in txt
+                or "#EXTINF" in sample_text
+            )
         )
 
     valid_stream_ct = (
@@ -970,7 +975,6 @@ def check_url(item: dict):
             if any(bp in final_url_low for bp in BLOCKED_REDIRECT_PATTERNS):
                 return status, "REDIRECT_OFFLINE", False
 
-            # Status mati permanen
             if status in (404, 410):
                 return status, f"HTTP_{status}", False
 
@@ -1173,8 +1177,8 @@ def main():
             seen_entries.add(dedupe_key)
 
             status, ct, playable = url_check_map.get(_item_check_key(item), (0, "ERR", False))
-            # Hanya buang jika benar-benar mati permanen (REDIRECT_OFFLINE / HTTP_404 / HTTP_410)
-            if ct in ("REDIRECT_OFFLINE", "HTTP_404", "HTTP_410"):
+            # Buang otomatis semua link mati permanen maupun manifest/DRM rusak
+            if ct in ("REDIRECT_OFFLINE", "HTTP_404", "HTTP_410", "MPD_STATIC", "KID_MISMATCH", "MPD_DRM_NO_KEY"):
                 skipped_bad += 1
                 skip_logs.append(f"[{ct}] [{slug}] {item['source']} -> {item['url']}")
                 continue
@@ -1191,22 +1195,17 @@ def main():
                 "content_type": ct,
             }
 
-            is_drm_or_mpd = bool(
-                item.get("has_drm")
-                or (item.get("license_key") or "").strip()
-                or ".mpd" in item["url"].lower()
-            )
-
             if playable:
                 active_servers.append(server_obj)
             elif (
                 slug in FORCE_INCLUDE_SLUGS
+                or item.get("source") == "backup"
                 or _is_geo_blocked_allowed(item["url"])
-                or is_drm_or_mpd
-                or status in (403, 405, 429, 0)
             ):
-                # Tetap simpan sebagai cadangan bila gagal karena geo-block/DRM/timeout runner GitHub Actions
+                # Hanya izinkan cadangan yang memang geo-block/backup terverifikasi
                 forced_servers.append(server_obj)
+            else:
+                skipped_bad += 1
 
         servers_final = active_servers + forced_servers
         servers_final.sort(
@@ -1223,6 +1222,9 @@ def main():
         if target_pos and len(servers_final) >= target_pos:
             promoted = servers_final.pop(target_pos - 1)
             servers_final.insert(0, promoted)
+
+        # Pangkas supaya maksimal 3 server terbaik saja per channel
+        servers_final = servers_final[:MAX_SERVERS_PER_CHANNEL]
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
@@ -1251,7 +1253,7 @@ def main():
         )
 
     if skip_logs:
-        print("\n=== Dilewati otomatis (REDIRECT_OFFLINE / HTTP_404 / HTTP_410) ===")
+        print("\n=== Dilewati otomatis (REDIRECT_OFFLINE / HTTP_404 / HTTP_410 / MPD rusak) ===")
         for line in skip_logs:
             print(f"  [!] {line}")
 
