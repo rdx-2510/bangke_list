@@ -117,6 +117,8 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "dsgtq5sngxkde.cloudfront.net/tvone/",
     ],
     "antv": [
+        "dens.tv/",
+        "astatv.karaa.web.id/",
         "dsgtq5sngxkde.cloudfront.net/antv/",
         "nextgenz.my.id/event/pidio/play.mpd?id=782",
     ],
@@ -239,12 +241,14 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
 
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
-# Channel yang posisi Server 2-nya dinaikkan ke Server 1 (Server 1 diturunkan ke Server 2)
-SWAP_FIRST_TWO_SLUGS: set[str] = {
-    "transtv",
-    "trans7",
-    "cnn_indonesia",
-    "cnbc_indonesia",
+# Memindahkan server urutan ke-N (1-based) menjadi Server 1
+PROMOTE_SERVER_TO_FIRST: dict[str, int] = {
+    "transtv": 3,        # Server 3 -> Server 1
+    "trans7": 3,         # Server 3 -> Server 1
+    "sctv": 2,           # Server 2 -> Server 1
+    "indosiar": 3,       # Server 3 -> Server 1
+    "cnn_indonesia": 2,  # tetap seperti sebelumnya (Server 2 -> Server 1)
+    "cnbc_indonesia": 2, # tetap seperti sebelumnya (Server 2 -> Server 1)
 }
 
 BLOCKED_URL_PATTERNS = [
@@ -1192,9 +1196,11 @@ def main():
             )
         )
 
-        # Tukar Server 1 dan Server 2 khusus untuk TRANS TV, TRANS 7, CNN, dan CNBC
-        if slug in SWAP_FIRST_TWO_SLUGS and len(servers_final) >= 2:
-            servers_final[0], servers_final[1] = servers_final[1], servers_final[0]
+        # Pindahkan posisi server tertentu ke urutan pertama (Server 1)
+        target_pos = PROMOTE_SERVER_TO_FIRST.get(slug)
+        if target_pos and len(servers_final) >= target_pos:
+            promoted = servers_final.pop(target_pos - 1)
+            servers_final.insert(0, promoted)
 
         for idx, srv in enumerate(servers_final, start=1):
             srv["label"] = f"Server {idx} · {srv['label']}"
