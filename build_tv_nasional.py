@@ -237,6 +237,9 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
     "video.detik.com/livecnn/",
     "video.detik.com/livecnbc/",
     "poclive.rctiplus.id/",
+    "nextgenz.my.id/",
+    "astatv.karaa.web.id/",
+    "tvratu.my.id/",
 )
 
 FORCE_INCLUDE_SLUGS: set[str] = set()
@@ -892,8 +895,12 @@ def fetch_iptv_org_logos() -> dict:
 
 
 def is_likely_playable_response(url: str, status: int, content_type: str, sample_text: str) -> bool:
+    # Hanya anggap mati permanen bila status 404/410; selain itu (mis. 403/405/429) masih berpotensi jalan di IP lokal
+    if status in (404, 410):
+        return False
     if status != 200:
         return False
+
     ct = (content_type or "").lower()
     u = (url or "").lower()
     txt = (sample_text or "").lstrip().lower()
@@ -962,6 +969,10 @@ def check_url(item: dict):
             final_url_low = (r.url or "").lower()
             if any(bp in final_url_low for bp in BLOCKED_REDIRECT_PATTERNS):
                 return status, "REDIRECT_OFFLINE", False
+
+            # Status mati permanen
+            if status in (404, 410):
+                return status, f"HTTP_{status}", False
 
             u_low = item["url"].lower()
             ct_low = ct.lower()
@@ -1162,7 +1173,8 @@ def main():
             seen_entries.add(dedupe_key)
 
             status, ct, playable = url_check_map.get(_item_check_key(item), (0, "ERR", False))
-            if ct in ("KID_MISMATCH", "MPD_DRM_NO_KEY", "MPD_STATIC", "REDIRECT_OFFLINE"):
+            # Hanya buang jika benar-benar mati permanen (REDIRECT_OFFLINE / HTTP_404 / HTTP_410)
+            if ct in ("REDIRECT_OFFLINE", "HTTP_404", "HTTP_410"):
                 skipped_bad += 1
                 skip_logs.append(f"[{ct}] [{slug}] {item['source']} -> {item['url']}")
                 continue
@@ -1179,9 +1191,21 @@ def main():
                 "content_type": ct,
             }
 
+            is_drm_or_mpd = bool(
+                item.get("has_drm")
+                or (item.get("license_key") or "").strip()
+                or ".mpd" in item["url"].lower()
+            )
+
             if playable:
                 active_servers.append(server_obj)
-            elif slug in FORCE_INCLUDE_SLUGS or _is_geo_blocked_allowed(item["url"]):
+            elif (
+                slug in FORCE_INCLUDE_SLUGS
+                or _is_geo_blocked_allowed(item["url"])
+                or is_drm_or_mpd
+                or status in (403, 405, 429, 0)
+            ):
+                # Tetap simpan sebagai cadangan bila gagal karena geo-block/DRM/timeout runner GitHub Actions
                 forced_servers.append(server_obj)
 
         servers_final = active_servers + forced_servers
@@ -1227,7 +1251,7 @@ def main():
         )
 
     if skip_logs:
-        print("\n=== Dilewati otomatis (KID_MISMATCH / MPD_DRM_NO_KEY / MPD_STATIC / REDIRECT_OFFLINE) ===")
+        print("\n=== Dilewati otomatis (REDIRECT_OFFLINE / HTTP_404 / HTTP_410) ===")
         for line in skip_logs:
             print(f"  [!] {line}")
 
