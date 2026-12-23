@@ -77,7 +77,7 @@ MAX_EMPTY_PAGES_STOP = 3
 # Circuit breaker Voe saat kena blokir 403 DDoS-Guard di runner GitHub Actions
 VOE_403_BREAKER_THRESHOLD = 5
 VOE_MIN_HTML_BYTES = 5000
-LULUVENIDO_MIN_HTML_BYTES = 20000
+LULUVIDO_MIN_HTML_BYTES = 20000
 
 # Ubah ke True kalau hanya mau menyisakan server StreamAsia saja
 ONLY_STREAMASIA = False
@@ -384,6 +384,12 @@ def _normalize_player_url(raw_url: str) -> str:
     return clean
 
 
+def _default_referer_for_player(rank: int, url: str = "") -> str:
+    if rank == 2 or "voe.sx" in url.lower() or "allisonargueworker.com" in url.lower():
+        return "https://voe.sx/"
+    return SITE_HOME
+
+
 def _get_player_meta(url: str, name_hint: str = "") -> tuple[int, str] | None:
     clean = _normalize_player_url(url)
     if not clean.startswith("http") or _is_ad_url(clean):
@@ -429,11 +435,14 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
         if not u or u in seen_urls:
             continue
         raw_name = str(s.get("name") or "").strip()
+        raw_ref = str(s.get("referer") or "").strip()
         meta = _get_player_meta(u, raw_name)
         if meta is None:
             if KEEP_LEGACY_PUSATFILM and ("streamta.pe" in u.lower() or "streamtape" in u.lower()):
                 seen_urls.add(u)
-                filtered.append((20, {"name": raw_name or "Streamtape", "url": u}))
+                filtered.append(
+                    (20, {"name": raw_name or "Streamtape", "url": u, "referer": raw_ref or SITE_HOME})
+                )
             continue
         rank, default_label = meta
         seen_urls.add(u)
@@ -447,7 +456,8 @@ def _sort_servers_by_priority(servers: list[dict]) -> list[dict]:
             name = "LuluVideo"
         else:
             name = raw_name or default_label
-        filtered.append((rank, {"name": name, "url": u}))
+        referer = raw_ref if raw_ref.startswith("http") else _default_referer_for_player(rank, u)
+        filtered.append((rank, {"name": name, "url": u, "referer": referer}))
 
     filtered.sort(key=lambda pair: pair[0])
     return [pair[1] for pair in filtered]
@@ -539,7 +549,7 @@ def _check_luluvido_alive(url: str) -> bool | None:
             _log_err(f"lulu_http_{status}", url)
             return None
         low = (txt or "").lower()
-        if len(txt or "") < LULUVENIDO_MIN_HTML_BYTES:
+        if len(txt or "") < LULUVIDO_MIN_HTML_BYTES:
             return False
         if any(
             k in low
@@ -1204,7 +1214,13 @@ def _extract_servers_klikxxi(
                         continue
                     found_ranks.add(rank)
                     seen_urls.add(final_url)
-                    servers.append({"name": label, "url": final_url})
+                    servers.append(
+                        {
+                            "name": label,
+                            "url": final_url,
+                            "referer": _default_referer_for_player(rank, final_url),
+                        }
+                    )
                     if trace is not None:
                         trace.append(f"{tab}:{label}(OK)")
             elif res.status_code != 200:
