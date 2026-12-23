@@ -243,10 +243,8 @@ FORCE_INCLUDE_SLUGS: set[str] = set()
 
 # Memindahkan server urutan ke-N (1-based) menjadi Server 1
 PROMOTE_SERVER_TO_FIRST: dict[str, int] = {
-    "transtv": 3,        # Server 3 -> Server 1
-    "trans7": 3,         # Server 3 -> Server 1
-    "sctv": 2,           # Server 2 -> Server 1
-    "indosiar": 3,       # Server 3 -> Server 1
+    "transtv": 2,        # Server 2 yang hidup -> Server 1
+    "trans7": 3,         # Server 3 -> Server 1 (sudah oke)
     "cnn_indonesia": 2,  # tetap seperti sebelumnya (Server 2 -> Server 1)
     "cnbc_indonesia": 2, # tetap seperti sebelumnya (Server 2 -> Server 1)
 }
