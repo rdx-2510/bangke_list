@@ -121,16 +121,6 @@
     "servers": [
       {
         "label": "Server 1 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
-        "http_status": 200,
-        "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 2 · itz_play (200)",
         "url": "http://013tv.com:8080/F33848/cbd9779b/165072",
         "referer": "",
         "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
@@ -421,13 +411,13 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e773b02392/manifest.mpd",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162138",
         "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
+        "drm": false,
+        "license_key": "",
         "http_status": 200,
-        "content_type": "application/octet-stream"
+        "content_type": "video/mp2t"
       }
     ]
   },
@@ -763,19 +753,8 @@
     "id": "bn_tv",
     "name": "BN TV",
     "logo": "https://static.wikia.nocookie.net/logopedia/images/a/af/BNTV.png",
-    "status": "active",
-    "servers": [
-      {
-        "label": "Server 1 · nontontv (200)",
-        "url": "https://flv.intechmedia.net/live/ch112.m3u8",
-        "referer": "",
-        "user_agent": "YouTV/1.5.6-prod.release (Linux;Android 7.1.1) ExoPlayerLib/2.12.3",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/vnd.apple.mpegurl"
-      }
-    ]
+    "status": "needs_check",
+    "servers": []
   },
   {
     "id": "jowo_tv",
