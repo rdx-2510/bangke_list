@@ -1,28 +1,28 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:00:59 AM 24-12-2026",
-    "total_matches": 2,
-    "live_match": 2,
+    "last_update_time": "11:01:14 AM 24-12-2026",
+    "total_matches": 8,
+    "live_match": 8,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Gaziantep vs Balikesirspor",
-            "timestamp": 1798106459,
+            "event_name": "Petrojet vs Modern Sport",
+            "timestamp": 1798110071,
             "eventInfo": {
-                "teamA": "Gaziantep",
-                "teamB": "Balikesirspor",
+                "teamA": "Petrojet",
+                "teamB": "Modern Sport",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "24/12/2026 10:00:59 AM"
+                "startTime": "24/12/2026 11:01:11 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/JRRRAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Gaziantep%20vs%20Balikesirspor.html",
+                    "stream_url": "http://193.47.62.41/hls/YYYYAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Petrojet%20vs%20Modern%20Sport.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
@@ -30,22 +30,160 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Borneo vs Arema FC",
-            "timestamp": 1798106459,
+            "event_name": "Al Sharjah vs Al Ain",
+            "timestamp": 1798110072,
             "eventInfo": {
-                "teamA": "Borneo",
-                "teamB": "Arema FC",
+                "teamA": "Al Sharjah",
+                "teamB": "Al Ain",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "24/12/2026 10:00:59 AM"
+                "startTime": "24/12/2026 11:01:12 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/BBBBAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Borneo%20vs%20Arema%20FC.html",
+                    "stream_url": "http://193.47.62.41/hls/YYYYAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Sharjah%20vs%20Al%20Ain.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Goztepe vs Corum",
+            "timestamp": 1798110072,
+            "eventInfo": {
+                "teamA": "Goztepe",
+                "teamB": "Corum",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "24/12/2026 11:01:12 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/YYYYAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Goztepe%20vs%20Corum.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Nasr vs Khorfakkan",
+            "timestamp": 1798110072,
+            "eventInfo": {
+                "teamA": "Al Nasr",
+                "teamB": "Khorfakkan",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "24/12/2026 11:01:12 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/YYYYAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Nasr%20vs%20Khorfakkan.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Keciorengucu vs Kocaelispor",
+            "timestamp": 1798110073,
+            "eventInfo": {
+                "teamA": "Keciorengucu",
+                "teamB": "Kocaelispor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "24/12/2026 11:01:13 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JRRRAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Keciorengucu%20vs%20Kocaelispor.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Lamphun Warrior vs Ratchaburi",
+            "timestamp": 1798110073,
+            "eventInfo": {
+                "teamA": "Lamphun Warrior",
+                "teamB": "Ratchaburi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "24/12/2026 11:01:13 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/YYYYA.m3u8",
+                    "referer": "http://www.fawanews.sc/Lamphun%20Warrior%20vs%20Ratchaburi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Pattani vs Chonburi",
+            "timestamp": 1798110073,
+            "eventInfo": {
+                "teamA": "Pattani",
+                "teamB": "Chonburi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "24/12/2026 11:01:13 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/YYYY.m3u8",
+                    "referer": "http://www.fawanews.sc/Pattani%20vs%20Chonburi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Gaziantep vs Balikesirspor",
+            "timestamp": 1798110074,
+            "eventInfo": {
+                "teamA": "Gaziantep",
+                "teamB": "Balikesirspor",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "24/12/2026 11:01:14 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JRRRAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Gaziantep%20vs%20Balikesirspor.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
