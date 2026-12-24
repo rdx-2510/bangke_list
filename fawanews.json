@@ -1,97 +1,28 @@
 {
     "name": "Sports Data",
-    "last_update_time": "11:00:58 PM 23-12-2026",
-    "total_matches": 4,
-    "live_match": 4,
+    "last_update_time": "08:01:14 AM 24-12-2026",
+    "total_matches": 1,
+    "live_match": 1,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Tondela vs Benfica B",
-            "timestamp": 1798066857,
+            "event_name": "Borneo vs Arema FC",
+            "timestamp": 1798099274,
             "eventInfo": {
-                "teamA": "Tondela",
-                "teamB": "Benfica B",
+                "teamA": "Borneo",
+                "teamB": "Arema FC",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "23/12/2026 11:00:57 PM"
+                "startTime": "24/12/2026 08:01:14 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.48/hls/LFFFAAAQAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Tondela%20vs%20Benfica%20B.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "FAR Rabat vs Amal Tiznit",
-            "timestamp": 1798066857,
-            "eventInfo": {
-                "teamA": "FAR Rabat",
-                "teamB": "Amal Tiznit",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "23/12/2026 11:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.47/hls/kzzzAAq.m3u8",
-                    "referer": "http://www.fawanews.sc/FAR%20Rabat%20vs%20Amal%20Tiznit.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Ayr vs Morton",
-            "timestamp": 1798066857,
-            "eventInfo": {
-                "teamA": "Ayr",
-                "teamB": "Morton",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "23/12/2026 11:00:57 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.48/hls/LFFFAAAQA.m3u8",
-                    "referer": "http://www.fawanews.sc/Ayr%20vs%20Morton.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Arbroath vs Inverness",
-            "timestamp": 1798066858,
-            "eventInfo": {
-                "teamA": "Arbroath",
-                "teamB": "Inverness",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "23/12/2026 11:00:58 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.48/hls/LFFFAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Arbroath%20vs%20Inverness.html",
+                    "stream_url": "http://193.47.62.41/hls/BBBBAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Borneo%20vs%20Arema%20FC.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
