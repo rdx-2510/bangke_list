@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "11:00:58 AM 25-12-2026",
-    "total_matches": 8,
-    "live_match": 8,
+    "last_update_time": "12:01:02 PM 25-12-2026",
+    "total_matches": 12,
+    "live_match": 12,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "USM Alger vs MC Alger",
-            "timestamp": 1798196456,
+            "timestamp": 1798200059,
             "eventInfo": {
                 "teamA": "USM Alger",
                 "teamB": "MC Alger",
@@ -16,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:56 AM"
+                "startTime": "25/12/2026 12:00:59 PM"
             },
             "streams": [
                 {
@@ -31,7 +31,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Kawkab Marrakech vs FUS Rabat",
-            "timestamp": 1798196456,
+            "timestamp": 1798200059,
             "eventInfo": {
                 "teamA": "Kawkab Marrakech",
                 "teamB": "FUS Rabat",
@@ -39,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:56 AM"
+                "startTime": "25/12/2026 12:00:59 PM"
             },
             "streams": [
                 {
@@ -54,7 +54,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Shabab Al Ahli Dubai vs Al Wahda",
-            "timestamp": 1798196457,
+            "timestamp": 1798200059,
             "eventInfo": {
                 "teamA": "Shabab Al Ahli Dubai",
                 "teamB": "Al Wahda",
@@ -62,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:57 AM"
+                "startTime": "25/12/2026 12:00:59 PM"
             },
             "streams": [
                 {
@@ -76,8 +76,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al Minaa Basra vs Al Golan",
+            "timestamp": 1798200059,
+            "eventInfo": {
+                "teamA": "Al Minaa Basra",
+                "teamB": "Al Golan",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "25/12/2026 12:00:59 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/CCCCaA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Minaa%20Basra%20vs%20Al%20Golan.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Manama Club vs Al Najma",
-            "timestamp": 1798196457,
+            "timestamp": 1798200060,
             "eventInfo": {
                 "teamA": "Manama Club",
                 "teamB": "Al Najma",
@@ -85,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:57 AM"
+                "startTime": "25/12/2026 12:01:00 PM"
             },
             "streams": [
                 {
@@ -100,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Ittifaq vs Aali Club",
-            "timestamp": 1798196457,
+            "timestamp": 1798200060,
             "eventInfo": {
                 "teamA": "Al Ittifaq",
                 "teamB": "Aali Club",
@@ -108,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:57 AM"
+                "startTime": "25/12/2026 12:01:00 PM"
             },
             "streams": [
                 {
@@ -122,8 +145,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Al Zawraa vs Al-Karma",
+            "timestamp": 1798200060,
+            "eventInfo": {
+                "teamA": "Al Zawraa",
+                "teamB": "Al-Karma",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "25/12/2026 12:01:00 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/CCCCa.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Zawraa%20vs%20Al-Karma.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Singida Black Stars vs TRA United",
-            "timestamp": 1798196458,
+            "timestamp": 1798200060,
             "eventInfo": {
                 "teamA": "Singida Black Stars",
                 "teamB": "TRA United",
@@ -131,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:58 AM"
+                "startTime": "25/12/2026 12:01:00 PM"
             },
             "streams": [
                 {
@@ -146,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Jazira vs Al Dhafra",
-            "timestamp": 1798196458,
+            "timestamp": 1798200061,
             "eventInfo": {
                 "teamA": "Al Jazira",
                 "teamB": "Al Dhafra",
@@ -154,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:58 AM"
+                "startTime": "25/12/2026 12:01:01 PM"
             },
             "streams": [
                 {
@@ -168,8 +214,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Ghaz Al Shamal vs Naft",
+            "timestamp": 1798200061,
+            "eventInfo": {
+                "teamA": "Ghaz Al Shamal",
+                "teamB": "Naft",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "25/12/2026 12:01:01 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/CCCCaA.m3u8",
+                    "referer": "http://www.fawanews.sc/Ghaz%20Al%20Shamal%20vs%20Naft.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Cong An Ha Noi vs Bac Ninh",
-            "timestamp": 1798196458,
+            "timestamp": 1798200061,
             "eventInfo": {
                 "teamA": "Cong An Ha Noi",
                 "teamB": "Bac Ninh",
@@ -177,13 +246,36 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "25/12/2026 11:00:58 AM"
+                "startTime": "25/12/2026 12:01:01 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/JUJUJU.m3u8",
                     "referer": "http://www.fawanews.sc/Cong%20An%20Ha%20Noi%20vs%20Bac%20Ninh.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Shorta vs Al Quwa Al Jawiya",
+            "timestamp": 1798200062,
+            "eventInfo": {
+                "teamA": "Al Shorta",
+                "teamB": "Al Quwa Al Jawiya",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "25/12/2026 12:01:02 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/CCCCa.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Shorta%20vs%20Al%20Quwa%20Al%20Jawiya.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
