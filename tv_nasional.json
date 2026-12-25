@@ -6,27 +6,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0b6d210096/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 2 · nontontv (200)",
-        "url": "http://31.43.191.125:8080/VIP01367171562661478/09f759a5fee4/34324",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 3 · nontontv (0)",
+        "label": "Server 1 · nontontv (0)",
         "url": "https://live.cnnindonesia.com/transtv/smil:transtv/chunklist_w26855752598_b744100_sleng.m3u8",
         "referer": "https://20.detik.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
@@ -34,6 +14,16 @@
         "license_key": "",
         "http_status": 0,
         "content_type": "ERR"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0b6d210096/manifest.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+        "drm": true,
+        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
+        "http_status": 200,
+        "content_type": "application/octet-stream"
       }
     ]
   },
@@ -44,27 +34,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · nontontv (0)",
-        "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
-        "referer": "",
-        "user_agent": "VideoPlayer/4.3.0-WITH_ADS",
+        "label": "Server 1 · itz_play (0)",
+        "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w26855752592_b744100_sleng.m3u8",
+        "referer": "https://20.detik.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
         "drm": false,
         "license_key": "",
         "http_status": 0,
         "content_type": "ERR"
       },
       {
-        "label": "Server 2 · nontontv (200)",
-        "url": "http://31.43.191.125:8080/VIP01367171562661478/09f759a5fee4/34325",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "video/mp2t"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
+        "label": "Server 2 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0db0bf0097/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -72,6 +52,16 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
+      },
+      {
+        "label": "Server 3 · nontontv (0)",
+        "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w2685575259_b744100_sleng.m3u8",
+        "referer": "",
+        "user_agent": "VideoPlayer/4.3.0-WITH_ADS",
+        "drm": false,
+        "license_key": "",
+        "http_status": 0,
+        "content_type": "ERR"
       }
     ]
   },
@@ -93,16 +83,6 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=783&type=drm",
-        "http_status": 200,
-        "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/108/2c9f9082998232e0019b35e58e2f5b62/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -131,16 +111,6 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
-        "referer": "",
-        "user_agent": "VidioPlayer/6.41.11",
-        "drm": true,
-        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
-        "http_status": 200,
-        "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
         "url": "http://013tv.com:8080/F33848/cbd9779b/165072",
         "referer": "",
         "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
@@ -196,7 +166,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
+        "label": "Server 1 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1798259870~hmac=7aa728da53c59d004fe22ff7130e3704fdd32dd89890df458a0bbfc312674158",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e825832393/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -204,16 +184,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 2 · rctiplus (403)",
-        "url": "https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1798212917~hmac=078f8ab54a4ef1e3fd84b00d9cf4499a210ba391c1d89a48b31dc78240b923a3",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
       }
     ]
   },
@@ -224,7 +194,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
+        "label": "Server 1 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1798259870~hmac=08e7f15271322d7f639b842c63dcd4637c1235da1b79df7dabd5e362542161ad",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6ebd82f2396/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -232,16 +212,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 2 · rctiplus (403)",
-        "url": "https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1798212917~hmac=d92fb17d6b36b78fda903b65f4316882d538d1b722c1041d339f6de6fad57e95",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
       }
     ]
   },
@@ -252,7 +222,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · itz_play (200)",
+        "label": "Server 1 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1798259871~hmac=552ec5247d06b2bb4312c0f8acca368146959fdaa5cf05c9c96e1ba135e9af57",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c6856c3db2cc016cd6e8eda22394/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -260,16 +240,6 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
-      },
-      {
-        "label": "Server 2 · rctiplus (403)",
-        "url": "https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1798212918~hmac=9bcb0641b40577b127fbf098b31e1c0b83f13340a7b9431e1e038168d52fa046",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": false,
-        "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
       }
     ]
   },
@@ -496,17 +466,7 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · nontontv (200)",
-        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=206&type=dash",
-        "referer": "http://www.vidio.com/",
-        "user_agent": "VidioPlayer/6.31.6",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
+        "label": "Server 2 · itz_play (200)",
         "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/02.m3u8",
         "referer": "",
         "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
@@ -514,6 +474,16 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/298550",
+        "referer": "",
+        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
       }
     ]
   },
@@ -534,14 +504,14 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · rctiplus (403)",
-        "url": "https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1798212918~hmac=7663a0e7add4daa42767fc36280da7d53a4bb038f997b19dea0834a8bbc12b33",
+        "label": "Server 2 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1798259871~hmac=c4062f351c3c3d4fa3506136150fbee16371cc61bdba8f7bb072abe0debeb394",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
         "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
