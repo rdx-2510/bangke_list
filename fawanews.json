@@ -1,14 +1,37 @@
 {
     "name": "Sports Data",
-    "last_update_time": "11:01:02 AM 26-12-2026",
+    "last_update_time": "12:01:16 PM 26-12-2026",
     "total_matches": 16,
     "live_match": 16,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Aston Villa vs Leeds United --- CH 2",
+            "timestamp": 1798286471,
+            "eventInfo": {
+                "teamA": "Aston Villa",
+                "teamB": "Leeds United --- CH 2",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "26/12/2026 12:01:11 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/hd-zh-1-4558694_gqzm.m3u8?auth_key=1798288808-0-0-d301b2375790b47ea5c4e7a98a0ac864&token=c1ff68720cd7edd4&device=4&platform=rrty",
+                    "referer": "http://www.fawanews.sc/Aston%20Villa%20vs%20Leeds%20United%20---%20CH%202.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Sheffield Utd vs Middlesbrough",
-            "timestamp": 1798282858,
+            "timestamp": 1798286471,
             "eventInfo": {
                 "teamA": "Sheffield Utd",
                 "teamB": "Middlesbrough",
@@ -16,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:00:58 AM"
+                "startTime": "26/12/2026 12:01:11 PM"
             },
             "streams": [
                 {
@@ -30,8 +53,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Sheffield Utd vs Middlesbrough --- CH 2",
+            "timestamp": 1798286472,
+            "eventInfo": {
+                "teamA": "Sheffield Utd",
+                "teamB": "Middlesbrough --- CH 2",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "26/12/2026 12:01:12 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/sd-1-4563775_gqzm.m3u8?auth_key=1798288807-0-0-0e9941c12887e49b384eb1017fdc3fbb&token=4e583eb13025e41a&device=4&platform=rrty",
+                    "referer": "http://www.fawanews.sc/Sheffield%20Utd%20vs%20Middlesbrough%20---%20CH%202.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Bolton vs Burnley",
-            "timestamp": 1798282858,
+            "timestamp": 1798286472,
             "eventInfo": {
                 "teamA": "Bolton",
                 "teamB": "Burnley",
@@ -39,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:00:58 AM"
+                "startTime": "26/12/2026 12:01:12 PM"
             },
             "streams": [
                 {
@@ -53,8 +99,31 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Bolton vs Burnley --- CH 2",
+            "timestamp": 1798286472,
+            "eventInfo": {
+                "teamA": "Bolton",
+                "teamB": "Burnley --- CH 2",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "26/12/2026 12:01:12 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/sd-1-4563769_gqzm.m3u8?auth_key=1798288807-0-0-ed039eab6fe6cd376d239e1a0c833538&token=5e3861bd7b527f77&device=4&platform=rrty",
+                    "referer": "http://www.fawanews.sc/Bolton%20vs%20Burnley%20---%20CH%202.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Eastleigh vs Worthing",
-            "timestamp": 1798282859,
+            "timestamp": 1798286473,
             "eventInfo": {
                 "teamA": "Eastleigh",
                 "teamB": "Worthing",
@@ -62,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:00:59 AM"
+                "startTime": "26/12/2026 12:01:13 PM"
             },
             "streams": [
                 {
@@ -77,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Aldershot vs Woking",
-            "timestamp": 1798282859,
+            "timestamp": 1798286473,
             "eventInfo": {
                 "teamA": "Aldershot",
                 "teamB": "Woking",
@@ -85,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:00:59 AM"
+                "startTime": "26/12/2026 12:01:13 PM"
             },
             "streams": [
                 {
@@ -100,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Club Brugge KV vs Charleroi",
-            "timestamp": 1798282859,
+            "timestamp": 1798286473,
             "eventInfo": {
                 "teamA": "Club Brugge KV",
                 "teamB": "Charleroi",
@@ -108,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:00:59 AM"
+                "startTime": "26/12/2026 12:01:13 PM"
             },
             "streams": [
                 {
@@ -123,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Chiangrai Utd vs Rayong FC",
-            "timestamp": 1798282859,
+            "timestamp": 1798286474,
             "eventInfo": {
                 "teamA": "Chiangrai Utd",
                 "teamB": "Rayong FC",
@@ -131,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:00:59 AM"
+                "startTime": "26/12/2026 12:01:14 PM"
             },
             "streams": [
                 {
@@ -146,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Ho Chi Minh vs Truong Tuoi Dong Nai",
-            "timestamp": 1798282860,
+            "timestamp": 1798286474,
             "eventInfo": {
                 "teamA": "Ho Chi Minh",
                 "teamB": "Truong Tuoi Dong Nai",
@@ -154,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:01:00 AM"
+                "startTime": "26/12/2026 12:01:14 PM"
             },
             "streams": [
                 {
@@ -169,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Port FC vs Uthai Thani",
-            "timestamp": 1798282860,
+            "timestamp": 1798286474,
             "eventInfo": {
                 "teamA": "Port FC",
                 "teamB": "Uthai Thani",
@@ -177,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:01:00 AM"
+                "startTime": "26/12/2026 12:01:14 PM"
             },
             "streams": [
                 {
@@ -192,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "PSS Sleman vs Persija Jakarta",
-            "timestamp": 1798282860,
+            "timestamp": 1798286475,
             "eventInfo": {
                 "teamA": "PSS Sleman",
                 "teamB": "Persija Jakarta",
@@ -200,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:01:00 AM"
+                "startTime": "26/12/2026 12:01:15 PM"
             },
             "streams": [
                 {
@@ -215,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Persijap Jepara vs PSM Makassar",
-            "timestamp": 1798282860,
+            "timestamp": 1798286475,
             "eventInfo": {
                 "teamA": "Persijap Jepara",
                 "teamB": "PSM Makassar",
@@ -223,7 +292,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:01:00 AM"
+                "startTime": "26/12/2026 12:01:15 PM"
             },
             "streams": [
                 {
@@ -238,7 +307,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Garudayaksa vs Isenmulang Kalteng",
-            "timestamp": 1798282861,
+            "timestamp": 1798286475,
             "eventInfo": {
                 "teamA": "Garudayaksa",
                 "teamB": "Isenmulang Kalteng",
@@ -246,7 +315,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:01:01 AM"
+                "startTime": "26/12/2026 12:01:15 PM"
             },
             "streams": [
                 {
@@ -261,7 +330,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Prachuap vs Ayutthaya Utd",
-            "timestamp": 1798282861,
+            "timestamp": 1798286476,
             "eventInfo": {
                 "teamA": "Prachuap",
                 "teamB": "Ayutthaya Utd",
@@ -269,7 +338,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:01:01 AM"
+                "startTime": "26/12/2026 12:01:16 PM"
             },
             "streams": [
                 {
@@ -284,7 +353,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Buriram vs Bangkok Utd",
-            "timestamp": 1798282861,
+            "timestamp": 1798286476,
             "eventInfo": {
                 "teamA": "Buriram",
                 "teamB": "Bangkok Utd",
@@ -292,82 +361,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "26/12/2026 11:01:01 AM"
+                "startTime": "26/12/2026 12:01:16 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/SVVVAA.m3u8",
                     "referer": "http://www.fawanews.sc/Buriram%20vs%20Bangkok%20Utd.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "WS Wanderers vs Newcastle Jets",
-            "timestamp": 1798282861,
-            "eventInfo": {
-                "teamA": "WS Wanderers",
-                "teamB": "Newcastle Jets",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "26/12/2026 11:01:01 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/LOLOLOAA.m3u8",
-                    "referer": "http://www.fawanews.sc/WS%20Wanderers%20vs%20Newcastle%20Jets.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Java United vs Dewa United",
-            "timestamp": 1798282861,
-            "eventInfo": {
-                "teamA": "Java United",
-                "teamB": "Dewa United",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "26/12/2026 11:01:01 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/SVVVA.m3u8",
-                    "referer": "http://www.fawanews.sc/Java%20United%20vs%20Dewa%20United.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Bali United vs Persebaya",
-            "timestamp": 1798282862,
-            "eventInfo": {
-                "teamA": "Bali United",
-                "teamB": "Persebaya",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "26/12/2026 11:01:02 AM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/SVVV.m3u8",
-                    "referer": "http://www.fawanews.sc/Bali%20United%20vs%20Persebaya.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
