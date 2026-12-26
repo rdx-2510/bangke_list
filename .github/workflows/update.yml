@@ -30,7 +30,7 @@ jobs:
         run: python rx_soccer.py
 
       - name: Run Sports IPTV Aggregator
-        run: python sport_iptv.py
+        run: python sports_iptv.py
 
       - name: Commit & Push Sports Changes
         run: |
