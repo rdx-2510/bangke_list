@@ -40,22 +40,14 @@ jobs:
             echo "🚀 [$LABEL] -> HTTP $CODE"
           }
 
-          # 1. FAWA, ROXIE & SPORTS_IPTV (update.yml di bangke_list -> tiap jam menit 00..14)
+          # 1. FAWANEWS (update.yml di bangke_list -> tiap jam menit 00..14)
           if [[ "$FORCE" == "true" ]] || [[ $((10#$MENIT)) -lt 15 ]]; then
-            trigger_wf "Fawa, Roxie & SportsIPTV (update.yml)" "rdx-2510/bangke_list" "update.yml" "main"
+            trigger_wf "FawaNews (update.yml)" "rdx-2510/bangke_list" "update.yml" "main"
           else
-            echo "⏭️ [Fawa, Roxie & SportsIPTV] Dilewati (bukan jadwal jam penuh :00)"
+            echo "⏭️ [FawaNews] Dilewati (bukan jadwal jam penuh :00)"
           fi
 
-          # 2. FORK SPORTS-IPTV (menggantikan doms9/iptv -> tiap 6 jam sekali: 00/06/12/18 WIB)
-          # Pastikan nama file workflow di .github/workflows/ milik rdx-2510/sports-iptv sesuai
-          if [[ "$FORCE" == "true" ]] || ([[ $((10#$JAM % 6)) -eq 0 ]] && [[ $((10#$MENIT)) -lt 15 ]]); then
-            trigger_wf "Fork sports-iptv" "rdx-2510/sports-iptv" "update.yml" "main"
-          else
-            echo "⏭️ [Fork sports-iptv] Dilewati (bukan jadwal 6 jam sekali)"
-          fi
-
-          # 3. FORK FOOTBALL-IPTV (Jadwal asli: Jelang kick-off 15:00, 18:00, 19:30, 22:30, 23:30, 01:30 WIB)
+          # 2. FORK FOOTBALL-IPTV (Jadwal asli: Jelang kick-off 15:00, 18:00, 19:30, 22:30, 23:30, 01:30 WIB)
           if [[ "$FORCE" == "true" ]] || \
              ([[ "$JAM" =~ ^(15|18)$ ]] && [[ $((10#$MENIT)) -lt 15 ]]) || \
              ([[ "$JAM" =~ ^(19|22|23|01)$ ]] && [[ $((10#$MENIT)) -ge 25 ]] && [[ $((10#$MENIT)) -le 45 ]]); then
@@ -64,14 +56,14 @@ jobs:
             echo "⏭️ [Fork football-iptv] Dilewati (bukan jam jelang kick-off)"
           fi
 
-          # 4. MOVIES KLIKXXI (Jadwal asli: 1x sehari jam 07:00 WIB)
+          # 3. MOVIES KLIKXXI (Jadwal asli: 1x sehari jam 07:00 WIB)
           if [[ "$FORCE" == "true" ]] || ([[ "$JAM" == "07" ]] && [[ $((10#$MENIT)) -lt 15 ]]); then
             trigger_wf "Movies (update_movies.yml)" "rdx-2510/bangke_list" "update_movies.yml" "main"
           else
             echo "⏭️ [Movies] Dilewati (hanya jalan jam 07:00 WIB)"
           fi
 
-          # 5. TV NASIONAL (Tiap 6 jam sekali: 01, 07, 13, 19 WIB di menit 00..14)
+          # 4. TV NASIONAL (Tiap 6 jam sekali: 01, 07, 13, 19 WIB di menit 00..14)
           if [[ "$FORCE" == "true" ]] || ([[ "$JAM" =~ ^(01|07|13|19)$ ]] && [[ $((10#$MENIT)) -lt 15 ]]); then
             trigger_wf "TV Nasional (tv_nasional.yml)" "rdx-2510/bangke_list" "tv_nasional.yml" "main"
           else
