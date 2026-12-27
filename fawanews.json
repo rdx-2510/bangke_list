@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:54:30 AM 27-12-2026",
-    "total_matches": 9,
-    "live_match": 9,
+    "last_update_time": "11:01:01 AM 27-12-2026",
+    "total_matches": 11,
+    "live_match": 11,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Hearts vs Hibernian",
-            "timestamp": 1798368868,
+            "timestamp": 1798369258,
             "eventInfo": {
                 "teamA": "Hearts",
                 "teamB": "Hibernian",
@@ -16,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:28 AM"
+                "startTime": "27/12/2026 11:00:58 AM"
             },
             "streams": [
                 {
@@ -30,8 +30,54 @@
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "RSC Anderlecht vs STVV",
+            "timestamp": 1798369258,
+            "eventInfo": {
+                "teamA": "RSC Anderlecht",
+                "teamB": "STVV",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "27/12/2026 11:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/LTTTAAAAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/RSC%20Anderlecht%20vs%20STVV.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Kuching City FC vs Star City",
+            "timestamp": 1798369259,
+            "eventInfo": {
+                "teamA": "Kuching City FC",
+                "teamB": "Star City",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "27/12/2026 11:00:59 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/LTTTAAAAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Kuching%20City%20FC%20vs%20Star%20City.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Persib Bandung vs PSIM Yogyakarta",
-            "timestamp": 1798368868,
+            "timestamp": 1798369259,
             "eventInfo": {
                 "teamA": "Persib Bandung",
                 "teamB": "PSIM Yogyakarta",
@@ -39,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:28 AM"
+                "startTime": "27/12/2026 11:00:59 AM"
             },
             "streams": [
                 {
@@ -54,7 +100,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Pathum United vs Lamphun Warrior",
-            "timestamp": 1798368868,
+            "timestamp": 1798369259,
             "eventInfo": {
                 "teamA": "Pathum United",
                 "teamB": "Lamphun Warrior",
@@ -62,7 +108,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:28 AM"
+                "startTime": "27/12/2026 11:00:59 AM"
             },
             "streams": [
                 {
@@ -77,7 +123,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Modena vs Palermo",
-            "timestamp": 1798368869,
+            "timestamp": 1798369260,
             "eventInfo": {
                 "teamA": "Modena",
                 "teamB": "Palermo",
@@ -85,7 +131,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:29 AM"
+                "startTime": "27/12/2026 11:01:00 AM"
             },
             "streams": [
                 {
@@ -100,7 +146,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Sisaket United vs Pattani",
-            "timestamp": 1798368869,
+            "timestamp": 1798369260,
             "eventInfo": {
                 "teamA": "Sisaket United",
                 "teamB": "Pattani",
@@ -108,7 +154,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:29 AM"
+                "startTime": "27/12/2026 11:01:00 AM"
             },
             "streams": [
                 {
@@ -123,7 +169,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Ratchaburi vs Rasisalai Utd",
-            "timestamp": 1798368869,
+            "timestamp": 1798369260,
             "eventInfo": {
                 "teamA": "Ratchaburi",
                 "teamB": "Rasisalai Utd",
@@ -131,7 +177,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:29 AM"
+                "startTime": "27/12/2026 11:01:00 AM"
             },
             "streams": [
                 {
@@ -146,7 +192,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Chonburi vs Sukhothai",
-            "timestamp": 1798368870,
+            "timestamp": 1798369261,
             "eventInfo": {
                 "teamA": "Chonburi",
                 "teamB": "Sukhothai",
@@ -154,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:30 AM"
+                "startTime": "27/12/2026 11:01:01 AM"
             },
             "streams": [
                 {
@@ -169,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Chaves vs Torreense",
-            "timestamp": 1798368870,
+            "timestamp": 1798369261,
             "eventInfo": {
                 "teamA": "Chaves",
                 "teamB": "Torreense",
@@ -177,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:30 AM"
+                "startTime": "27/12/2026 11:01:01 AM"
             },
             "streams": [
                 {
@@ -192,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Adelaide United vs Central Coast Mariners",
-            "timestamp": 1798368870,
+            "timestamp": 1798369261,
             "eventInfo": {
                 "teamA": "Adelaide United",
                 "teamB": "Central Coast Mariners",
@@ -200,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "27/12/2026 10:54:30 AM"
+                "startTime": "27/12/2026 11:01:01 AM"
             },
             "streams": [
                 {
