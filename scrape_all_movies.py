@@ -1,5 +1,5 @@
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 import html
 import json
 import os
@@ -195,8 +195,9 @@ AD_DOMAINS = (
     "infoxnet.org",
 )
 
-# nuvorel.top mati DNS (NameResolutionError) di hasil tes Termux
+# abyssplayer.com bikin blank hitam & nge-hang WebView; nuvorel.top mati DNS
 BLOCKED_PLAYER_HOSTS = (
+    "abyssplayer.com",
     "nuvorel.top",
     "googletagmanager.com",
     "youtube.com",
@@ -204,12 +205,11 @@ BLOCKED_PLAYER_HOSTS = (
 )
 
 PLAYER_RANK_MAP = (
-    ("abyssplayer.com", 0, "AbyssPlayer"),
-    ("morencius.com", 1, "Morencius"),
-    ("streamasia.live", 2, "StreamAsia"),
-    ("hexload.com", 3, "Hexload"),
-    ("voe.sx", 4, "Voe"),
-    ("luluvido.com", 5, "LuluVideo"),
+    ("morencius.com", 0, "Morencius"),
+    ("streamasia.live", 1, "StreamAsia"),
+    ("hexload.com", 2, "Hexload"),
+    ("voe.sx", 3, "Voe"),
+    ("luluvido.com", 4, "LuluVideo"),
 )
 
 NON_MOVIE_PATH_PARTS = (
@@ -506,7 +506,6 @@ def _check_player_alive(url: str) -> bool | None:
                 return True
             return None
     except requests.exceptions.ConnectionError:
-        # Biasanya DNS mati (seperti nuvorel.top)
         return False
     except Exception:
         return None
@@ -942,8 +941,8 @@ def _extract_servers_ngefilm(
         except Exception:
             had_net_err = True
 
-        # Early stop kalau sudah dapat AbyssPlayer + minimal 1 cadangan
-        if len(servers) >= 2 and any(s["name"] == "AbyssPlayer" for s in servers):
+        # Early stop jika Morencius sudah didapat
+        if any(s["name"] == "Morencius" for s in servers):
             break
         time.sleep(0.05)
 
@@ -1179,13 +1178,23 @@ def scrape_ngefilm():
     print(f"[i] Sumber utama: {SITE_HOME} | TMDB: {'AKTIF' if _is_valid_tmdb_key() else 'KOSONG'}", flush=True)
     print(f"[i] dead_cache aktif: {len(_dead_cache)} URL dilewati (TTL {DEAD_CACHE_TTL_DAYS} hari)", flush=True)
 
-    # Seed hanya mempertahankan item dari domain ngefilm (data lama klikxxi tetap di pelem.json.bak jika ada)
+    # Seed hanya mempertahankan item dari domain ngefilm yang servernya lolos filter
     raw_seed = _load_json_list(OUTPUT_FILE)
-    movies_data = [m for m in raw_seed if _is_ngefilm_url(m.get("url", ""))]
+    movies_data = []
+    for m in raw_seed:
+        if not _is_ngefilm_url(m.get("url", "")):
+            continue
+        sorted_srvs = _sort_servers_by_priority(m.get("servers") or [])
+        if not sorted_srvs:
+            continue
+        m["servers"] = sorted_srvs
+        m["embed_url"] = _pick_primary_embed_url(sorted_srvs, m.get("embed_url", ""))
+        movies_data.append(m)
+
     if raw_seed:
         print(
-            f"[i] Seed ngefilm: {len(movies_data)} item "
-            f"(melewati {len(raw_seed) - len(movies_data)} item lama non-ngefilm)",
+            f"[i] Seed ngefilm valid: {len(movies_data)} item "
+            f"(dibuang {len(raw_seed) - len(movies_data)} item non-ngefilm / AbyssPlayer)",
             flush=True,
         )
 
@@ -1363,7 +1372,6 @@ def scrape_ngefilm():
     with open(DEAD_CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(_dead_cache, f, ensure_ascii=False, separators=(",", ":"))
 
-    abyss_c = sum(1 for m in playable_movies if (m.get("servers") or [{}])[0].get("name") == "AbyssPlayer")
     moren_c = sum(1 for m in playable_movies if (m.get("servers") or [{}])[0].get("name") == "Morencius")
     elapsed = time.time() - start_ts
     print(
@@ -1377,7 +1385,7 @@ def scrape_ngefilm():
         f"\n[v] Selesai {elapsed:.1f}s | Baru: {new_added_total} | Total: {len(movies_data)} | "
         f"Siap Putar: {len(playable_movies)} (Indo: {len(playable_indo)}, Barat: {len(playable_barat)}, "
         f"Lain: {len(playable_lain)}, CAM: {len(playable_cam)}) | "
-        f"Server Utama (AbyssPlayer: {abyss_c}, Morencius: {moren_c})",
+        f"Server Utama Morencius: {moren_c}",
         flush=True,
     )
 
