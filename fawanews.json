@@ -1,14 +1,60 @@
 {
     "name": "Sports Data",
-    "last_update_time": "06:01:12 PM 28-12-2026",
-    "total_matches": 17,
-    "live_match": 17,
+    "last_update_time": "07:01:13 PM 28-12-2026",
+    "total_matches": 5,
+    "live_match": 5,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "FC Porto vs Nacional",
+            "timestamp": 1798484471,
+            "eventInfo": {
+                "teamA": "FC Porto",
+                "teamB": "Nacional",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "28/12/2026 07:01:11 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.44/hls/DNNNAA.m3u8",
+                    "referer": "http://www.fawanews.sc/FC%20Porto%20vs%20Nacional.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Gil Vicente vs Arouca",
+            "timestamp": 1798484472,
+            "eventInfo": {
+                "teamA": "Gil Vicente",
+                "teamB": "Arouca",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "28/12/2026 07:01:12 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.59/hls/DNNN.m3u8",
+                    "referer": "http://www.fawanews.sc/Gil%20Vicente%20vs%20Arouca.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Maritimo vs Sporting Braga",
-            "timestamp": 1798480866,
+            "timestamp": 1798484472,
             "eventInfo": {
                 "teamA": "Maritimo",
                 "teamB": "Sporting Braga",
@@ -16,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "28/12/2026 06:01:06 PM"
+                "startTime": "28/12/2026 07:01:12 PM"
             },
             "streams": [
                 {
@@ -30,31 +76,8 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Al Qanah vs Petrojet",
-            "timestamp": 1798480866,
-            "eventInfo": {
-                "teamA": "Al Qanah",
-                "teamB": "Petrojet",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:06 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/LEEEEA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Qanah%20vs%20Petrojet.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
             "event_name": "Al Ahly vs Al Ittihad",
-            "timestamp": 1798480867,
+            "timestamp": 1798484472,
             "eventInfo": {
                 "teamA": "Al Ahly",
                 "teamB": "Al Ittihad",
@@ -62,7 +85,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "28/12/2026 06:01:07 PM"
+                "startTime": "28/12/2026 07:01:12 PM"
             },
             "streams": [
                 {
@@ -76,321 +99,22 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "El Gouna vs Ghazl El Mahallah",
-            "timestamp": 1798480867,
+            "event_name": "Al Qanah vs Petrojet",
+            "timestamp": 1798484473,
             "eventInfo": {
-                "teamA": "El Gouna",
-                "teamB": "Ghazl El Mahallah",
+                "teamA": "Al Qanah",
+                "teamB": "Petrojet",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "28/12/2026 06:01:07 PM"
+                "startTime": "28/12/2026 07:01:13 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAAAAQQQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/El%20Gouna%20vs%20Ghazl%20El%20Mahallah.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Arab Contractors vs Abu Qir Semad",
-            "timestamp": 1798480868,
-            "eventInfo": {
-                "teamA": "Arab Contractors",
-                "teamB": "Abu Qir Semad",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:08 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAAAAQQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Arab%20Contractors%20vs%20Abu%20Qir%20Semad.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Worthing vs Aldershot",
-            "timestamp": 1798480868,
-            "eventInfo": {
-                "teamA": "Worthing",
-                "teamB": "Aldershot",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:08 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAAAAQQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Worthing%20vs%20Aldershot.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Woking vs Yeovil",
-            "timestamp": 1798480868,
-            "eventInfo": {
-                "teamA": "Woking",
-                "teamB": "Yeovil",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:08 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAAAAQQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Woking%20vs%20Yeovil.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Tamworth vs Kidderminster",
-            "timestamp": 1798480869,
-            "eventInfo": {
-                "teamA": "Tamworth",
-                "teamB": "Kidderminster",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:09 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAAAAQ.m3u8",
-                    "referer": "http://www.fawanews.sc/Tamworth%20vs%20Kidderminster.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Sutton vs Southend",
-            "timestamp": 1798480869,
-            "eventInfo": {
-                "teamA": "Sutton",
-                "teamB": "Southend",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:09 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Sutton%20vs%20Southend.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Hornchurch vs Boreham Wood",
-            "timestamp": 1798480870,
-            "eventInfo": {
-                "teamA": "Hornchurch",
-                "teamB": "Boreham Wood",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:10 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Hornchurch%20vs%20Boreham%20Wood.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "FC Halifax vs Scunthorpe",
-            "timestamp": 1798480870,
-            "eventInfo": {
-                "teamA": "FC Halifax",
-                "teamB": "Scunthorpe",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:10 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AAA.m3u8",
-                    "referer": "http://www.fawanews.sc/FC%20Halifax%20vs%20Scunthorpe.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Carlisle vs Hartlepool",
-            "timestamp": 1798480870,
-            "eventInfo": {
-                "teamA": "Carlisle",
-                "teamB": "Hartlepool",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:10 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555AA.m3u8",
-                    "referer": "http://www.fawanews.sc/Carlisle%20vs%20Hartlepool.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Altrincham vs Barrow",
-            "timestamp": 1798480871,
-            "eventInfo": {
-                "teamA": "Altrincham",
-                "teamB": "Barrow",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:11 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555A.m3u8",
-                    "referer": "http://www.fawanews.sc/Altrincham%20vs%20Barrow.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "AFC Fylde vs Gateshead",
-            "timestamp": 1798480871,
-            "eventInfo": {
-                "teamA": "AFC Fylde",
-                "teamB": "Gateshead",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:11 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.50/hls/I555.m3u8",
-                    "referer": "http://www.fawanews.sc/AFC%20Fylde%20vs%20Gateshead.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Anwar vs Al Raed",
-            "timestamp": 1798480872,
-            "eventInfo": {
-                "teamA": "Al Anwar",
-                "teamB": "Al Raed",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:12 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/U999AAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Anwar%20vs%20Al%20Raed.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Taee vs Al Jeel",
-            "timestamp": 1798480872,
-            "eventInfo": {
-                "teamA": "Al Taee",
-                "teamB": "Al Jeel",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:12 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/U999AA.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Taee%20vs%20Al%20Jeel.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Jandal vs Al Ula",
-            "timestamp": 1798480872,
-            "eventInfo": {
-                "teamA": "Al Jandal",
-                "teamB": "Al Ula",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "28/12/2026 06:01:12 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/U999A.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Jandal%20vs%20Al%20Ula.html",
+                    "stream_url": "http://193.47.62.59/hls/LEEEEA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Qanah%20vs%20Petrojet.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
