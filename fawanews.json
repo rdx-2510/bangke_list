@@ -1,14 +1,37 @@
 {
     "name": "Sports Data",
-    "last_update_time": "08:00:59 AM 28-12-2026",
-    "total_matches": 2,
-    "live_match": 2,
+    "last_update_time": "09:00:59 AM 28-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Arema FC vs Persita",
+            "timestamp": 1798448458,
+            "eventInfo": {
+                "teamA": "Arema FC",
+                "teamB": "Persita",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "28/12/2026 09:00:58 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.55/hls/JYYY.m3u8",
+                    "referer": "http://www.fawanews.sc/Arema%20FC%20vs%20Persita.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Sydney FC vs Macarthur FC",
-            "timestamp": 1798444858,
+            "timestamp": 1798448459,
             "eventInfo": {
                 "teamA": "Sydney FC",
                 "teamB": "Macarthur FC",
@@ -16,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "28/12/2026 08:00:58 AM"
+                "startTime": "28/12/2026 09:00:59 AM"
             },
             "streams": [
                 {
@@ -31,7 +54,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "WS Wanderers W vs Canberra W",
-            "timestamp": 1798444859,
+            "timestamp": 1798448459,
             "eventInfo": {
                 "teamA": "WS Wanderers W",
                 "teamB": "Canberra W",
@@ -39,7 +62,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "28/12/2026 08:00:59 AM"
+                "startTime": "28/12/2026 09:00:59 AM"
             },
             "streams": [
                 {
