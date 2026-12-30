@@ -91,6 +91,16 @@
     "servers": [
       {
         "label": "Server 1 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=dash",
+        "referer": "",
+        "user_agent": "VidioPlayer/6.41.11",
+        "drm": true,
+        "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
         "url": "http://013tv.com:8080/F33848/cbd9779b/165072",
         "referer": "",
         "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
@@ -119,13 +129,13 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
         "drm": false,
         "license_key": "",
         "http_status": 200,
-        "content_type": "video/mp2t"
+        "content_type": "application/dash+xml"
       },
       {
         "label": "Server 3 · itz_play (200)",
@@ -530,6 +540,16 @@
         "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
         "content_type": "application/octet-stream"
+      },
+      {
+        "label": "Server 3 · itz_play (503)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=1561&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
+        "drm": false,
+        "license_key": "",
+        "http_status": 503,
+        "content_type": "text/html"
       }
     ]
   },
