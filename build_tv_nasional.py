@@ -10,11 +10,23 @@ SOURCES: list[tuple[str, str]] = []
 # Batas maksimal server per channel di tv_nasional.json agar tidak nyampah
 MAX_SERVERS_PER_CHANNEL = 3
 
-# URL raw playlist .m3u tambahan (nontontv & nontontv_vision di urutan teratas sebagai sumber utama)
+# URL raw playlist .m3u tambahan (semua sumber nontontv di urutan teratas sebagai sumber utama)
 EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
         "nontontv",
         "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
+    ),
+    (
+        "nontontv_filex",
+        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/filex",
+    ),
+    (
+        "nontontv_premium",
+        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/premium",
+    ),
+    (
+        "nontontv_free",
+        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/Free",
     ),
     (
         "nontontv_vision",
@@ -282,10 +294,8 @@ BLOCKED_REDIRECT_PATTERNS: tuple[str, ...] = (
     "down.mpd",
 )
 
-# Server lisensi DRM Widevine yang sudah terkonfirmasi mati (LIC:404) agar tidak mengotori MPD aktif
-BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = (
-    "bandeltv.xyz",
-)
+# Dikosongkan sementara agar endpoint v2 bertoken dari nontontv/premium (bandeltv.xyz) ikut dites
+BLOCKED_LICENSE_PATTERNS: tuple[str, ...] = ()
 
 # Pola domain HLS non-DRM yang kadang salah diberi tag #KODIPROP di playlist publik
 FALSE_DRM_M3U8_DOMAINS: tuple[str, ...] = (
@@ -642,6 +652,12 @@ def parse_m3u(text: str, source_name: str):
         r"(?<!^)(?<!\n)(#EXTINF:|#EXTVLCOPT:|#KODIPROP:|#EXTHTTP:)",
         r"\n\1",
         text.lstrip("\ufeff"),
+    )
+    # Pisahkan URL stream yang menempel langsung di akhir baris #EXTVLCOPT:http-user-agent=...
+    cleaned_text = re.sub(
+        r"(#EXTVLCOPT:http-user-agent=[^\n]+?)\s+(https?://\S+)",
+        r"\1\n\2",
+        cleaned_text,
     )
 
     for line in cleaned_text.splitlines():
@@ -1230,7 +1246,7 @@ def main():
         servers_final.sort(
             key=lambda s: (
                 0 if s["http_status"] == 200 else 1,                                # 1. Wajib 200 OK paling atas
-                0 if s.get("source") in ("nontontv", "nontontv_vision") else 1,     # 2. nontontv sumber utama
+                0 if str(s.get("source", "")).startswith("nontontv") else 1,        # 2. Semua sumber nontontv prioritas utama
                 _priority_rank(slug, s["url"]),                                     # 3. Pola prioritas URL
                 _drm_rank(s),                                                       # 4. Non-DRM dulu baru DRM
             )
