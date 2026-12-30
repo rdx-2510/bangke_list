@@ -1,14 +1,198 @@
 {
     "name": "Sports Data",
-    "last_update_time": "05:01:05 PM 30-12-2026",
-    "total_matches": 6,
-    "live_match": 6,
+    "last_update_time": "06:01:20 PM 30-12-2026",
+    "total_matches": 14,
+    "live_match": 14,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
+            "event_name": "Difaa El Jadidi vs Maghreb Fez",
+            "timestamp": 1798653675,
+            "eventInfo": {
+                "teamA": "Difaa El Jadidi",
+                "teamB": "Maghreb Fez",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:15 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/D888AAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Difaa%20El%20Jadidi%20vs%20Maghreb%20Fez.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Berkane vs FUS Rabat",
+            "timestamp": 1798653676,
+            "eventInfo": {
+                "teamA": "Berkane",
+                "teamB": "FUS Rabat",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:16 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/D888AAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Berkane%20vs%20FUS%20Rabat.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Maccabi Tel Aviv vs H Beer Sheva",
+            "timestamp": 1798653676,
+            "eventInfo": {
+                "teamA": "Maccabi Tel Aviv",
+                "teamB": "H Beer Sheva",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:16 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/D444AAAAAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Maccabi%20Tel%20Aviv%20vs%20H%20Beer%20Sheva.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Wydad AC vs FAR Rabat",
+            "timestamp": 1798653676,
+            "eventInfo": {
+                "teamA": "Wydad AC",
+                "teamB": "FAR Rabat",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:16 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FOOOAAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Wydad%20AC%20vs%20FAR%20Rabat.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Feirense vs Tondela",
+            "timestamp": 1798653677,
+            "eventInfo": {
+                "teamA": "Feirense",
+                "teamB": "Tondela",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:17 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FOOOAAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Feirense%20vs%20Tondela.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Benfica B vs Sporting CP B",
+            "timestamp": 1798653677,
+            "eventInfo": {
+                "teamA": "Benfica B",
+                "teamB": "Sporting CP B",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:17 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FOOOAAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Benfica%20B%20vs%20Sporting%20CP%20B.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Hap Ramat Gan vs Hapoel Tel Aviv",
+            "timestamp": 1798653677,
+            "eventInfo": {
+                "teamA": "Hap Ramat Gan",
+                "teamB": "Hapoel Tel Aviv",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:17 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/D444AAAAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Hap%20Ramat%20Gan%20vs%20Hapoel%20Tel%20Aviv.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Hapoel Haifa vs Netanya",
+            "timestamp": 1798653678,
+            "eventInfo": {
+                "teamA": "Hapoel Haifa",
+                "teamB": "Netanya",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "30/12/2026 06:01:18 PM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/FOOOAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Hapoel%20Haifa%20vs%20Netanya.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
             "event_name": "Widad Temara vs Raja Casablanca",
-            "timestamp": 1798650063,
+            "timestamp": 1798653678,
             "eventInfo": {
                 "teamA": "Widad Temara",
                 "teamB": "Raja Casablanca",
@@ -16,7 +200,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/12/2026 05:01:03 PM"
+                "startTime": "30/12/2026 06:01:18 PM"
             },
             "streams": [
                 {
@@ -31,7 +215,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Newroz vs Erbil",
-            "timestamp": 1798650064,
+            "timestamp": 1798653678,
             "eventInfo": {
                 "teamA": "Newroz",
                 "teamB": "Erbil",
@@ -39,7 +223,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/12/2026 05:01:04 PM"
+                "startTime": "30/12/2026 06:01:18 PM"
             },
             "streams": [
                 {
@@ -54,7 +238,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Quwa Al Jawiya vs Al Golan",
-            "timestamp": 1798650064,
+            "timestamp": 1798653679,
             "eventInfo": {
                 "teamA": "Al Quwa Al Jawiya",
                 "teamB": "Al Golan",
@@ -62,7 +246,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/12/2026 05:01:04 PM"
+                "startTime": "30/12/2026 06:01:19 PM"
             },
             "streams": [
                 {
@@ -77,7 +261,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Faisaly Amman vs Al Salt",
-            "timestamp": 1798650064,
+            "timestamp": 1798653679,
             "eventInfo": {
                 "teamA": "Al Faisaly Amman",
                 "teamB": "Al Salt",
@@ -85,7 +269,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/12/2026 05:01:04 PM"
+                "startTime": "30/12/2026 06:01:19 PM"
             },
             "streams": [
                 {
@@ -100,7 +284,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Jazira vs Bani Yas",
-            "timestamp": 1798650064,
+            "timestamp": 1798653679,
             "eventInfo": {
                 "teamA": "Al Jazira",
                 "teamB": "Bani Yas",
@@ -108,7 +292,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/12/2026 05:01:04 PM"
+                "startTime": "30/12/2026 06:01:19 PM"
             },
             "streams": [
                 {
@@ -123,7 +307,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Adalah vs Al Zulfi",
-            "timestamp": 1798650065,
+            "timestamp": 1798653680,
             "eventInfo": {
                 "teamA": "Al Adalah",
                 "teamB": "Al Zulfi",
@@ -131,7 +315,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "30/12/2026 05:01:05 PM"
+                "startTime": "30/12/2026 06:01:20 PM"
             },
             "streams": [
                 {
