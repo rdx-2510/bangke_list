@@ -1,28 +1,28 @@
 {
     "name": "Sports Data",
-    "last_update_time": "11:01:04 PM 29-12-2026",
-    "total_matches": 3,
-    "live_match": 3,
+    "last_update_time": "01:01:12 AM 30-12-2026",
+    "total_matches": 2,
+    "live_match": 2,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Everton vs Manchester City --- CH 2",
-            "timestamp": 1798585263,
+            "event_name": "Brisbane Roar vs Perth Glory",
+            "timestamp": 1798592472,
             "eventInfo": {
-                "teamA": "Everton",
-                "teamB": "Manchester City --- CH 2",
+                "teamA": "Brisbane Roar",
+                "teamB": "Perth Glory",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "29/12/2026 11:01:03 PM"
+                "startTime": "30/12/2026 01:01:12 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/hd-zh-1-4558737_gqzm.m3u8?auth_key=1798582335-0-0-fdc1bbde6a0af331d296fcd7b6632b2c&token=bd895ffa6119d734&device=4&platform=rrty",
-                    "referer": "http://www.fawanews.sc/Everton%20vs%20Manchester%20City%20---%20CH%202.html",
+                    "stream_url": "http://193.47.62.41/hls/J666.m3u8",
+                    "referer": "http://www.fawanews.sc/Brisbane%20Roar%20vs%20Perth%20Glory.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
@@ -30,45 +30,22 @@
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Benfica vs Sporting Lisbon",
-            "timestamp": 1798585264,
+            "event_name": "Brisbane Roar W vs Perth W",
+            "timestamp": 1798592472,
             "eventInfo": {
-                "teamA": "Benfica",
-                "teamB": "Sporting Lisbon",
+                "teamA": "Brisbane Roar W",
+                "teamB": "Perth W",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "29/12/2026 11:01:04 PM"
+                "startTime": "30/12/2026 01:01:12 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/K555AAACC.m3u8",
-                    "referer": "http://www.fawanews.sc/Benfica%20vs%20Sporting%20Lisbon.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Benfica vs Sporting Lisbon --- CH 2",
-            "timestamp": 1798585264,
-            "eventInfo": {
-                "teamA": "Benfica",
-                "teamB": "Sporting Lisbon --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "29/12/2026 11:01:04 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/sd-1-4578285_gqzm.m3u8?auth_key=1798584096-0-0-0409f07c62c2340f18458db1fe42f5ea&token=ccd5b373315fac3d&device=4&platform=rrty",
-                    "referer": "http://www.fawanews.sc/Benfica%20vs%20Sporting%20Lisbon%20---%20CH%202.html",
+                    "stream_url": "http://193.47.62.41/hls/J666.m3u8",
+                    "referer": "http://www.fawanews.sc/Brisbane%20Roar%20W%20vs%20Perth%20W.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
