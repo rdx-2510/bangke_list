@@ -10,11 +10,15 @@ SOURCES: list[tuple[str, str]] = []
 # Batas maksimal server per channel di tv_nasional.json agar tidak nyampah
 MAX_SERVERS_PER_CHANNEL = 3
 
-# URL raw playlist .m3u tambahan (nontontv di urutan pertama sebagai sumber utama)
+# URL raw playlist .m3u tambahan (nontontv & nontontv_vision di urutan teratas sebagai sumber utama)
 EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
     (
         "nontontv",
         "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
+    ),
+    (
+        "nontontv_vision",
+        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/vision",
     ),
     (
         "rctiplus",
@@ -358,6 +362,8 @@ TARGET_CHANNELS = [
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
     ("BEIN SPORTS EXTRA", "bein_sports_extra", ["bein sports extra", "bein sports xtra"]),
+    ("SPOTV", "spotv", ["spotv", "spotv 1"]),
+    ("SPOTV 2", "spotv_2", ["spotv 2", "spotv2"]),
     ("TYC SPORTS", "tyc_sports", ["tyc sports", "tyc sport"]),
 ]
 
@@ -386,6 +392,8 @@ CUSTOM_MATCHED_LABELS = {
     "BEIN SPORTS 2",
     "BEIN SPORTS 3",
     "BEIN SPORTS EXTRA",
+    "SPOTV",
+    "SPOTV 2",
     "TYC SPORTS",
 }
 
@@ -521,6 +529,11 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
 
     if re.search(r"\btyc\s*sports?\b", t):
         return "TYC SPORTS"
+
+    if re.search(r"\bspotv\s*2\b", t):
+        return "SPOTV 2"
+    if re.search(r"\bspotv(?:\s*1)?\b", t):
+        return "SPOTV"
 
     india_news_markers = [
         "telugu", "hyderabad", "andhra", "telangana", "ghmc", "kcr", "brs",
@@ -817,6 +830,12 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         if FOREIGN_BEIN_MARKERS_RE.search(combined):
             return False
         return bool(re.search(rf"\bbein\s*sports?\s*{num}\b(?!\d)", combined))
+    if slug == "spotv_2":
+        return bool(re.search(r"\bspotv\s*2\b", combined))
+    if slug == "spotv":
+        return bool(re.search(r"\bspotv(?:\s*1)?\b", combined)) and not bool(
+            re.search(r"\bspotv\s*2\b", combined)
+        )
     if slug == "tyc_sports":
         return bool(re.search(r"\btyc\s*sports?\b", combined))
 
@@ -1210,10 +1229,10 @@ def main():
         servers_final = active_servers + forced_servers
         servers_final.sort(
             key=lambda s: (
-                0 if s["http_status"] == 200 else 1,           # 1. Wajib 200 OK paling atas
-                0 if s.get("source") == "nontontv" else 1,     # 2. nontontv sumber utama
-                _priority_rank(slug, s["url"]),                # 3. Pola prioritas URL
-                _drm_rank(s),                                  # 4. Non-DRM dulu baru DRM
+                0 if s["http_status"] == 200 else 1,                                # 1. Wajib 200 OK paling atas
+                0 if s.get("source") in ("nontontv", "nontontv_vision") else 1,     # 2. nontontv sumber utama
+                _priority_rank(slug, s["url"]),                                     # 3. Pola prioritas URL
+                _drm_rank(s),                                                       # 4. Non-DRM dulu baru DRM
             )
         )
 
