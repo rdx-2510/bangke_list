@@ -34,17 +34,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · nontontv (200)",
-        "url": "https://bandeltv.xyz/sc1980/2025/Kvision/master/mpd.php/.mpd?id=7",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": true,
-        "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/master/drm.php?id=7",
-        "http_status": 200,
-        "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 2 · itz_play (200)",
+        "label": "Server 1 · itz_play (200)",
         "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c685651d7bcc01651f0db0bf0097/manifest.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
@@ -54,7 +44,7 @@
         "content_type": "application/octet-stream"
       },
       {
-        "label": "Server 3 · itz_play (0)",
+        "label": "Server 2 · itz_play (0)",
         "url": "https://live.cnnindonesia.com/trans7/smil:trans7/chunklist_w26855752592_b744100_sleng.m3u8",
         "referer": "https://20.detik.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36",
@@ -272,24 +262,24 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · nontontv_free (200)",
-        "url": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=3",
+        "label": "Server 2 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/gtv-sdi.m3u8?hdnts=exp=1798732501~hmac=a7ad3c5cdf838aeda4a69f91d39d16ed06f73762a9a1767fd9329cf6522e649c",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": true,
-        "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/drm.php?id=3",
+        "drm": false,
+        "license_key": "",
         "http_status": 200,
-        "content_type": "application/dash+xml"
+        "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 3 · nontontv_free (200)",
-        "url": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=202",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "label": "Server 3 · itz_play (200)",
+        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/4/4028c6856c3db2cc016cd6e8eda22394/manifest.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
         "drm": true,
-        "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/drm.php?id=202",
+        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
         "http_status": 200,
-        "content_type": "application/dash+xml"
+        "content_type": "application/octet-stream"
       }
     ]
   },
@@ -385,9 +375,9 @@
       },
       {
         "label": "Server 3 · itz_play (200)",
-        "url": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+        "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8",
         "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
         "drm": false,
         "license_key": "",
         "http_status": 200,
@@ -420,17 +410,7 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · nontontv_free (200)",
-        "url": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=9",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": true,
-        "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/drm.php?id=9",
-        "http_status": 200,
-        "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 2 · nontontv (200)",
+        "label": "Server 1 · nontontv (200)",
         "url": "https://op-group1-densxvisionhd-1.dens.tv/h/h0235/02.m3u8",
         "referer": "https://www.dens.tv/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
@@ -440,14 +420,24 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 3 · nontontv_vision (200)",
-        "url": "https://bandeltv.xyz/sc1980/2025/Kvision/master/mpd.php/.mpd?id=9",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": true,
-        "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/master/drm.php?id=9",
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
+        "drm": false,
+        "license_key": "",
         "http_status": 200,
         "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
+        "url": "http://013tv.com:8080/F33848/cbd9779b/162138",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
       }
     ]
   },
@@ -610,7 +600,17 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · nontontv_vision (200)",
+        "label": "Server 2 · nontontv_free (200)",
+        "url": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=23",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": true,
+        "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/drm.php?id=23",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · nontontv_vision (200)",
         "url": "https://bandeltv.xyz/sc1980/2025/Kvision/master/mpd.php/.mpd?id=23",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -666,17 +666,7 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · nontontv_free (200)",
-        "url": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=14",
-        "referer": "https://www.rctiplus.com/",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        "drm": true,
-        "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/Lama/drm.php?id=14",
-        "http_status": 200,
-        "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 3 · nontontv_vision (200)",
+        "label": "Server 2 · nontontv_vision (200)",
         "url": "https://bandeltv.xyz/sc1980/2025/Kvision/master/mpd.php/.mpd?id=14",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -684,6 +674,16 @@
         "license_key": "https://bandeltv.xyz/sc1980/2025/Kvision/master/drm.php?id=14",
         "http_status": 200,
         "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
+        "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h12/index.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -872,8 +872,19 @@
     "id": "bein_sports_2",
     "name": "BEIN SPORTS 2",
     "logo": "https://i.imgur.com/vUJZSvs.png",
-    "status": "needs_check",
-    "servers": []
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/8m8cd46i1t/out/v1/83985c68e4174e90a58a1f2c024be4c9/cenc.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "drm": true,
+        "license_key": "0b42be2664d7e811d04f3e504e0924c5:ae24090123b8c72ac5404dc152847cb8",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      }
+    ]
   },
   {
     "id": "bein_sports_3",
