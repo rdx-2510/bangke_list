@@ -17,10 +17,6 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
         "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/playlist",
     ),
     (
-        "nontontv_filex",
-        "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/filex",
-    ),
-    (
         "nontontv_premium",
         "https://raw.githubusercontent.com/abidinrj/nontontv/refs/heads/main/premium",
     ),
@@ -125,9 +121,11 @@ EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
 # Prioritas urutan teratas berdasarkan hasil pengujian langsung di APK & Termux.
 PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "transtv": [
+        "bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=6",
         "live.cnnindonesia.com/transtv/",
     ],
     "trans7": [
+        "bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=7",
         "live.cnnindonesia.com/trans7/",
     ],
     "tvone": [
@@ -136,12 +134,14 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "dsgtq5sngxkde.cloudfront.net/tvone/",
     ],
     "antv": [
+        "bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=10",
         "dens.tv/",
         "astatv.karaa.web.id/",
         "dsgtq5sngxkde.cloudfront.net/antv/",
         "nextgenz.my.id/event/pidio/play.mpd?id=782",
     ],
     "sctv": [
+        "bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=8",
         "nextgenz.my.id/event/pidio/play.mpd?id=204",
         "astatv.karaa.web.id/api/s/",
     ],
@@ -160,6 +160,7 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
         "linier-gtv.rctiplus.id/",
     ],
     "indosiar": [
+        "bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=9",
         "nextgenz.my.id/event/pidio/play.mpd?id=205",
         "astatv.karaa.web.id/api/s/",
     ],
@@ -249,8 +250,9 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     ],
 }
 
-# Pola URL yang diizinkan ikut masuk meski pemeriksaan dari runner gagal (mis. token hdnts / geo-block)
+# Pola URL yang diizinkan ikut masuk meski pemeriksaan dari runner gagal (mis. token hdnts / geo-block / ANTV)
 GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
+    "bandeltv.xyz/sc1980/2025/Kvision/Lama/mpd.php/.mpd?id=10",
     "live.cnnindonesia.com/transtv/",
     "live.cnnindonesia.com/trans7/",
     "video.detik.com/livecnn/",
@@ -265,8 +267,6 @@ FORCE_INCLUDE_SLUGS: set[str] = set()
 
 # Memindahkan server urutan ke-N (1-based) menjadi Server 1
 PROMOTE_SERVER_TO_FIRST: dict[str, int] = {
-    "transtv": 2,
-    "trans7": 3,
     "cnn_indonesia": 2,
     "cnbc_indonesia": 2,
 }
