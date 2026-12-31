@@ -1,14 +1,14 @@
 {
     "name": "Sports Data",
-    "last_update_time": "05:00:55 PM 31-12-2026",
-    "total_matches": 4,
-    "live_match": 4,
+    "last_update_time": "06:00:46 PM 31-12-2026",
+    "total_matches": 3,
+    "live_match": 3,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
             "event_name": "JKT Tanzania vs Mashujaa",
-            "timestamp": 1798736455,
+            "timestamp": 1798740045,
             "eventInfo": {
                 "teamA": "JKT Tanzania",
                 "teamB": "Mashujaa",
@@ -16,7 +16,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "31/12/2026 05:00:55 PM"
+                "startTime": "31/12/2026 06:00:45 PM"
             },
             "streams": [
                 {
@@ -31,7 +31,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Al Ittihad vs Al Taawon",
-            "timestamp": 1798736455,
+            "timestamp": 1798740045,
             "eventInfo": {
                 "teamA": "Al Ittihad",
                 "teamB": "Al Taawon",
@@ -39,7 +39,7 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "31/12/2026 05:00:55 PM"
+                "startTime": "31/12/2026 06:00:45 PM"
             },
             "streams": [
                 {
@@ -54,7 +54,7 @@
             "status": "LIVE",
             "Category": "Football",
             "event_name": "Naft Missan vs Karbala",
-            "timestamp": 1798736455,
+            "timestamp": 1798740046,
             "eventInfo": {
                 "teamA": "Naft Missan",
                 "teamB": "Karbala",
@@ -62,36 +62,13 @@
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "31/12/2026 05:00:55 PM"
+                "startTime": "31/12/2026 06:00:46 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
                     "stream_url": "http://193.47.62.41/hls/F777AA.m3u8",
                     "referer": "http://www.fawanews.sc/Naft%20Missan%20vs%20Karbala.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Al Kholood vs Al Hazem",
-            "timestamp": 1798736455,
-            "eventInfo": {
-                "teamA": "Al Kholood",
-                "teamB": "Al Hazem",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "31/12/2026 05:00:55 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.41/hls/S777.m3u8",
-                    "referer": "http://www.fawanews.sc/Al%20Kholood%20vs%20Al%20Hazem.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
