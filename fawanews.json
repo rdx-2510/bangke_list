@@ -1,28 +1,212 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:00:55 AM 31-12-2026",
-    "total_matches": 1,
-    "live_match": 1,
+    "last_update_time": "11:01:06 AM 31-12-2026",
+    "total_matches": 9,
+    "live_match": 9,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Central Coast Mariners vs Melbourne City",
-            "timestamp": 1798711255,
+            "event_name": "Al Gharraf vs Al Karma",
+            "timestamp": 1798714865,
             "eventInfo": {
-                "teamA": "Central Coast Mariners",
-                "teamB": "Melbourne City",
+                "teamA": "Al Gharraf",
+                "teamB": "Al Karma",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "31/12/2026 10:00:55 AM"
+                "startTime": "31/12/2026 11:01:05 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/JJJJA.m3u8",
-                    "referer": "http://www.fawanews.sc/Central%20Coast%20Mariners%20vs%20Melbourne%20City.html",
+                    "stream_url": "http://193.47.62.41/hls/F777AAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Gharraf%20vs%20Al%20Karma.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Ettifaq vs Al Fayha",
+            "timestamp": 1798714865,
+            "eventInfo": {
+                "teamA": "Al Ettifaq",
+                "teamB": "Al Fayha",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777AAAQAQQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Ettifaq%20vs%20Al%20Fayha.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Zamalek vs Enppi",
+            "timestamp": 1798714865,
+            "eventInfo": {
+                "teamA": "Zamalek",
+                "teamB": "Enppi",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777AAAQAQQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Zamalek%20vs%20Enppi.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Pyramids vs National Bank Egypt",
+            "timestamp": 1798714865,
+            "eventInfo": {
+                "teamA": "Pyramids",
+                "teamB": "National Bank Egypt",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777AAAQAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Pyramids%20vs%20National%20Bank%20Egypt.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Damac vs Al Jabalain",
+            "timestamp": 1798714865,
+            "eventInfo": {
+                "teamA": "Damac",
+                "teamB": "Al Jabalain",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:05 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777AAAQA.m3u8",
+                    "referer": "http://www.fawanews.sc/Damac%20vs%20Al%20Jabalain.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Doqarah vs Al Ramtha",
+            "timestamp": 1798714866,
+            "eventInfo": {
+                "teamA": "Doqarah",
+                "teamB": "Al Ramtha",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:06 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777AAAQ.m3u8",
+                    "referer": "http://www.fawanews.sc/Doqarah%20vs%20Al%20Ramtha.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Naft Missan vs Karbala",
+            "timestamp": 1798714866,
+            "eventInfo": {
+                "teamA": "Naft Missan",
+                "teamB": "Karbala",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:06 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777AAA.m3u8",
+                    "referer": "http://www.fawanews.sc/Naft%20Missan%20vs%20Karbala.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Al Karkh vs Zakho",
+            "timestamp": 1798714866,
+            "eventInfo": {
+                "teamA": "Al Karkh",
+                "teamB": "Zakho",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:06 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777AA.m3u8",
+                    "referer": "http://www.fawanews.sc/Al%20Karkh%20vs%20Zakho.html",
+                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                }
+            ]
+        },
+        {
+            "status": "LIVE",
+            "Category": "Football",
+            "event_name": "Felgueiras vs Estrela",
+            "timestamp": 1798714866,
+            "eventInfo": {
+                "teamA": "Felgueiras",
+                "teamB": "Estrela",
+                "teamAFlag": "",
+                "teamBFlag": "",
+                "eventName": "FawaNews Live",
+                "event_logo": "",
+                "startTime": "31/12/2026 11:01:06 AM"
+            },
+            "streams": [
+                {
+                    "channel_name": "FawaNews",
+                    "stream_url": "http://193.47.62.41/hls/F777.m3u8",
+                    "referer": "http://www.fawanews.sc/Felgueiras%20vs%20Estrela.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
