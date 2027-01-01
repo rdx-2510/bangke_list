@@ -1,97 +1,28 @@
 {
     "name": "Sports Data",
-    "last_update_time": "10:00:50 PM 31-12-2026",
-    "total_matches": 4,
-    "live_match": 4,
+    "last_update_time": "04:00:48 AM 01-01-2027",
+    "total_matches": 1,
+    "live_match": 1,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Cavalier vs Mount Peasant",
-            "timestamp": 1798754449,
+            "event_name": "Auckland FC vs Adelaide United",
+            "timestamp": 1798776048,
             "eventInfo": {
-                "teamA": "Cavalier",
-                "teamB": "Mount Peasant",
+                "teamA": "Auckland FC",
+                "teamB": "Adelaide United",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "31/12/2026 10:00:49 PM"
+                "startTime": "01/01/2027 04:00:48 AM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/JYYYAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Cavalier%20vs%20Mount%20Peasant.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Portmore vs Arnett Gardens",
-            "timestamp": 1798754449,
-            "eventInfo": {
-                "teamA": "Portmore",
-                "teamB": "Arnett Gardens",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "31/12/2026 10:00:49 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/JYYYAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Portmore%20vs%20Arnett%20Gardens.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Racing United vs Molynes",
-            "timestamp": 1798754450,
-            "eventInfo": {
-                "teamA": "Racing United",
-                "teamB": "Molynes",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "31/12/2026 10:00:50 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/JYYYA.m3u8",
-                    "referer": "http://www.fawanews.sc/Racing%20United%20vs%20Molynes.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Tivoli vs Tru-Juice",
-            "timestamp": 1798754450,
-            "eventInfo": {
-                "teamA": "Tivoli",
-                "teamB": "Tru-Juice",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "31/12/2026 10:00:50 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.44/hls/JYYY.m3u8",
-                    "referer": "http://www.fawanews.sc/Tivoli%20vs%20Tru-Juice.html",
+                    "stream_url": "http://193.47.62.50/hls/SSSS.m3u8",
+                    "referer": "http://www.fawanews.sc/Auckland%20FC%20vs%20Adelaide%20United.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
