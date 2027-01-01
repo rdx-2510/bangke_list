@@ -128,16 +128,6 @@
         "license_key": "https://nextgenz.my.id/event/pidio/play.mpd?id=782&type=drm",
         "http_status": 200,
         "content_type": "application/dash+xml"
-      },
-      {
-        "label": "Server 2 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/165072",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
-        "drm": false,
-        "license_key": "",
-        "http_status": 200,
-        "content_type": "video/mp2t"
       }
     ]
   },
@@ -159,13 +149,13 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/162141",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=204&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
         "drm": false,
         "license_key": "",
         "http_status": 200,
-        "content_type": "video/mp2t"
+        "content_type": "application/dash+xml"
       },
       {
         "label": "Server 3 · itz_play (200)",
@@ -206,14 +196,14 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 3 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6e825832393/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
+        "label": "Server 3 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/rcti-sdi.m3u8?hdnts=exp=1798868565~hmac=a61adf5f100fcd02936e15aa53eeda0ab3d4cf9c9fc26380cf22b7458fdec88c",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
         "http_status": 200,
-        "content_type": "application/octet-stream"
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -244,14 +234,14 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 3 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6ebd82f2396/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
+        "label": "Server 3 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1798868565~hmac=41b117ea061e3115d3115876234353d5f8da134f277e53f7e1036b5d5b17b740",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
         "http_status": 200,
-        "content_type": "application/octet-stream"
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -431,13 +421,13 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/162138",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0/v2206",
+        "url": "https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash",
+        "referer": "https://www.vidio.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4692.99 Safari/537.36",
         "drm": false,
         "license_key": "",
         "http_status": 200,
-        "content_type": "video/mp2t"
+        "content_type": "application/dash+xml"
       },
       {
         "label": "Server 3 · itz_play (200)",
@@ -507,13 +497,13 @@
       },
       {
         "label": "Server 2 · itz_play (200)",
-        "url": "http://013tv.com:8080/F33848/cbd9779b/298550",
-        "referer": "",
-        "user_agent": "ExoPlayerDemo/2.15.1 (Linux; Android 13) ExoPlayerLib/2.15.1",
+        "url": "http://tvratu.my.id/nissa/index.mpd?id=206&type=dash",
+        "referer": "http://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
         "drm": false,
         "license_key": "",
         "http_status": 200,
-        "content_type": "video/mp2t"
+        "content_type": "application/dash+xml"
       }
     ]
   },
@@ -534,14 +524,14 @@
         "content_type": "application/vnd.apple.mpegurl"
       },
       {
-        "label": "Server 2 · rctiplus (403)",
-        "url": "https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1798820445~hmac=ca3b2578287e6d7070e5428ba01a26c6c7419947678b6c748e5a7e5106367a4c",
+        "label": "Server 2 · rctiplus (200)",
+        "url": "https://poclive.rctiplus.id/inews-sdi.m3u8?hdnts=exp=1798868566~hmac=7eabd87745e6226f7aadc8df8fd97a8108d9fc629f00045dad24027a45fed09d",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
         "drm": false,
         "license_key": "",
-        "http_status": 403,
-        "content_type": "text/html"
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
       }
     ]
   },
@@ -783,13 +773,24 @@
     "id": "bn_tv",
     "name": "BN TV",
     "logo": "https://static.wikia.nocookie.net/logopedia/images/a/af/BNTV.png",
-    "status": "needs_check",
-    "servers": []
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h108/index.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
   },
   {
     "id": "jowo_tv",
     "name": "JOWO TV",
-    "logo": "https://mimipipi22.github.io/logo/nasional/jowotv.jpg",
+    "logo": "https://picture.dens.tv/wp/img/tvchannels_v1/340x160/1725851535_tvchannels_v1.jpg",
     "status": "active",
     "servers": [
       {
