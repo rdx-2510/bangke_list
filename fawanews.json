@@ -1,74 +1,28 @@
 {
     "name": "Sports Data",
-    "last_update_time": "07:00:54 PM 01-01-2027",
-    "total_matches": 3,
-    "live_match": 3,
+    "last_update_time": "08:00:50 PM 01-01-2027",
+    "total_matches": 1,
+    "live_match": 1,
     "matches": [
         {
             "status": "LIVE",
             "Category": "Football",
-            "event_name": "Burnley vs Sheffield United",
-            "timestamp": 1798830053,
+            "event_name": "Leeds United vs Everton --- CH 2",
+            "timestamp": 1798833650,
             "eventInfo": {
-                "teamA": "Burnley",
-                "teamB": "Sheffield United",
+                "teamA": "Leeds United",
+                "teamB": "Everton --- CH 2",
                 "teamAFlag": "",
                 "teamBFlag": "",
                 "eventName": "FawaNews Live",
                 "event_logo": "",
-                "startTime": "01/01/2027 07:00:53 PM"
+                "startTime": "01/01/2027 08:00:50 PM"
             },
             "streams": [
                 {
                     "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.59/hls/IBBBAAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Burnley%20vs%20Sheffield%20United.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Burnley vs Sheffield United --- CH 2",
-            "timestamp": 1798830053,
-            "eventInfo": {
-                "teamA": "Burnley",
-                "teamB": "Sheffield United --- CH 2",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "01/01/2027 07:00:53 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/sd-1-4563794_gqzm.m3u8?auth_key=1798830793-0-0-4308e13b8e29bd23e51c70e47ada9724&token=94c42b66c2396ba1&device=4&platform=rrty",
-                    "referer": "http://www.fawanews.sc/Burnley%20vs%20Sheffield%20United%20---%20CH%202.html",
-                    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                }
-            ]
-        },
-        {
-            "status": "LIVE",
-            "Category": "Football",
-            "event_name": "Zimamoto vs Jamus SC",
-            "timestamp": 1798830054,
-            "eventInfo": {
-                "teamA": "Zimamoto",
-                "teamB": "Jamus SC",
-                "teamAFlag": "",
-                "teamBFlag": "",
-                "eventName": "FawaNews Live",
-                "event_logo": "",
-                "startTime": "01/01/2027 07:00:54 PM"
-            },
-            "streams": [
-                {
-                    "channel_name": "FawaNews",
-                    "stream_url": "http://193.47.62.55/hls/BSSSAAA.m3u8",
-                    "referer": "http://www.fawanews.sc/Zimamoto%20vs%20Jamus%20SC.html",
+                    "stream_url": "https://rrty-sound.hunbiad.cn/rrty/hd-zh-1-4558763_gqzm.m3u8?auth_key=1798837133-0-0-189e0941f70c3f480bd2b51d8bb6d6e1&token=fda8843c252e5ac0&device=4&platform=rrty",
+                    "referer": "http://www.fawanews.sc/Leeds%20United%20vs%20Everton%20---%20CH%202.html",
                     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
                 }
             ]
