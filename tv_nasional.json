@@ -214,7 +214,17 @@
     "status": "active",
     "servers": [
       {
-        "label": "Server 1 · nontontv_vision (200)",
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://rplus.inisemar.my.id/mnctv.m3u8",
+        "referer": "https://www.rctiplus.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      },
+      {
+        "label": "Server 2 · nontontv_vision (200)",
         "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/52f468e951c14c6ba80d4d31c833fce6/index.mpd",
         "referer": "",
         "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
@@ -224,7 +234,7 @@
         "content_type": "application/dash+xml"
       },
       {
-        "label": "Server 2 · rctiplus (200)",
+        "label": "Server 3 · rctiplus (200)",
         "url": "https://poclive.rctiplus.id/mnctv-sdi.m3u8?hdnts=exp=1798904711~hmac=e401d8c2a44bb759504fb5be2098ea323a5e86c897bae8fc6cf5705059797451",
         "referer": "https://www.rctiplus.com/",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
@@ -232,16 +242,6 @@
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
-      },
-      {
-        "label": "Server 3 · itz_play (200)",
-        "url": "https://cdnjkt913.transvision.co.id:1000/live/master/1/4028c6856c3db2cc016cd6ebd82f2396/manifest.mpd",
-        "referer": "",
-        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
-        "drm": true,
-        "license_key": "https://cbm-drm.openwindow042.workers.dev/",
-        "http_status": 200,
-        "content_type": "application/octet-stream"
       }
     ]
   },
@@ -825,6 +825,201 @@
         "referer": "",
         "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
         "drm": true,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
+  },
+  {
+    "id": "sin_po_tv",
+    "name": "SIN PO TV",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Sin_Po_TV.svg/960px-Sin_Po_TV.svg.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · itz_play (200)",
+        "url": "http://tvratu.my.id/nissa/index.mpd?id=19046&type=dash",
+        "referer": "http://www.vidio.com/",
+        "user_agent": "VidioPlayer/6.31.6",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      }
+    ]
+  },
+  {
+    "id": "mentari_tv",
+    "name": "MENTARI TV",
+    "logo": "https://i.imgur.com/QkTgy1M.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "http://013tv.com:8080/fungold2023/JqPBmcjWs7DMS4aYz6xbkV/298546",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "video/mp2t"
+      }
+    ]
+  },
+  {
+    "id": "elshinta",
+    "name": "ELSHINTA",
+    "logo": "https://i.imgur.com/x5uoy2H.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://op-flashcon-digdayasd-1.dens.tv/h/h216/S1/mnf.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
+  },
+  {
+    "id": "al_quran_kareem",
+    "name": "AL QURAN KAREEM",
+    "logo": "https://picture.dens.tv/wp/img/tvchannels_v1/340x160/1687504956_tvchannels_v1.jpg",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h15/01.m3u8",
+        "referer": "https://www.dens.tv/",
+        "user_agent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/vnd.apple.mpegurl"
+      }
+    ]
+  },
+  {
+    "id": "soccer",
+    "name": "SOCCER",
+    "logo": "https://i.imgur.com/wuduAXD.png",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "sportstars_1",
+    "name": "SPORTSTARS 1",
+    "logo": "https://www.mncvision.id/userfiles/image/channel/channel_102.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/89a6e4261cd7470f83e5869e90440cff/index.mpd",
+        "referer": "https://www.visionplus.id/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": true,
+        "license_key": "https://adem1.serv00.net/vision/adem_vision2.php?id=112&type=license",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      }
+    ]
+  },
+  {
+    "id": "sportstars_2",
+    "name": "SPORTSTARS 2",
+    "logo": "https://i.postimg.cc/MHB74jJf/Sportstars-2.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/d2c68a3dfb644808b416bd90dcc92d5f/index.mpd",
+        "referer": "https://www.visionplus.id/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "drm": true,
+        "license_key": "https://adem1.serv00.net/vision/adem_vision2.php?id=113&type=license",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · nontontv_vision (200)",
+        "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/d2c68a3dfb644808b416bd90dcc92d5f/index.mpd",
+        "referer": "https://m.visionplus.id",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "license_key": "https://clearkey.dantetivi.workers.dev/",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      }
+    ]
+  },
+  {
+    "id": "sportstars_3",
+    "name": "SPORTSTARS 3",
+    "logo": "https://i.postimg.cc/664fTF46/Sportstars-3.png",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "fight_sport",
+    "name": "FIGHT SPORT",
+    "logo": "https://i.imgur.com/nV55veq.png",
+    "status": "needs_check",
+    "servers": []
+  },
+  {
+    "id": "motogp",
+    "name": "MOTOGP",
+    "logo": "https://i.imgur.com/CnJE2M0.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "license_key": "e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 2 · itz_play (200)",
+        "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/puehlftk5j/out/v1/f7f0da1ee112481ca0024e6d4dd97f4a/cenc.mpd",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": true,
+        "license_key": "f3df7843080ae743bf865dc5fdf64c68:567c863bc12eb74788ea74888c042e1b",
+        "http_status": 200,
+        "content_type": "application/dash+xml"
+      },
+      {
+        "label": "Server 3 · itz_play (200)",
+        "url": "https://master3.hdtvs1.top/hls/0/stream.m3u8",
+        "referer": "https://esp32.nontonx.com/",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MPF.Players/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36",
+        "drm": false,
+        "license_key": "",
+        "http_status": 200,
+        "content_type": "application/x-mpegURL"
+      }
+    ]
+  },
+  {
+    "id": "fifa_plus_us",
+    "name": "FIFA+ US",
+    "logo": "https://static.cdnlogo.com/logos/f/70/fifa_thumb.png",
+    "status": "active",
+    "servers": [
+      {
+        "label": "Server 1 · nontontv (200)",
+        "url": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8",
+        "referer": "",
+        "user_agent": "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+        "drm": false,
         "license_key": "",
         "http_status": 200,
         "content_type": "application/vnd.apple.mpegurl"
