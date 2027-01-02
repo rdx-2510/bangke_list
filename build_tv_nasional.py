@@ -265,11 +265,16 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
 
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
-# Memindahkan server urutan ke-N (1-based) menjadi Server 1
-PROMOTE_SERVER_TO_FIRST: dict[str, int] = {
-    "cnn_indonesia": 2,
-    "cnbc_indonesia": 2,
+# Khusus slug ini: ambil server dari sumber "nontontv" (playlist utama) tanpa melewati cek 200 OK
+# dan wajib ditaruh sebagai Server 1. Server 2 & 3 tetap melewati pengujian normal.
+FORCE_NONTONTV_FIRST_SLUGS: set[str] = {
+    "cnn_indonesia",
+    "cnbc_indonesia",
+    "antv",
 }
+
+# Dikosongkan agar urutan Server 1 (nontontv) untuk CNN, CNBC, dan ANTV tidak tergeser
+PROMOTE_SERVER_TO_FIRST: dict[str, int] = {}
 
 BLOCKED_URL_PATTERNS = [
     "renotv.my.id",
@@ -1179,7 +1184,11 @@ def main():
                 )
 
         per_channel_raw[slug] = raw_list
-        items_to_check.extend(raw_list)
+        # Lewati check_url untuk kandidat nontontv pada CNN, CNBC, dan ANTV
+        for item in raw_list:
+            if slug in FORCE_NONTONTV_FIRST_SLUGS and item.get("source") == "nontontv":
+                continue
+            items_to_check.append(item)
 
     url_check_map = check_urls_parallel(items_to_check)
     auto_logos = fetch_iptv_org_logos()
@@ -1193,6 +1202,7 @@ def main():
     for label, slug, _ in TARGET_CHANNELS:
         raw_list = per_channel_raw.get(slug, [])
         seen_entries = set()
+        forced_first_servers = []
         active_servers = []
         forced_servers = []
         skipped_bad = 0
@@ -1210,6 +1220,23 @@ def main():
             if dedupe_key in seen_entries:
                 continue
             seen_entries.add(dedupe_key)
+
+            # KHUSUS CNN, CNBC, ANTV: ambil dari "nontontv" langsung sebagai Server 1 tanpa cek 200 OK
+            if slug in FORCE_NONTONTV_FIRST_SLUGS and item.get("source") == "nontontv":
+                forced_first_servers.append(
+                    {
+                        "label": f"{item['source']} (BYPASS)",
+                        "source": item["source"],
+                        "url": item["url"],
+                        "referer": item["referer"],
+                        "user_agent": item["user_agent"],
+                        "drm": item["has_drm"],
+                        "license_key": item.get("license_key", ""),
+                        "http_status": 0,
+                        "content_type": "BYPASS",
+                    }
+                )
+                continue
 
             status, ct, playable = url_check_map.get(_item_check_key(item), (0, "ERR", False))
             # Buang otomatis semua link mati permanen maupun manifest/DRM rusak
@@ -1242,8 +1269,9 @@ def main():
             else:
                 skipped_bad += 1
 
-        servers_final = active_servers + forced_servers
-        servers_final.sort(
+        # Urutkan server biasa (yang melewati pengujian normal) untuk Server 2 & 3
+        other_servers = active_servers + forced_servers
+        other_servers.sort(
             key=lambda s: (
                 0 if s["http_status"] == 200 else 1,                                # 1. Wajib 200 OK paling atas
                 0 if str(s.get("source", "")).startswith("nontontv") else 1,        # 2. Semua sumber nontontv prioritas utama
@@ -1252,7 +1280,10 @@ def main():
             )
         )
 
-        # Pindahkan posisi server tertentu ke urutan pertama (Server 1)
+        # Gabungkan: forced_first_servers (nontontv bypass) selalu di paling atas (Server 1)
+        servers_final = forced_first_servers + other_servers
+
+        # Pindahkan posisi server tertentu ke urutan pertama (Server 1) jika masih ada di config
         target_pos = PROMOTE_SERVER_TO_FIRST.get(slug)
         if target_pos and len(servers_final) >= target_pos:
             promoted = servers_final.pop(target_pos - 1)
