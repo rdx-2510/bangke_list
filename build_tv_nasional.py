@@ -265,15 +265,15 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
 
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
-# Khusus slug ini: ambil server dari sumber "nontontv" (playlist utama) tanpa melewati cek 200 OK
-# dan wajib ditaruh sebagai Server 1. Server 2 & 3 tetap melewati pengujian normal.
+# Khusus CNN & CNBC: ambil 1 server dari sumber "nontontv" (prioritas playlist utama, fallback nontontv lain)
+# tanpa melewati cek 200 OK dan wajib ditaruh sebagai Server 1.
+# Server 2 & 3 tetap melewati pengujian normal. ANTV dan channel lain tidak disentuh.
 FORCE_NONTONTV_FIRST_SLUGS: set[str] = {
     "cnn_indonesia",
     "cnbc_indonesia",
-    "antv",
 }
 
-# Dikosongkan agar urutan Server 1 (nontontv) untuk CNN, CNBC, dan ANTV tidak tergeser
+# Dikosongkan agar urutan Server 1 (nontontv) untuk CNN dan CNBC tidak tergeser
 PROMOTE_SERVER_TO_FIRST: dict[str, int] = {}
 
 BLOCKED_URL_PATTERNS = [
@@ -1157,6 +1157,7 @@ def main():
 
     per_channel_raw: dict[str, list[dict]] = {}
     items_to_check: list[dict] = []
+    bypass_item_by_slug: dict[str, tuple[str, str]] = {}
 
     for label, slug, _ in TARGET_CHANNELS:
         raw_list = [x for x in all_items if x["label"] == label]
@@ -1184,9 +1185,23 @@ def main():
                 )
 
         per_channel_raw[slug] = raw_list
-        # Lewati check_url untuk kandidat nontontv pada CNN, CNBC, dan ANTV
+
+        # Khusus CNN & CNBC: pilih 1 kandidat nontontv (prioritas "nontontv" utama, lalu "nontontv_*")
+        # untuk bypass di Server 1 saja. Server 2 & 3 tetap melewati pengujian normal.
+        bypass_key = None
+        if slug in FORCE_NONTONTV_FIRST_SLUGS:
+            nontontv_exact = [x for x in raw_list if x.get("source") == "nontontv"]
+            nontontv_any = [
+                x for x in raw_list if str(x.get("source", "")).startswith("nontontv")
+            ]
+            chosen = nontontv_exact[0] if nontontv_exact else (nontontv_any[0] if nontontv_any else None)
+            if chosen:
+                bypass_key = (chosen["url"], (chosen.get("license_key") or "").strip().lower())
+                bypass_item_by_slug[slug] = bypass_key
+
         for item in raw_list:
-            if slug in FORCE_NONTONTV_FIRST_SLUGS and item.get("source") == "nontontv":
+            dedupe_k = (item["url"], (item.get("license_key") or "").strip().lower())
+            if bypass_key and dedupe_k == bypass_key:
                 continue
             items_to_check.append(item)
 
@@ -1207,6 +1222,7 @@ def main():
         forced_servers = []
         skipped_bad = 0
         m3u_logo = ""
+        bypass_key = bypass_item_by_slug.get(slug)
 
         for item in raw_list:
             item_logo = (item.get("logo") or "").strip()
@@ -1221,8 +1237,8 @@ def main():
                 continue
             seen_entries.add(dedupe_key)
 
-            # KHUSUS CNN, CNBC, ANTV: ambil dari "nontontv" langsung sebagai Server 1 tanpa cek 200 OK
-            if slug in FORCE_NONTONTV_FIRST_SLUGS and item.get("source") == "nontontv":
+            # KHUSUS CNN & CNBC: 1 server terpilih dari nontontv langsung sebagai Server 1 tanpa cek 200 OK
+            if bypass_key and dedupe_key == bypass_key and not forced_first_servers:
                 forced_first_servers.append(
                     {
                         "label": f"{item['source']} (BYPASS)",
@@ -1280,7 +1296,7 @@ def main():
             )
         )
 
-        # Gabungkan: forced_first_servers (nontontv bypass) selalu di paling atas (Server 1)
+        # Gabungkan: forced_first_servers (1 server nontontv bypass) selalu di paling atas (Server 1)
         servers_final = forced_first_servers + other_servers
 
         # Pindahkan posisi server tertentu ke urutan pertama (Server 1) jika masih ada di config
