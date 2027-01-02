@@ -44,6 +44,150 @@ EXTRA_M3U_SOURCES: list[tuple[str, str]] = [
 
 # URL stream cadangan terverifikasi per slug (aman tidak dobel berkat dedupe_key)
 EXTRA_BACKUP_SERVERS: dict[str, list[dict]] = {
+    "sin_po_tv": [
+        {
+            "label": "SIN PO TV Backup",
+            "source": "backup",
+            "url": "https://vidio.dopaminetv.my.id/vidio/19046/index.mpd",
+            "referer": "https://m.vidio.com/",
+            "origin": "https://m.vidio.com",
+            "user_agent": "Mozilla/5.0 (Linux; Android 14; Google TV Streamer Build/UTT3.240625.001.K5; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0.6723.60 Mobile Safari/537.36",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "mentari_tv": [
+        {
+            "label": "Mentari TV Backup",
+            "source": "backup",
+            "url": "http://013tv.com:8080/fungold2023/JqPBmcjWs7DMS4aYz6xbkV/298546",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "elshinta": [
+        {
+            "label": "Elshinta TV Backup",
+            "source": "backup",
+            "url": "https://op-flashcon-digdayasd-1.dens.tv/h/h216/S1/mnf.m3u8",
+            "referer": "https://www.dens.tv/",
+            "origin": "https://www.dens.tv",
+            "user_agent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "al_quran_kareem": [
+        {
+            "label": "Al Quran Kareem Backup",
+            "source": "backup",
+            "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h15/01.m3u8",
+            "referer": "https://www.dens.tv/",
+            "origin": "https://www.dens.tv",
+            "user_agent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "soccer": [
+        {
+            "label": "Soccer Backup",
+            "source": "backup",
+            "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/63c0da12bb4d48afbaf053f51dff2353/index.mpd",
+            "referer": "https://www.visionplus.id/",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": True,
+            "license_key": "https://adem1.serv00.net/vision/adem_vision2.php?id=115&type=license",
+        },
+    ],
+    "sportstars_1": [
+        {
+            "label": "Sportstars 1 Backup",
+            "source": "backup",
+            "url": "https://d2tjypxxy769fn.cloudfront.net/out/v1/89a6e4261cd7470f83e5869e90440cff/index.mpd",
+            "referer": "https://www.visionplus.id/",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": True,
+            "license_key": "https://adem1.serv00.net/vision/adem_vision2.php?id=112&type=license",
+        },
+    ],
+    "sportstars_2": [
+        {
+            "label": "Sportstars 2 Backup",
+            "source": "backup",
+            "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/d2c68a3dfb644808b416bd90dcc92d5f/index.mpd",
+            "referer": "https://www.visionplus.id/",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": True,
+            "license_key": "https://adem1.serv00.net/vision/adem_vision2.php?id=113&type=license",
+        },
+    ],
+    "sportstars_3": [
+        {
+            "label": "Sportstars 3 Backup",
+            "source": "backup",
+            "url": "https://d2xz2v5wuvgur6.cloudfront.net/out/v1/6f5596513af749c19d0bcdac013dda3c/index.mpd",
+            "referer": "https://www.visionplus.id/",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": True,
+            "license_key": "https://adem1.serv00.net/vision/adem_vision2.php?id=114&type=license",
+        },
+    ],
+    "fight_sport": [
+        {
+            "label": "Fight Sports Backup",
+            "source": "backup",
+            "url": "https://dsgtq5sngxkde.cloudfront.net/fightsports/index.m3u8",
+            "referer": "https://www.rctiplus.com/",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "motogp": [
+        {
+            "label": "MotoGP Backup",
+            "source": "backup",
+            "url": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/wjeweupwyc/out/v1/8197c8e055c94a868623653ac55c10bf/cenc.mpd",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "drm": True,
+            "license_key": "e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de",
+        },
+    ],
+    "fifa_plus_us": [
+        {
+            "label": "FIFA+ US Backup",
+            "source": "backup",
+            "url": "https://d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8",
+            "referer": "",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": False,
+            "license_key": "",
+        },
+    ],
+    "spotv": [
+        {
+            "label": "SpoTV Backup",
+            "source": "backup",
+            "url": "https://d3b0v7fggu5zwm.cloudfront.net/out/v1/b4814ae93ca84dd3bb5b0aff76ca263f/index.mpd",
+            "referer": "https://www.visionplus.id/",
+            "origin": "",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            "drm": True,
+            "license_key": "https://adem1.serv00.net/vision/adem_vision2.php?id=119&type=license",
+        },
+    ],
     "tvri_sports": [
         {
             "label": "TVRI Sport Backup",
@@ -233,6 +377,39 @@ PREFERRED_SERVER_PATTERNS: dict[str, list[str]] = {
     "the_indonesia_channel": [
         "restreamer.indonusa.id:8443/",
     ],
+    "sin_po_tv": [
+        "vidio.dopaminetv.my.id/vidio/19046/",
+    ],
+    "mentari_tv": [
+        "013tv.com:8080/fungold2023/JqPBmcjWs7DMS4aYz6xbkV/298546",
+    ],
+    "elshinta": [
+        "dens.tv/h/h216/",
+    ],
+    "al_quran_kareem": [
+        "dens.tv/h/h15/",
+    ],
+    "soccer": [
+        "d2xz2v5wuvgur6.cloudfront.net/out/v1/63c0da12bb4d48afbaf053f51dff2353/",
+    ],
+    "sportstars_1": [
+        "d2tjypxxy769fn.cloudfront.net/out/v1/89a6e4261cd7470f83e5869e90440cff/",
+    ],
+    "sportstars_2": [
+        "d3b0v7fggu5zwm.cloudfront.net/out/v1/d2c68a3dfb644808b416bd90dcc92d5f/",
+    ],
+    "sportstars_3": [
+        "d2xz2v5wuvgur6.cloudfront.net/out/v1/6f5596513af749c19d0bcdac013dda3c/",
+    ],
+    "fight_sport": [
+        "dsgtq5sngxkde.cloudfront.net/fightsports/",
+    ],
+    "motogp": [
+        "otte.cache.aiv-cdn.net/bom-nitro/",
+    ],
+    "fifa_plus_us": [
+        "d2w9q46ikgrcwx.cloudfront.net/",
+    ],
     "bein_sports_1": [
         "otte.cache.aiv-cdn.net/bom-nitro/",
     ],
@@ -374,6 +551,17 @@ TARGET_CHANNELS = [
     ("JOWO TV", "jowo_tv", ["jowo tv", "jowotv"]),
     ("MIC TV", "mic_tv", ["mic tv", "music information channel"]),
     ("THE INDONESIA CHANNEL", "the_indonesia_channel", ["the indonesia channel"]),
+    ("SIN PO TV", "sin_po_tv", ["sin po tv", "sinpo tv", "sinpo"]),
+    ("MENTARI TV", "mentari_tv", ["mentari tv", "mentaritv"]),
+    ("ELSHINTA", "elshinta", ["elshinta", "elsinta", "elshinta tv"]),
+    ("AL QURAN KAREEM", "al_quran_kareem", ["al quran kareem", "alquran kareem", "quran kareem"]),
+    ("SOCCER", "soccer", ["soccer", "soccer channel"]),
+    ("SPORTSTARS 1", "sportstars_1", ["sportstars 1", "sportstars1", "sportstar 1", "starsport 1", "star sports 1"]),
+    ("SPORTSTARS 2", "sportstars_2", ["sportstars 2", "sportstars2", "sportstar 2", "starsport 2", "star sports 2"]),
+    ("SPORTSTARS 3", "sportstars_3", ["sportstars 3", "sportstars3", "sportstar 3", "starsport 3", "star sports 3"]),
+    ("FIGHT SPORT", "fight_sport", ["fight sport", "fight sports", "fightsports"]),
+    ("MOTOGP", "motogp", ["motogp", "moto gp"]),
+    ("FIFA+ US", "fifa_plus_us", ["fifa+ us", "fifa plus us", "fifa+"]),
     ("BEIN SPORTS 1", "bein_sports_1", ["bein sports 1", "bein sport 1"]),
     ("BEIN SPORTS 2", "bein_sports_2", ["bein sports 2", "bein sport 2"]),
     ("BEIN SPORTS 3", "bein_sports_3", ["bein sports 3", "bein sport 3"]),
@@ -404,6 +592,17 @@ CUSTOM_MATCHED_LABELS = {
     "JOWO TV",
     "MIC TV",
     "THE INDONESIA CHANNEL",
+    "SIN PO TV",
+    "MENTARI TV",
+    "ELSHINTA",
+    "AL QURAN KAREEM",
+    "SOCCER",
+    "SPORTSTARS 1",
+    "SPORTSTARS 2",
+    "SPORTSTARS 3",
+    "FIGHT SPORT",
+    "MOTOGP",
+    "FIFA+ US",
     "BEIN SPORTS 1",
     "BEIN SPORTS 2",
     "BEIN SPORTS 3",
@@ -608,6 +807,28 @@ def match_channel(raw_title: str, url: str, group_title: str = ""):
         return "MIC TV"
     if re.search(r"\bthe\s*indonesia\s*channel\b", t):
         return "THE INDONESIA CHANNEL"
+    if re.search(r"\bsin\s*po(?:\s*tv)?\b", t):
+        return "SIN PO TV"
+    if re.search(r"\bmentari(?:\s*tv)?\b", t):
+        return "MENTARI TV"
+    if re.search(r"\belsh?inta(?:\s*tv)?\b", t):
+        return "ELSHINTA"
+    if re.search(r"\bal\s*quran\s*kareem\b", t):
+        return "AL QURAN KAREEM"
+    if re.search(r"\bsport\s*stars?\s*1\b|\bstar\s*sports?\s*1\b", t):
+        return "SPORTSTARS 1"
+    if re.search(r"\bsport\s*stars?\s*2\b|\bstar\s*sports?\s*2\b", t):
+        return "SPORTSTARS 2"
+    if re.search(r"\bsport\s*stars?\s*3\b|\bstar\s*sports?\s*3\b", t):
+        return "SPORTSTARS 3"
+    if re.search(r"\bfight\s*sports?\b", t):
+        return "FIGHT SPORT"
+    if re.search(r"\bmoto\s*gp\b", t):
+        return "MOTOGP"
+    if re.search(r"\bfifa\+\s*us\b|\bfifa\s*plus\s*us\b", t):
+        return "FIFA+ US"
+    if re.search(r"^soccer(?:\s+channel)?$", t):
+        return "SOCCER"
 
     for label, _, keywords in TARGET_CHANNELS:
         if label in CUSTOM_MATCHED_LABELS:
@@ -845,6 +1066,28 @@ def _channel_matches_slug(slug: str, keywords: list[str], names: list[str]) -> b
         return bool(re.search(r"\b(mic\s*tv|music\s*information\s*channel)\b", combined))
     if slug == "the_indonesia_channel":
         return bool(re.search(r"\bthe\s*indonesia\s*channel\b", combined))
+    if slug == "sin_po_tv":
+        return bool(re.search(r"\bsin\s*po(?:\s*tv)?\b", combined))
+    if slug == "mentari_tv":
+        return bool(re.search(r"\bmentari(?:\s*tv)?\b", combined))
+    if slug == "elshinta":
+        return bool(re.search(r"\belsh?inta(?:\s*tv)?\b", combined))
+    if slug == "al_quran_kareem":
+        return bool(re.search(r"\bal\s*quran\s*kareem\b", combined))
+    if slug == "soccer":
+        return bool(re.search(r"\bsoccer\s*channel\b", combined))
+    if slug == "sportstars_1":
+        return bool(re.search(r"\bsport\s*stars?\s*1\b", combined))
+    if slug == "sportstars_2":
+        return bool(re.search(r"\bsport\s*stars?\s*2\b", combined))
+    if slug == "sportstars_3":
+        return bool(re.search(r"\bsport\s*stars?\s*3\b", combined))
+    if slug == "fight_sport":
+        return bool(re.search(r"\bfight\s*sports?\b", combined))
+    if slug == "motogp":
+        return bool(re.search(r"\bmoto\s*gp\b", combined))
+    if slug == "fifa_plus_us":
+        return bool(re.search(r"\bfifa\+\b", combined))
     if slug == "bein_sports_extra":
         return bool(re.search(r"\bbein\s*sports?\s*e?xtra\b", combined))
     if slug in ("bein_sports_1", "bein_sports_2", "bein_sports_3"):
