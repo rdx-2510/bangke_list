@@ -265,15 +265,16 @@ GEO_BLOCKED_ALLOW_PATTERNS: tuple[str, ...] = (
 
 FORCE_INCLUDE_SLUGS: set[str] = set()
 
-# Khusus CNN & CNBC: ambil 1 server dari sumber "nontontv" (prioritas playlist utama, fallback nontontv lain)
+# Khusus CNN, CNBC, & ANTV: ambil 1 server dari sumber "nontontv" (prioritas playlist utama, fallback nontontv lain)
 # tanpa melewati cek 200 OK dan wajib ditaruh sebagai Server 1.
-# Server 2 & 3 tetap melewati pengujian normal. ANTV dan channel lain tidak disentuh.
+# Server 2 & 3 tetap melewati pengujian normal. Channel lain tidak disentuh.
 FORCE_NONTONTV_FIRST_SLUGS: set[str] = {
     "cnn_indonesia",
     "cnbc_indonesia",
+    "antv",
 }
 
-# Dikosongkan agar urutan Server 1 (nontontv) untuk CNN dan CNBC tidak tergeser
+# Dikosongkan agar urutan Server 1 (nontontv) untuk CNN, CNBC, dan ANTV tidak tergeser
 PROMOTE_SERVER_TO_FIRST: dict[str, int] = {}
 
 BLOCKED_URL_PATTERNS = [
@@ -1186,7 +1187,7 @@ def main():
 
         per_channel_raw[slug] = raw_list
 
-        # Khusus CNN & CNBC: pilih 1 kandidat nontontv (prioritas "nontontv" utama, lalu "nontontv_*")
+        # Khusus CNN, CNBC, & ANTV: pilih 1 kandidat nontontv (prioritas "nontontv" utama, lalu "nontontv_*")
         # untuk bypass di Server 1 saja. Server 2 & 3 tetap melewati pengujian normal.
         bypass_key = None
         if slug in FORCE_NONTONTV_FIRST_SLUGS:
@@ -1237,7 +1238,7 @@ def main():
                 continue
             seen_entries.add(dedupe_key)
 
-            # KHUSUS CNN & CNBC: 1 server terpilih dari nontontv langsung sebagai Server 1 tanpa cek 200 OK
+            # KHUSUS CNN, CNBC, & ANTV: 1 server terpilih dari nontontv langsung sebagai Server 1 tanpa cek 200 OK
             if bypass_key and dedupe_key == bypass_key and not forced_first_servers:
                 forced_first_servers.append(
                     {
